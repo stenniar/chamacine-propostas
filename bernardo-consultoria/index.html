@@ -1,1298 +1,1174 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+</head>
+<body class="text-inkMain selection:bg-flameRed selection:text-white">
+<meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow, noarchive" />
-  <meta property="og:title" content="Proposta Estratégica | Chama Cine × Bernardo Consultoria" />
-  <meta property="og:description" content="Diagnóstico 360°, personas, antes × depois visual, protótipos, plano por urgência e simulador de retorno para Bernardo Consultoria em Natal/RN." />
+  <title>Proposta Estratégica | Bernardo Consultoria × Chama Cine</title>
+  <meta name="description" content="Passo 1 de 2: diagnóstico, personas, protótipos, plano por urgência e simulador de clientes preparados pela Chama Cine para a Bernardo Consultoria (Natal/RN)." />
+  <meta property="og:title" content="Proposta Estratégica | Bernardo Consultoria × Chama Cine" />
+  <meta property="og:description" content="Diagnóstico exclusivo: quem compra contabilidade em Natal, onde a Bernardo perde clientes e o plano para converter mais." />
   <meta property="og:type" content="website" />
-  <title id="page-title">Proposta Estratégica — Passo 1 de 2 | Chama Cine × Bernardo Consultoria</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #F4F1EA;
-      --surface: #FCFBF8;
-      --stone: #EAE4D9;
-      --border: #DCD5C9;
-      --ink: #111111;
-      --muted: #55524C;
-      --flame: #E10600;
-      --flame-soft: rgba(225, 6, 0, 0.10);
-      --emerald: #137A4B;
-      --emerald-soft: rgba(19, 122, 75, 0.12);
-      --amber: #A86400;
-      --amber-soft: rgba(168, 100, 0, 0.12);
-      --radius: 16px;
-    }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: var(--bg);
-      background-image: radial-gradient(rgba(17, 17, 17, 0.08) 1px, transparent 0);
-      background-size: 18px 18px;
-      color: var(--ink);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    code, .mono { font-family: 'JetBrains Mono', monospace; }
-    a { color: inherit; }
-
-    /* Elementos visuais Chama Cine */
-    .chama-stripe {
-      height: 5px;
-      background: repeating-linear-gradient(
-        90deg,
-        var(--ink) 0 28px,
-        var(--flame) 28px 44px,
-        var(--stone) 44px 52px
-      );
-    }
-
-    .halftone-accent {
-      background-image:
-        radial-gradient(rgba(225, 6, 0, 0.16) 1.2px, transparent 1.2px),
-        radial-gradient(rgba(17, 17, 17, 0.10) 1px, transparent 1px);
-      background-size: 14px 14px;
-      background-position: 0 0, 7px 7px;
-    }
-
-    .project-frame {
-      position: relative;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: var(--surface);
-      padding: 24px;
-      box-shadow: 0 10px 28px rgba(17, 17, 17, 0.04);
-    }
-
-    .project-frame::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: var(--radius);
-      padding: 1px;
-      background: linear-gradient(120deg, rgba(225, 6, 0, 0.35), transparent 45%, rgba(17, 17, 17, 0.18));
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      pointer-events: none;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 90;
-      background: rgba(244, 241, 234, 0.94);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-wrap {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 12px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .brand-lockup { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-
-    .brand-wordmark {
-      font-weight: 800;
-      font-size: 1.04rem;
-      letter-spacing: 0.06em;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .brand-tag-red {
-      color: var(--flame);
-      font-size: 0.72rem;
-      font-family: 'JetBrains Mono', monospace;
-      border: 1px solid rgba(225, 6, 0, 0.3);
-      background: var(--flame-soft);
-      padding: 1px 6px;
-      border-radius: 5px;
-    }
-
-    .brand-sub { font-size: 0.74rem; color: var(--muted); display: block; }
-
-    .nav-links {
-      display: flex;
-      list-style: none;
-      gap: 18px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    .nav-links a { text-decoration: none; }
-    .nav-links a:hover { color: var(--flame); }
-
-    .btn-flame {
-      background: var(--flame);
-      color: #FFFFFF;
-      border: none;
-      border-radius: 10px;
-      padding: 12px 20px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      cursor: pointer;
-      transition: transform 0.18s ease, opacity 0.18s ease;
-    }
-
-    .btn-flame:hover { transform: translateY(-1px); opacity: 0.95; }
-
-    .btn-outline {
-      background: var(--surface);
-      color: var(--ink);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 20px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      cursor: pointer;
-    }
-
-    .btn-outline:hover { background: var(--stone); }
-
-    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
-    section { padding: 72px 0; border-bottom: 1px solid var(--border); }
-
-    .step-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--flame-soft);
-      color: var(--flame);
-      border: 1px solid rgba(225, 6, 0, 0.25);
-      border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 0.76rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 16px;
-    }
-
-    .scene-tag {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--flame);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 8px;
-    }
-
-    h1 {
-      font-size: clamp(2rem, 4.2vw, 3.25rem);
-      font-weight: 800;
-      line-height: 1.12;
-      letter-spacing: -0.03em;
-      margin-bottom: 16px;
-    }
-
-    h2 {
-      font-size: clamp(1.55rem, 2.8vw, 2.25rem);
-      font-weight: 800;
-      line-height: 1.18;
-      letter-spacing: -0.02em;
-      margin-bottom: 10px;
-    }
-
-    h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; }
-    .lead { color: var(--muted); font-size: 1rem; max-width: 740px; }
-
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
-    .card-stone { background: var(--stone); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
-
-    .preview-bar { background: var(--stone); border-bottom: 1px solid var(--border); padding: 14px 24px; }
-    .preview-bar-inner { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
-    .preview-links { display: flex; flex-wrap: wrap; gap: 8px; }
-    .preview-link { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 5px 10px; font-size: 0.78rem; font-weight: 600; text-decoration: none; }
-    .preview-link:hover { border-color: var(--flame); color: var(--flame); }
-
-    .hero { padding: 52px 0 68px; border-bottom: 1px solid var(--border); }
-    .hero-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 28px; align-items: start; }
-
-    .quote-box {
-      margin: 22px 0;
-      padding: 18px 20px;
-      background: var(--surface);
-      border-left: 4px solid var(--flame);
-      border-radius: 0 12px 12px 0;
-      font-style: italic;
-      color: var(--ink);
-    }
-
-    .quote-meta { margin-top: 6px; font-style: normal; font-size: 0.8rem; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
-    .meta-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 24px; }
-    .meta-chip { background: var(--stone); border: 1px solid var(--border); border-radius: 8px; padding: 7px 12px; font-size: 0.82rem; }
-
-    .ficha-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; font-size: 0.84rem; }
-    .ficha-item { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
-    .ficha-label { display: block; font-size: 0.72rem; color: var(--muted); text-transform: uppercase; font-weight: 700; }
-
-    .client-mark { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
-    .monogram {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      background: var(--ink);
-      color: var(--surface);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 1.05rem;
-      letter-spacing: 0.04em;
-      flex-shrink: 0;
-    }
-
-    .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 24px; }
-    .bullet-list { padding-left: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 0.92rem; }
-
-    /* Before x After Visual */
-    .ba-header-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin: 32px 0 16px; }
-    .comp-bar { display: flex; gap: 10px; flex-wrap: wrap; }
-    .mode-btn { padding: 10px 18px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); font-weight: 700; cursor: pointer; }
-    .mode-btn.active { background: var(--ink); color: var(--surface); border-color: var(--ink); }
-
-    .ba-stack { display: flex; flex-direction: column; gap: 12px; }
-    .ba-row-card {
-      display: grid;
-      grid-template-columns: 185px 1fr 44px 1fr;
-      align-items: stretch;
-      gap: 12px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      transition: transform 0.16s ease, border-color 0.16s ease;
-    }
-    .ba-row-card:hover { border-color: rgba(225, 6, 0, 0.4); transform: translateY(-1px); }
-
-    .ba-dim-box { background: var(--stone); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; justify-content: center; }
-    .ba-dim-num { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--flame); font-weight: 700; }
-
-    .ba-col-before { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; font-size: 0.88rem; }
-    .ba-col-after { background: var(--emerald-soft); border: 1px solid rgba(19, 122, 75, 0.25); border-radius: 10px; padding: 12px 14px; font-size: 0.88rem; }
-
-    .ba-row-card.focus-before .ba-col-before { border-color: rgba(225, 6, 0, 0.45); background: #FFF9F8; }
-    .ba-row-card.focus-after .ba-col-after { border-color: var(--emerald); box-shadow: inset 0 0 0 1px rgba(19, 122, 75, 0.22); }
-
-    .ba-arrow { display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: var(--flame); font-size: 1.05rem; }
-
-    .mini-badge {
-      display: inline-block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.68rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      padding: 2px 7px;
-      border-radius: 5px;
-      margin-bottom: 6px;
-    }
-    .badge-before { background: var(--amber-soft); color: var(--amber); }
-    .badge-after { background: var(--emerald-soft); color: var(--emerald); }
-
-    .two-col { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 24px; }
-    .persona-kv { margin-top: 12px; display: grid; gap: 8px; font-size: 0.88rem; }
-    .persona-kv span { font-weight: 700; color: var(--ink); }
-
-    .score-banner { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 24px 0; }
-    .big-num { font-family: 'JetBrains Mono', monospace; font-size: 2.2rem; font-weight: 700; line-height: 1.1; }
-
-    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-    .chip-btn { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font-size: 0.82rem; font-weight: 700; cursor: pointer; }
-    .chip-btn.active { background: var(--flame); color: #fff; border-color: var(--flame); }
-
-    table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; font-size: 0.9rem; }
-    th, td { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--border); vertical-align: top; }
-    th { background: var(--stone); font-weight: 800; font-size: 0.82rem; text-transform: uppercase; }
-
-    .proto-badge {
-      display: inline-block;
-      background: var(--amber-soft);
-      color: var(--amber);
-      border: 1px solid rgba(168, 100, 0, 0.3);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 6px;
-      margin-bottom: 12px;
-    }
-
-    .phone-frame { background: var(--bg); border: 2px solid var(--ink); border-radius: 24px; padding: 18px; max-width: 360px; }
-    .phone-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      text-align: center;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-      margin: 12px 0;
-      font-size: 0.8rem;
-    }
-    .grid-3x3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
-    .tile-cell {
-      aspect-ratio: 1 / 1;
-      background: var(--stone);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-align: center;
-      padding: 4px;
-    }
-
-    .urgency-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 24px; }
-    .not-now-box {
-      margin-top: 22px;
-      background: var(--amber-soft);
-      border: 1px solid rgba(168, 100, 0, 0.35);
-      border-radius: var(--radius);
-      padding: 20px 24px;
-    }
-
-    .sim-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 24px; margin-top: 24px; }
-    .control-item { margin-bottom: 18px; }
-    .control-head { display: flex; justify-content: space-between; font-weight: 700; font-size: 0.9rem; margin-bottom: 6px; }
-    input[type="range"] { width: 100%; accent-color: var(--flame); cursor: pointer; }
-
-    .scenario-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
-    .roi-highlight {
-      background: var(--emerald-soft);
-      border: 1px solid rgba(19, 122, 75, 0.3);
-      color: var(--emerald);
-      border-radius: 12px;
-      padding: 16px;
-      font-weight: 800;
-      font-size: 1.15rem;
-      margin-bottom: 12px;
-    }
-    .disclaimer-box {
-      background: var(--stone);
-      border-left: 3px solid var(--amber);
-      padding: 12px 14px;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    .steps-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 22px 0 28px; }
-    .step-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; font-size: 0.84rem; }
-
-    .closing-banner {
-      background: var(--ink);
-      color: var(--surface);
-      border-radius: var(--radius);
-      padding: 28px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 20px;
-    }
-
-    footer { background: var(--stone); border-top: 1px solid var(--border); padding: 36px 24px; font-size: 0.86rem; color: var(--muted); }
-    .footer-wrap { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; flex-wrap: wrap; }
-
-    .gear-btn {
-      background: var(--surface);
-      color: var(--ink);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 8px 14px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(17, 17, 17, 0.55);
-      z-index: 200;
-      display: none;
-      justify-content: flex-end;
-    }
-    .drawer-backdrop.open { display: flex; }
-
-    .drawer-panel {
-      width: min(440px, 100%);
-      background: var(--surface);
-      height: 100%;
-      overflow-y: auto;
-      padding: 24px;
-      border-left: 1px solid var(--border);
-    }
-
-    .field { margin-bottom: 14px; }
-    .field label { display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 5px; }
-    .field input {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      font-family: inherit;
-      font-size: 0.9rem;
-    }
-
-    @media (max-width: 960px) {
-      .hero-grid, .three-col, .two-col, .urgency-grid, .sim-grid, .score-banner, .steps-5 {
-        grid-template-columns: 1fr;
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            warmBase: '#F4F1EA', warmCard: '#FCFBF8', warmStone: '#EAE4D9', warmBorder: '#DCD5C9',
+            inkMain: '#111111', inkMuted: '#4A4742', flameRed: '#E10600', crimsonDeep: '#B80500'
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
+          }
+        }
       }
-      .ba-row-card { grid-template-columns: 1fr; }
-      .ba-arrow { transform: rotate(90deg); }
-      .nav-links { display: none; }
+    };
+  </script>
+
+  <style>
+    :root { --base:#F4F1EA; --card:#FCFBF8; --stone:#EAE4D9; --border:#DCD5C9; --ink:#111111; --muted:#4A4742; --flame:#E10600; }
+    body {
+      background-color: var(--base); color: var(--ink);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif; overflow-x: hidden; -webkit-font-smoothing: antialiased;
+      background-image:
+        radial-gradient(circle at 14% 10%, rgba(225,6,0,.045), transparent 36%),
+        radial-gradient(circle at 86% 22%, rgba(17,17,17,.04), transparent 42%),
+        repeating-linear-gradient(0deg, rgba(17,17,17,.014) 0 1px, transparent 1px 32px),
+        repeating-linear-gradient(90deg, rgba(17,17,17,.011) 0 1px, transparent 1px 32px);
+    }
+    h1, h2, h3 { text-wrap: balance; }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+    .surface-card { background-color: var(--card); background-image: linear-gradient(180deg, rgba(255,255,255,.72), rgba(234,228,217,.36)); }
+    .surface-stone { background-color: var(--stone); background-image: radial-gradient(circle at 90% 15%, rgba(225,6,0,.035), transparent 45%); }
+    .header-bar { background: rgba(252,251,248,.94); }
+    :focus-visible { outline: 3px solid var(--flame); outline-offset: 2px; border-radius: 10px; }
+    .scene-tag { display:inline-flex; align-items:center; gap:.6rem; }
+    .scene-tag::before { content:''; width:28px; height:2px; background: var(--flame); }
+
+    input[type="range"].proposal-slider { -webkit-appearance:none; appearance:none; width:100%; height:8px; border-radius:9999px; background:#DCD5C9; cursor:pointer; }
+    input[type="range"].proposal-slider::-webkit-slider-thumb { -webkit-appearance:none; width:26px; height:26px; border-radius:9999px; background:#E10600; border:3px solid #FCFBF8; box-shadow:0 3px 10px rgba(17,17,17,.22); }
+    input[type="range"].proposal-slider::-moz-range-thumb { width:26px; height:26px; border-radius:9999px; background:#E10600; border:3px solid #FCFBF8; box-shadow:0 3px 10px rgba(17,17,17,.22); }
+
+    .compare-stage { position:relative; user-select:none; touch-action: pan-y; }
+    .compare-after { position:absolute; inset:0; clip-path: inset(0 0 0 50%); overflow:hidden; }
+    .ba-row { display:grid; grid-template-columns: 6.5rem 1fr; gap:.75rem; align-items:center; padding:.6rem .8rem; min-height:4.25rem; }
+    .ba-k { font-size:10px; font-weight:700; letter-spacing:.04em; }
+    .compare-after .ba-row { grid-template-columns: 1fr 6.5rem; text-align:right; } .compare-after .ba-row > .ba-k { order:2; } @media (max-width: 480px) { .ba-row, .compare-after .ba-row { grid-template-columns: 1fr; gap:.15rem; min-height:5.75rem; align-content:center; } .compare-after .ba-row > .ba-k { order:0; } }
+    .compare-divider { position:absolute; top:0; bottom:0; left:50%; width:2px; background:#E10600; transform:translateX(-50%); z-index:20; pointer-events:none; }
+    .compare-knob { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:44px; height:44px; border-radius:9999px; background:#111; color:#FCFBF8; border:2px solid #E10600; display:flex; align-items:center; justify-content:center; font-weight:700; box-shadow:0 8px 22px rgba(17,17,17,.22); z-index:25; pointer-events:none; }
+
+    .phone { width:100%; max-width:340px; border-radius:38px; border:10px solid #111; background:#FCFBF8; box-shadow:0 24px 60px rgba(17,17,17,.18); overflow:hidden; }
+    .phone-notch { width:110px; height:22px; background:#111; border-radius:0 0 14px 14px; margin:0 auto; }
+
+    .urg-card:has(.plan-check:checked) { border-color: #111; box-shadow: 0 0 0 1px #111; }
+
+    body.studio-focus-mode header, body.studio-focus-mode footer, body.studio-focus-mode section:not(#criacao), body.studio-focus-mode .wa-float { display:none !important; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior:auto !important; }
+      *, *::before, *::after { transition:none !important; animation:none !important; }
     }
   </style>
-</head>
-<body>
-  <div class="chama-stripe"></div>
 
-  <!-- Header -->
-  <header>
-    <div class="nav-wrap">
-      <a href="#topo" class="brand-lockup" aria-label="Logo Chama Cine">
-        <svg width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-          <rect width="40" height="40" rx="10" fill="#111111"/>
-          <path d="M24.5 11.5C22.8 10.2 20.6 9.6 18.2 9.6C12.8 9.6 9.5 13.4 9.5 20C9.5 26.6 12.8 30.4 18.2 30.4C20.8 30.4 23.1 29.7 24.8 28.2L21.9 25.2C20.9 26 19.7 26.4 18.3 26.4C15.5 26.4 13.8 24.1 13.8 20C13.8 15.9 15.5 13.6 18.3 13.6C19.6 13.6 20.8 14 21.8 14.8L24.5 11.5Z" fill="#FCFBF8"/>
-          <path d="M21.5 21.5L23 17.5L25 19.6L27 16.5L29 19.6L31 17.5L32.5 21.5H21.5Z" fill="#E10600"/>
+
+  <!-- ============================ CABEÇALHO CO-BRANDED ============================ -->
+  <header class="sticky top-0 z-40 header-bar backdrop-blur-md border-b border-warmBorder">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 sm:gap-3 min-w-0" aria-label="Voltar ao topo">
+        <svg class="w-7 h-10 shrink-0" viewBox="0 0 56 76" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Emblema Chama Cine">
+          <path d="M45 18.5 C41.2 12.8 34.8 10 27.5 10 C15.2 10 9 18.2 9 38 C9 57.8 15.2 66 27.5 66 C35.2 66 41.8 62.8 45.5 56.5 L35.8 51.8 C33.8 55 30.8 56.4 27.4 56.4 C21.8 56.4 19.4 51.2 19.4 38 C19.4 24.8 21.8 19.6 27.4 19.6 C30.8 19.6 33.8 21.1 35.8 24.3 L45 18.5 Z" fill="#111111" />
+          <path d="M25 38 L27.5 31.5 L30.5 36 L33.5 29.5 L36.5 35.5 L39.5 29 L42.5 35.5 L45.5 30.5 L48 36 L51 32 L50 38 Z" fill="#E10600" />
         </svg>
-        <div>
-          <span class="brand-wordmark">CHAMA CINE <span class="brand-tag-red">STUDIO</span></span>
-          <span class="brand-sub">Núcleo de Comunicação e Tecnologia em Vendas</span>
-        </div>
+        <span class="font-extrabold text-xs sm:text-sm tracking-[0.14em] uppercase hidden sm:inline">Chama Cine</span>
+        <span class="text-inkMuted font-bold" aria-hidden="true">×</span>
+        <span id="client-logo-display" class="w-9 h-9 rounded-full bg-inkMain text-white flex items-center justify-center text-xs font-extrabold shrink-0 overflow-hidden">BC</span>
+        <span id="nome-estabelecimento" class="font-extrabold text-sm truncate">Bernardo Consultoria</span>
       </a>
-
-      <ul class="nav-links">
-        <li><a href="#cena-01">01 Diagnóstico</a></li>
-        <li><a href="#cena-02">02 Personas</a></li>
-        <li><a href="#cena-03">03 360°</a></li>
-        <li><a href="#cena-04">04 Protótipos</a></li>
-        <li><a href="#cena-05">05 Urgência</a></li>
-        <li><a href="#cena-06">06 Simulador</a></li>
-      </ul>
-
-      <a id="header-wa-btn" href="https://wa.me/5584974005115?text=Oi%20Danny%2C%20sou%20da%20Bernardo%20Consultoria.%20Recebi%20minha%20proposta%20e%20gostaria%20de%20seguir%20com%20uma%20reuni%C3%A3o%20final.%20Podemos%20marcar%3F" target="_blank" rel="noopener" class="btn-flame">Agendar Passo 2</a>
+      <nav aria-label="Cenas da proposta" class="hidden lg:flex items-center gap-5 text-xs font-semibold text-inkMuted">
+        <a href="#diagnostico" class="hover:text-inkMain">Diagnóstico</a>
+        <a href="#personas" class="hover:text-inkMain">Quem compra</a>
+        <a href="#varredura" class="hover:text-inkMain">Varredura</a>
+        <a href="#criacao" class="hover:text-inkMain">Criação</a>
+        <a href="#plano" class="hover:text-inkMain">Plano</a>
+        <a href="#simulador" class="hover:text-inkMain">Simulador</a>
+      </nav>
+      <a href="#" data-wa class="shrink-0 inline-flex items-center min-h-[44px] px-4 rounded-xl bg-flameRed hover:bg-crimsonDeep text-white text-xs font-bold tracking-wide transition-colors">Falar com a Diretoria</a>
     </div>
   </header>
 
-  <!-- Prévia -->
-  <div class="preview-bar">
-    <div class="preview-bar-inner">
-      <div style="font-size:0.82rem;"><strong>Prévia da Página (Passo 1 de 2):</strong> Diagnóstico 360°, comparador Antes × Depois visual em 5 linhas, 4 personas, protótipos, plano por urgência, simulador e engrenagem <code>⚙</code>.</div>
-      <div class="preview-links">
-        <a href="#ba-section" class="preview-link">Antes × Depois</a>
-        <a href="#cena-02" class="preview-link">Personas</a>
-        <a href="#cena-03" class="preview-link">Maturidade 360°</a>
-        <a href="#cena-04" class="preview-link">Protótipos</a>
-        <a href="#cena-05" class="preview-link">Urgência</a>
-        <a href="#cena-06" class="preview-link">Simulador</a>
-      </div>
-    </div>
-  </div>
+  <main id="top">
 
-  <!-- Hero -->
-  <section id="topo" class="hero">
-    <div class="container hero-grid">
-      <div>
-        <div class="step-pill">Passo 1 de 2 • Validade: 15 dias corridos</div>
-        <h1>Arquitetura de Aquisição & Autoridade para <span data-client-name>Bernardo Consultoria</span></h1>
-        <p class="lead">Diagnóstico de descoberta local, jornadas de compra e plano de conversão para consultoria empresarial, gestão e soluções B2B em Natal/RN — sem divulgar honorários antes da reunião de fechamento.</p>
-
-        <div class="quote-box">
-          “A decisão por uma consultoria acontece quando o empresário enxerga clareza de método, segurança no diagnóstico e proximidade real para resolver o que trava o negócio.”
-          <div class="quote-meta">Frase-síntese de posicionamento • <span data-client-name>Bernardo Consultoria</span> (Natal/RN)</div>
+    <!-- ============================ HERO ============================ -->
+    <section class="border-b border-warmBorder">
+      <div class="h-3 sm:h-4 bg-inkMain" aria-hidden="true"></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-6 mb-8 border-b border-warmBorder text-xs mono text-inkMuted">
+          <span class="px-3 py-1.5 rounded-full surface-card border border-warmBorder text-flameRed font-bold uppercase">Passo 1 de 2 • Diagnóstico Estratégico &amp; Arquitetura de Vendas</span>
+          <span>Proposta de <strong class="text-inkMain">25/11/2026</strong> • válida até <strong class="text-inkMain">10/12/2026</strong> (15 dias)</span>
         </div>
-
-        <div class="meta-row">
-          <div class="meta-chip"><strong>Segmento:</strong> Consultoria Empresarial, Gestão & B2B</div>
-          <div class="meta-chip"><strong>Praça:</strong> Natal / RN</div>
-          <div class="meta-chip"><strong>Modelo B2C / B2B:</strong> a validar na reunião</div>
-        </div>
-
-        <div style="display:flex; gap:12px; flex-wrap:wrap;">
-          <a href="#cena-06" class="btn-flame">Abrir Simulador Interativo</a>
-          <a href="#cena-01" class="btn-outline">Ver Diagnóstico Completo</a>
-        </div>
-      </div>
-
-      <div class="project-frame halftone-accent">
-        <div class="client-mark">
-          <div id="client-logo-slot" class="monogram" aria-label="Monograma da empresa">BC</div>
-          <div>
-            <div style="font-size:0.74rem; text-transform:uppercase; color:var(--muted); font-weight:700;">Preparado para</div>
-            <div style="font-size:1.15rem; font-weight:800;" data-client-name>Bernardo Consultoria</div>
-          </div>
-        </div>
-
-        <div class="ficha-grid">
-          <div class="ficha-item"><span class="ficha-label">Decisor</span>a validar na reunião</div>
-          <div class="ficha-item"><span class="ficha-label">Porte / Estrutura</span>a validar na reunião</div>
-          <div class="ficha-item"><span class="ficha-label">Ticket Médio Real</span>a validar na reunião</div>
-          <div class="ficha-item"><span class="ficha-label">Recorrência / Contratos</span>a validar na reunião</div>
-          <div class="ficha-item"><span class="ficha-label">Investe em Anúncios?</span>a validar na reunião</div>
-          <div class="ficha-item"><span class="ficha-label">Dores do CRM</span>a validar na reunião</div>
-          <div class="ficha-item"><span class="ficha-label">Site / Google / IG</span>a validar na reunião</div>
-          <div class="ficha-item"><span class="ficha-label">LinkedIn / YouTube</span>a validar na reunião</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Cena 01: Diagnóstico -->
-  <section id="cena-01">
-    <div class="container">
-      <div class="scene-tag">Cena 01 • Diagnóstico</div>
-      <h2>Pontos Fortes, Gargalos Reais e Antes × Depois</h2>
-      <p class="lead">Leitura estratégica da jornada de contratação de consultoria em Natal/RN, do primeiro contato ao fechamento.</p>
-
-      <div class="three-col">
-        <div class="card">
-          <div class="scene-tag" style="color:var(--emerald);">3 Pontos Fortes</div>
-          <ul class="bullet-list">
-            <li><strong>Atuação consultiva de alto valor agregado:</strong> Negócios que buscam organização, gestão e direcionamento valorizam clareza de diagnóstico e confiança no especialista.</li>
-            <li><strong>Praça regional com proximidade relacional:</strong> Atuar em Natal/RN facilita reuniões presenciais, leitura de contexto local e indicações empresariais.</li>
-            <li><strong>Potencial de recorrência e expansão:</strong> Projetos de consultoria abrem espaço para acompanhamento contínuo, novos módulos e indicações entre gestores.</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <div class="scene-tag" style="color:var(--flame);">3 Gargalos com Impacto Real</div>
-          <ul class="bullet-list">
-            <li><strong>Dependência de indicação sem funil previsível:</strong> Sem páginas de conversão, busca estruturada e captura ativa, a entrada de novos leads oscila entre meses.</li>
-            <li><strong>Falta de clareza pré-reunião sobre o método:</strong> Empresários que chegam sem entender como o diagnóstico funciona demoram mais para avançar ou perdem o timing.</li>
-            <li><strong>Ausência de rastreamento ponta a ponta:</strong> Sem Pixel/GTM e leitura clara dos canais de origem, fica difícil saber quais frentes geram reuniões qualificadas.</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <div class="scene-tag" style="color:var(--amber);">Panorama da Concorrência</div>
-          <p style="font-size:0.9rem; color:var(--muted); margin-bottom:10px;">Em Natal/RN, consultorias, escritórios e especialistas disputam a atenção de sócios e diretores por meio de indicações, LinkedIn, Instagram e buscas no Google.</p>
-          <p style="font-size:0.9rem;">Destaca-se a operação que combina <strong>autoridade prática</strong>, <strong>páginas objetivas de conversão</strong> e <strong>agendamento rápido</strong>.</p>
-        </div>
-      </div>
-
-      <!-- Comparador Visual Antes x Depois em 5 linhas -->
-      <div id="ba-section" class="ba-header-bar">
-        <div>
-          <div class="scene-tag" style="margin-bottom:2px;">Comparativo Visual • 5 Linhas</div>
-          <h3 style="margin:0; font-size:1.25rem;">Antes × Depois na Jornada de Contratação</h3>
-        </div>
-        <div class="comp-bar" style="margin:0;">
-          <button class="mode-btn active" id="btn-antes" onclick="setCompareMode('antes')">Destacar Antes</button>
-          <button class="mode-btn" id="btn-depois" onclick="setCompareMode('depois')">Destacar Depois</button>
-        </div>
-      </div>
-
-      <div class="ba-stack" id="ba-stack"></div>
-    </div>
-  </section>
-
-  <!-- Cena 02: Personas -->
-  <section id="cena-02">
-    <div class="container">
-      <div class="scene-tag">Cena 02 • Quem Compra (Personas)</div>
-      <h2>Perfis de Decisão em Natal/RN</h2>
-      <p class="lead">Quatro personas mapeadas para a contratação de serviços de consultoria empresarial e gestão.</p>
-
-      <div class="two-col">
-        <div class="card">
-          <div class="scene-tag">Persona 01 • B2B / Decisor</div>
-          <h3>Sócio ou Diretor de PME em Crescimento</h3>
-          <div class="persona-kv">
-            <div><span>Quem é:</span> Empresário de Natal/RN cuja operação cresceu mais rápido que os processos internos, rotina de gestão ou controle financeiro/comercial.</div>
-            <div><span>Gatilho de compra:</span> Gargalos operacionais, perda de margem, sobrecarga da liderança ou necessidade de organizar a casa para escalar.</div>
-            <div><span>O que digita no Google:</span> "consultoria empresarial natal rn", "consultor de gestão negócios natal".</div>
-            <div><span>Objeção principal:</span> Receio de contratar teoria genérica ou perder tempo sem avanço prático na operação.</div>
-            <div><span>Mensagem que converte:</span> Diagnóstico objetivo, foco em execução e clareza nos próximos passos.</div>
-            <div><span>Canal ideal & Valor estimado:</span> Google, LinkedIn, Instagram e WhatsApp • Valor a validar na reunião.</div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="scene-tag">Persona 02 • B2B / Reestruturação</div>
-          <h3>Gestor em Momento de Mudança ou Ajuste</h3>
-          <div class="persona-kv">
-            <div><span>Quem é:</span> Líder de empresa em Natal e Grande Natal enfrentando queda de eficiência, troca de equipe ou reorganização de frentes.</div>
-            <div><span>Gatilho de compra:</span> Necessidade de estancar falhas, alinhar rotinas e tomar decisões com critério técnico.</div>
-            <div><span>O que digita no Google:</span> "reestruturação de processos natal rn", "consultoria de gestão natal".</div>
-            <div><span>Objeção principal:</span> Medo de exposição interna ou dificuldade de alinhar sócios/equipe no início.</div>
-            <div><span>Mensagem que converte:</span> Método estruturado, escuta qualificada e condução segura do diagnóstico.</div>
-            <div><span>Canal ideal & Valor estimado:</span> LinkedIn, Google e WhatsApp • Valor a validar na reunião.</div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="scene-tag">Persona 03 • B2B / Expansão</div>
-          <h3>Empreendedor Estruturando Nova Operação</h3>
-          <div class="persona-kv">
-            <div><span>Quem é:</span> Empresário ou profissional lançando nova unidade, linha de serviço ou modelo de negócio em Natal/RN.</div>
-            <div><span>Gatilho de compra:</span> Planejamento de abertura, validação de modelo ou necessidade de estruturar bases antes de investir pesado.</div>
-            <div><span>O que digita no Google:</span> "consultoria para abrir empresa ou estruturar negócio natal".</div>
-            <div><span>Objeção principal:</span> Incerteza sobre o retorno do investimento inicial em consultoria.</div>
-            <div><span>Mensagem que converte:</span> Priorização por urgência, clareza de escopo e evita erros caros no início.</div>
-            <div><span>Canal ideal & Valor estimado:</span> Google, Instagram e WhatsApp • Valor a validar na reunião.</div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="scene-tag">Persona 04 • B2B / Parceiros</div>
-          <h3>Contador, Escritório ou Parceiro Empresarial</h3>
-          <div class="persona-kv">
-            <div><span>Quem é:</span> Profissionais e organizações em Natal/RN que acompanham empresas e buscam parceiros de consultoria para apoiar clientes.</div>
-            <div><span>Gatilho de compra:</span> Demanda do cliente final por organização gerencial, processos ou apoio estratégico complementar.</div>
-            <div><span>O que digita no Google:</span> "parceiro consultoria empresarial natal rn".</div>
-            <div><span>Objeção principal:</span> Necessidade de alinhamento técnico e confiança na entrega ao cliente indicado.</div>
-            <div><span>Mensagem que converte:</span> Seriedade, comunicação clara e complementaridade de atuação.</div>
-            <div><span>Canal ideal & Valor estimado:</span> LinkedIn, relacionamento direto e WhatsApp • Valor a validar na reunião.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Cena 03: Varredura 360° -->
-  <section id="cena-03">
-    <div class="container">
-      <div class="scene-tag">Cena 03 • Varredura 360°</div>
-      <h2>Índice de Maturidade Digital & Mapa dos 7 Canais</h2>
-      <p class="lead">Pontuação de 0 a 10 por canal (teto em 90 dias limitado a 95 pontos).</p>
-
-      <div class="score-banner">
-        <div class="card">
-          <div class="scene-tag">Índice Atual</div>
-          <div class="big-num">46 / 100</div>
-          <p style="font-size:0.84rem; color:var(--muted);">Diagnóstico inicial considerando frentes B2B/consultoria e itens a validar na reunião.</p>
-        </div>
-        <div class="card">
-          <div class="scene-tag" style="color:var(--emerald);">Potencial em 90 Dias (Teto 95)</div>
-          <div class="big-num" style="color:var(--emerald);">86 / 95</div>
-          <p style="font-size:0.84rem; color:var(--muted);">Com páginas de conversão, LinkedIn ativo, busca local, roteiros e mídia paga.</p>
-        </div>
-        <div class="card">
-          <div class="scene-tag" style="color:var(--amber);">Pesos Aplicados (B2B)</div>
-          <div class="big-num" style="font-size:1.15rem; margin-top:6px;">Site 20 • LinkedIn 20 • IG 15 • Dir 15 • Google 10 • WA 10 • Vídeos 10</div>
-          <p style="font-size:0.84rem; color:var(--muted); margin-top:6px;">Soma total dos pesos = 100 pontos.</p>
-        </div>
-      </div>
-
-      <div class="filter-row" id="channel-filters">
-        <button class="chip-btn active" onclick="filterChannels('all', this)">Todos os 7 Canais</button>
-        <button class="chip-btn" onclick="filterChannels('prioridade', this)">Prioridade Imediata</button>
-        <button class="chip-btn" onclick="filterChannels('video-social', this)">Marca & Vídeo</button>
-        <button class="chip-btn" onclick="filterChannels('b2b-busca', this)">Busca & Conversão</button>
-      </div>
-
-      <table>
-        <thead>
-          <tr>
-            <th>Canal</th>
-            <th>Peso</th>
-            <th>Nota (0–10)</th>
-            <th>Pts</th>
-            <th>Critério Escrito & Ação</th>
-          </tr>
-        </thead>
-        <tbody id="channels-tbody"></tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- Cena 04: Protótipos -->
-  <section id="cena-04">
-    <div class="container">
-      <div class="scene-tag">Cena 04 • Criação (Protótipos)</div>
-      <h2>Protótipos Ilustrativos de Anúncios, Social e Conversão</h2>
-      <p class="lead">Exemplos conceituais para orientar mensagens, páginas de conversão e agendamento no Passo 2.</p>
-
-      <div class="two-col">
-        <div class="card">
-          <div class="proto-badge">Protótipo ilustrativo</div>
-          <h3>Anúncio de 30s — Clareza de Gestão & Decisão</h3>
-          <p style="font-size:0.88rem; color:var(--muted); margin-bottom:10px;"><strong>Termos de busca associados:</strong> "consultoria empresarial natal rn", "consultoria de gestão natal", "bernardo consultoria natal".</p>
-          <ul class="bullet-list">
-            <li><strong>00s–08s:</strong> Gancho direto sobre os gargalos que travam o crescimento de empresas em Natal/RN.</li>
-            <li><strong>08s–20s:</strong> Apresentação objetiva de como o diagnóstico organiza prioridades e decisões.</li>
-            <li><strong>20s–30s:</strong> Convite claro para falar no WhatsApp e agendar uma conversa inicial.</li>
-          </ul>
-          <p style="font-size:0.82rem; color:var(--muted); margin-top:12px;">Depoimentos: <em>a captar</em></p>
-        </div>
-
-        <div class="card">
-          <div class="proto-badge">Protótipo ilustrativo</div>
-          <h3>Página de Conversão por Persona</h3>
-          <p style="font-size:0.88rem; color:var(--muted); margin-bottom:12px;">Página dedicada para converter decisores da busca e das redes em reuniões qualificadas:</p>
-          <ul class="bullet-list">
-            <li><strong>Cenários do Empresário:</strong> Crescimento/escala, reestruturação de rotinas, nova operação ou parceria.</li>
-            <li><strong>CTA Direto:</strong> Botão de WhatsApp para agendar conversa sem formulários longos.</li>
-            <li><strong>Rastreamento:</strong> Pixel/GTM configurados para medir origem das reuniões.</li>
-          </ul>
-          <p style="font-size:0.82rem; color:var(--muted); margin-top:12px;">Depoimentos: <em>a captar</em></p>
-        </div>
-      </div>
-
-      <div class="two-col" style="margin-top:20px;">
-        <div class="phone-frame">
-          <div class="proto-badge">Protótipo ilustrativo</div>
-          <div style="font-weight:800; font-size:1rem;" data-client-name>Bernardo Consultoria</div>
-          <div style="font-size:0.78rem; color:var(--muted);">Natal / RN • Consultoria & Gestão</div>
-          <div class="phone-stats">
-            <div><strong>—</strong><br><span style="color:var(--muted);">Seguidores</span></div>
-            <div><strong>—</strong><br><span style="color:var(--muted);">Seguindo</span></div>
-            <div><strong>—</strong><br><span style="color:var(--muted);">Publicações</span></div>
-          </div>
-          <p style="font-size:0.82rem; color:var(--muted);">Grade ilustrativa equilibrando insights práticos de gestão, bastidor de diagnóstico e CTA de WhatsApp.</p>
-          <div class="grid-3x3">
-            <div class="tile-cell">Reels 30s</div>
-            <div class="tile-cell">Gestão</div>
-            <div class="tile-cell">Processos</div>
-            <div class="tile-cell">Decisão</div>
-            <div class="tile-cell">Bastidor</div>
-            <div class="tile-cell">Natal/RN</div>
-            <div class="tile-cell">PMEs</div>
-            <div class="tile-cell">Método</div>
-            <div class="tile-cell">WhatsApp</div>
-          </div>
-          <p style="font-size:0.78rem; color:var(--muted); margin-top:10px;">Selo azul: Meta Verified (solicitação incluída no plano; depende de assinatura e aprovação da Meta).</p>
-        </div>
-
-        <div class="card">
-          <div class="proto-badge">Protótipo ilustrativo</div>
-          <h3>Perfil no Google & Presença no LinkedIn</h3>
-          <p style="font-size:0.88rem; color:var(--muted); margin-bottom:12px;">Autoridade B2B e descoberta local em Natal/RN:</p>
-          <ul class="bullet-list">
-            <li><strong>LinkedIn:</strong> Página institucional e presença executiva para alcançar sócios, diretores e parceiros.</li>
-            <li><strong>Perfil no Google:</strong> Presença local organizada com foco na captação de avaliações reais de clientes.</li>
-            <li><strong>Depoimentos de clientes:</strong> a captar</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Cena 05: Plano por Urgência -->
-  <section id="cena-05">
-    <div class="container">
-      <div class="scene-tag">Cena 05 • Plano por Urgência</div>
-      <h2>Calendário de Decisão & Priorização por Etapas</h2>
-      <p class="lead">Na contratação de consultoria empresarial em Natal/RN, os ciclos de decisão costumam ganhar força no início do ano, na abertura do 2º semestre, em viradas de trimestre e no fechamento de metas anuais.</p>
-
-      <div class="urgency-grid">
-        <div class="card">
-          <div class="scene-tag" style="color:var(--flame);">Imediato • Contratar em ~10 dias</div>
-          <h3>Execução: 0–30 dias • KPI: Leads & Reuniões Qualificadas</h3>
-          <ul class="bullet-list" style="margin-top:10px;">
-            <li><strong>Tráfego pago, páginas & CRM</strong> (inclui Perfil no Google e Pixel/GTM)</li>
-            <li><strong>Identidade visual — harmonização</strong> (sem obrigar troca de logo)</li>
-            <li><strong>Copywriting & roteiros</strong></li>
-            <li><strong>Gestão de redes sociais</strong></li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <div class="scene-tag" style="color:var(--amber);">Médio Prazo • Contratar em ~50 dias</div>
-          <h3>Execução: 30–90 dias • KPI: Retenção em Vídeo & Conversas</h3>
-          <ul class="bullet-list" style="margin-top:10px;">
-            <li><strong>Filmes publicitários & Reels</strong></li>
-            <li><strong>Conteúdo para profissionais</strong></li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <div class="scene-tag" style="color:var(--muted);">Não Urgente • Avaliar em 4–6 meses</div>
-          <h3>Execução: Pós-validação • KPI: Adoção & Recorrência</h3>
-          <ul class="bullet-list" style="margin-top:10px;">
-            <li><strong>App / área do cliente</strong></li>
-            <li><strong>Documentário</strong></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="not-now-box">
-        <div class="scene-tag" style="color:var(--amber); margin-bottom:4px;">Não recomendamos agora</div>
-        <p style="font-size:0.92rem;"><strong>App / área do cliente neste primeiro ciclo:</strong> para uma consultoria em fase de estruturação de aquisição, um aplicativo próprio exige investimento e manutenção sem acelerar a geração de reuniões qualificadas; priorizar páginas de conversão, LinkedIn/redes, roteiros e mídia paga traz resultado mais rápido.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Cena 06: Simulador Interativo -->
-  <section id="cena-06">
-    <div class="container">
-      <div class="scene-tag">Cena 06 • Simulador Interativo</div>
-      <h2>Projeção de Leads, Clientes e Retorno em 12 Meses</h2>
-      <p class="lead">Divisão padrão da verba: 40% Google Ads • 35% Instagram/Meta Ads • 25% Click-to-WhatsApp.</p>
-
-      <div class="sim-grid">
-        <div class="card">
-          <div class="control-item">
-            <div class="control-head"><span>Verba Mensal de Mídia (R$)</span><span class="mono" id="lbl-verba">R$ 2.500</span></div>
-            <input id="rng-verba" type="range" min="1000" max="15000" step="500" value="2500" oninput="updateSim()">
-          </div>
-
-          <div class="control-item">
-            <div class="control-head"><span>Ticket Médio (R$)</span><span class="mono" id="lbl-ticket">R$ 2.500</span></div>
-            <input id="rng-ticket" type="range" min="500" max="15000" step="250" value="2500" oninput="updateSim()">
-          </div>
-
-          <div class="control-item">
-            <div class="control-head"><span>Taxa de Fechamento (%)</span><span class="mono" id="lbl-close">15%</span></div>
-            <input id="rng-close" type="range" min="5" max="50" step="1" value="15" oninput="updateSim()">
-          </div>
-
-          <div class="control-item">
-            <div class="control-head"><span>Meses de Recorrência (até 12)</span><span class="mono" id="lbl-months">4 meses</span></div>
-            <input id="rng-months" type="range" min="1" max="12" step="1" value="4" oninput="updateSim()">
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="roi-highlight" id="roi-headline">Cada R$ 1 vira R$ 0,00 em 12 meses</div>
-
-          <div class="scenario-cards">
-            <div class="card-stone">
-              <div class="scene-tag">Cenário Conservador</div>
-              <div style="font-size:0.88rem; margin-top:6px;">Leads/mês: <strong class="mono" id="cons-leads">0</strong></div>
-              <div style="font-size:0.88rem;">Clientes/mês (média): <strong class="mono" id="cons-clients">0.0</strong></div>
-              <div style="font-size:0.88rem;">Retorno 12m: <strong class="mono" id="cons-mult">0,00x</strong></div>
-            </div>
-
-            <div class="card-stone">
-              <div class="scene-tag" style="color:var(--emerald);">Cenário Provável</div>
-              <div style="font-size:0.88rem; margin-top:6px;">Leads/mês: <strong class="mono" id="prob-leads">0</strong></div>
-              <div style="font-size:0.88rem;">Clientes/mês (média): <strong class="mono" id="prob-clients">0.0</strong></div>
-              <div style="font-size:0.88rem;">Retorno 12m: <strong class="mono" id="prob-mult">0,00x</strong></div>
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <div class="lg:col-span-7 space-y-6">
+            <p class="mono text-xs uppercase tracking-[0.16em] text-flameRed font-bold">Núcleo de comunicação e tecnologia em vendas</p>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.1]">
+              A <span class="js-nome text-flameRed">Bernardo Consultoria</span> já tem a técnica. Falta ser encontrada por quem está pronto para contratar.
+            </h1>
+            <p class="text-base sm:text-lg text-inkMuted leading-relaxed max-w-2xl">
+              O próprio site da empresa diz que a estrutura <em>“começa uma migração para o digital”</em>. Mapeamos quem compra contabilidade em Natal, em que mês essa pessoa decide e o que ela precisa ouvir para chamar no WhatsApp. O objetivo deste plano é um só: <strong class="text-inkMain">mais clientes</strong>.
+            </p>
+            <p class="text-sm text-inkMuted">Preparado para: <strong class="text-inkMain">Berenice Bernardo</strong> • Assessoria Contábil &amp; Empresarial</p>
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="#diagnostico" class="inline-flex items-center min-h-[48px] px-6 rounded-xl bg-inkMain hover:bg-stone-800 text-white text-sm font-bold transition-colors">Ver diagnóstico ↓</a>
+              <a href="#personas" class="inline-flex items-center min-h-[48px] px-6 rounded-xl surface-card hover:bg-warmStone border border-warmBorder text-sm font-semibold transition-colors">Quem compra da Bernardo</a>
             </div>
           </div>
+          <aside class="lg:col-span-5 rounded-3xl surface-card border border-warmBorder p-6 sm:p-7 space-y-4" aria-label="Ficha do cliente">
+            <div class="flex items-center justify-between gap-3 pb-4 border-b border-warmBorder">
+              <div>
+                <div class="mono text-[11px] uppercase tracking-wider text-flameRed font-bold">Ficha verificada em 25/11/2026</div>
+                <h2 class="text-xl font-extrabold mt-0.5 js-nome">Bernardo Consultoria</h2>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-warmStone border border-warmBorder mono text-[11px] font-semibold">NATAL / RN</span>
+            </div>
+            <dl class="space-y-2.5 text-sm">
+              <div class="flex justify-between gap-4 pb-2 border-b border-warmBorder/70"><dt class="mono text-xs uppercase text-inkMuted">Liderança</dt><dd class="font-bold text-right">Berenice Bernardo</dd></div>
+              <div class="flex justify-between gap-4 pb-2 border-b border-warmBorder/70"><dt class="mono text-xs uppercase text-inkMuted">Frentes</dt><dd class="text-right">Contábil, Fiscal, DP, Trabalhista, Licitações, Legalização, IRPF</dd></div>
+              <div class="flex justify-between gap-4 pb-2 border-b border-warmBorder/70"><dt class="mono text-xs uppercase text-inkMuted">Escritório</dt><dd class="text-right text-inkMuted">Av. Lemuel Silva, 1911, Sala 406, Lagoa Nova</dd></div>
+              <div class="flex justify-between gap-4 pb-2 border-b border-warmBorder/70"><dt class="mono text-xs uppercase text-inkMuted">Atendimento</dt><dd class="text-right text-inkMuted">Seg–Sex, 08h às 18h</dd></div>
+              <div class="flex justify-between gap-4 pb-2 border-b border-warmBorder/70"><dt class="mono text-xs uppercase text-inkMuted">Site</dt><dd class="mono text-xs text-right">bernardoconsultoria.com.br</dd></div>
+              <div class="flex justify-between gap-4"><dt class="mono text-xs uppercase text-inkMuted">Google Maps</dt><dd class="mono text-xs font-bold text-flameRed text-right">Perfil não localizado</dd></div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
 
-          <div class="disclaimer-box">
-            <strong>Aviso importante:</strong> Esta simulação é uma projeção estimada e não garante resultado futuro. A verba simulada refere-se exclusivamente ao investimento direto em mídia (Google/Meta), sem incluir os honorários da Chama Cine.
+    <!-- ============================ CENA 01 • DIAGNÓSTICO ============================ -->
+    <section id="diagnostico" class="surface-stone border-b border-warmBorder py-16 sm:py-20 scroll-mt-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="max-w-3xl">
+          <div class="scene-tag mono text-xs uppercase tracking-[0.16em] text-flameRed font-bold mb-3">Cena 01 — Diagnóstico</div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">O que já funciona e onde os clientes estão escapando.</h2>
+          <p class="text-sm sm:text-base text-inkMuted mt-3 leading-relaxed">Cada ponto abaixo tem uma evidência. O que não conseguimos confirmar ficou marcado como “a validar na reunião”.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-6">
+          <div class="rounded-3xl surface-card border border-warmBorder p-6 sm:p-8 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-lg font-extrabold">3 pontos fortes a potencializar</h3>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 mono text-[11px] font-bold text-emerald-800">JÁ FUNCIONA</span>
+            </div>
+            <ul class="space-y-3 text-sm text-inkMuted">
+              <li class="p-4 rounded-2xl bg-warmBase/80 border border-warmBorder">
+                <strong class="text-inkMain block mb-1">Portfólio técnico amplo e raro no mesmo endereço</strong>
+                Contabilidade, fiscal, DP terceirizado, trabalhista, <strong>licitações</strong>, legalização e IRPF. Assessoria em licitações é um diferencial que os escritórios do topo da busca não comunicam.
+                <span class="block mono text-[11px] mt-2 text-emerald-800">Evidência: página inicial do site, 25/11/2026</span>
+              </li>
+              <li class="p-4 rounded-2xl bg-warmBase/80 border border-warmBorder">
+                <strong class="text-inkMain block mb-1">Base técnica pronta para receber tráfego</strong>
+                Domínio próprio com HTTPS, layout adaptado ao celular, link de WhatsApp Business, telefone fixo (84) 3346-3336 e horário publicado.
+                <span class="block mono text-[11px] mt-2 text-emerald-800">Evidência: código e rodapé do site, 25/11/2026</span>
+              </li>
+              <li class="p-4 rounded-2xl bg-warmBase/80 border border-warmBorder">
+                <strong class="text-inkMain block mb-1">Canais criados e liderança disposta a evoluir</strong>
+                Instagram, Facebook, YouTube e página de links já existem, e a empresa declara a migração para o digital. Isso encurta o caminho de implantação.
+                <span class="block mono text-[11px] mt-2 text-emerald-800">Evidência: links do rodapé e seção “Por que a Bernardo”</span>
+              </li>
+            </ul>
+          </div>
+          <div class="rounded-3xl surface-card border border-warmBorder p-6 sm:p-8 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-lg font-extrabold">3 gargalos de conversão</h3>
+              <span class="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-300 mono text-[11px] font-bold text-amber-800">ONDE VAZA</span>
+            </div>
+            <ul class="space-y-3 text-sm text-inkMuted">
+              <li class="p-4 rounded-2xl bg-warmBase/80 border border-warmBorder">
+                <strong class="text-inkMain block mb-1">Fora do mapa quando o empresário procura “contabilidade em Natal”</strong>
+                Não localizamos o Perfil da Empresa no Google. O mapa é ocupado por Joselino Tomas, Eduarda Lacerda e XCont.
+                <span class="block mt-2 text-inkMain"><strong>Impacto:</strong> quem busca com urgência (abrir empresa, trocar de contador) liga para quem aparece no mapa.</span>
+              </li>
+              <li class="p-4 rounded-2xl bg-warmBase/80 border border-warmBorder">
+                <strong class="text-inkMain block mb-1">Site sem rastreamento e com CTA indireto</strong>
+                Sem Meta Pixel, Google Tag Manager ou Analytics. O botão principal leva a uma página de serviços, não ao WhatsApp, e a página levou cerca de 6,7 s para carregar no nosso teste.
+                <span class="block mt-2 text-inkMain"><strong>Impacto:</strong> não dá para saber quantos contatos o site gera nem fazer remarketing com quem visitou.</span>
+              </li>
+              <li class="p-4 rounded-2xl bg-warmBase/80 border border-warmBorder">
+                <strong class="text-inkMain block mb-1">Marca fragmentada e pouco vídeo</strong>
+                O site aponta para <span class="mono text-xs">@bernardo_consultoria</span>, enquanto o perfil ativo analisado é <span class="mono text-xs">@bernardoconsultoria_</span>. Os concorrentes mais fortes publicam vídeos curtos com mais constância.
+                <span class="block mt-2 text-inkMain"><strong>Impacto:</strong> o cliente indicado encontra dois perfis e a autoridade se divide. <span class="mono text-[11px] text-amber-800">(frequência de vídeos: a validar)</span></span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="rounded-3xl surface-card border border-warmBorder p-6 sm:p-7 grid md:grid-cols-3 gap-6 text-sm">
+          <div><div class="mono text-xs uppercase font-bold text-flameRed mb-1.5">Busca orgânica no Google</div><p class="text-inkMuted">1º Azevedo Contabilidade • 2º Rui Cadete • 3º Quality Contabilidade • 4º Grupo Gestus.</p></div>
+          <div><div class="mono text-xs uppercase font-bold text-flameRed mb-1.5">Bloco de mapa local</div><p class="text-inkMuted">Joselino Tomas, Eduarda Lacerda, XCont, Interativa, ACG Contabilidade Empresarial e Certe Contabilidade.</p></div>
+          <div><div class="mono text-xs uppercase font-bold text-flameRed mb-1.5">Referências no Instagram</div><p class="text-inkMuted">@azevedocontabilidadern e @qualitycontabilidade: vídeo curto, pauta fiscal e oferta clara.</p></div>
+        </div>
+
+        <div class="rounded-3xl surface-card border border-warmBorder p-6 sm:p-8 space-y-4">
+          <div class="flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <span class="mono text-xs uppercase tracking-wider text-flameRed font-bold">Antes × Depois</span>
+              <h3 class="text-xl font-extrabold mt-0.5">Arraste para comparar o cenário atual com o ecossistema Chama Cine</h3>
+            </div>
+            <span id="comparePctLabel" class="mono text-xs font-bold px-3 py-1.5 rounded-xl bg-warmStone border border-warmBorder">50%</span>
+          </div>
+          <div id="compareStage" class="compare-stage rounded-2xl border border-warmBorder overflow-hidden bg-warmBase cursor-ew-resize">
+            <div class="p-4 sm:p-7 space-y-2.5">
+              <div class="flex items-center justify-between border-b border-warmBorder pb-2.5">
+                <span class="mono text-[11px] sm:text-xs font-bold uppercase text-inkMuted">Hoje, sem estrutura</span>
+                <span class="mono text-[11px] text-flameRed font-bold">ANTES</span>
+              </div>
+              <div class="ba-row rounded-xl surface-card border border-warmBorder"><span class="ba-k mono text-inkMuted">GOOGLE</span><div><div class="font-bold text-sm">Fora do mapa</div><p class="text-xs text-inkMuted">Quem busca “contabilidade em Natal” liga para o concorrente.</p></div></div>
+              <div class="ba-row rounded-xl surface-card border border-warmBorder"><span class="ba-k mono text-inkMuted">MARCA</span><div><div class="font-bold text-sm">Dois @ e visual disperso</div><p class="text-xs text-inkMuted">O cliente indicado não sabe qual perfil é o oficial.</p></div></div>
+              <div class="ba-row rounded-xl surface-card border border-warmBorder"><span class="ba-k mono text-inkMuted">CONTEÚDO</span><div><div class="font-bold text-sm">Vídeo raro, sem roteiro</div><p class="text-xs text-inkMuted">A técnica da Berenice não aparece para quem decide.</p></div></div>
+              <div class="ba-row rounded-xl surface-card border border-warmBorder"><span class="ba-k mono text-inkMuted">ATENDIMENTO</span><div><div class="font-bold text-sm">Conversa solta no WhatsApp</div><p class="text-xs text-inkMuted">Sem roteiro nem registro, o lead esfria e some.</p></div></div>
+              <div class="ba-row rounded-xl surface-card border border-warmBorder"><span class="ba-k mono text-inkMuted">RESULTADO</span><div><div class="font-bold text-sm">Ninguém sabe quanto custa um cliente</div><p class="text-xs text-inkMuted">Sem Pixel nem GTM, cada real é investido no escuro.</p></div></div>
+            </div>
+            <div id="compareAfter" class="compare-after p-4 sm:p-7 space-y-2.5 bg-gradient-to-br from-inkMain via-stone-900 to-[#3a0a08] text-white">
+              <div class="flex items-center justify-between border-b border-white/15 pb-2.5">
+                <span class="mono text-[11px] sm:text-xs font-bold uppercase text-red-300">Em 90 dias com a Chama Cine</span>
+                <span class="mono text-[11px] px-2 py-0.5 rounded bg-flameRed font-bold">DEPOIS</span>
+              </div>
+              <div class="ba-row rounded-xl bg-white/10 border border-white/15"><span class="ba-k mono text-red-300">GOOGLE</span><div><div class="font-bold text-sm">No mapa de Lagoa Nova</div><p class="text-xs text-stone-300">Perfil verificado, fotos de cinema e avaliações reais.</p></div></div>
+              <div class="ba-row rounded-xl bg-white/10 border border-white/15"><span class="ba-k mono text-red-300">MARCA</span><div><div class="font-bold text-sm">Um perfil, identidade harmônica</div><p class="text-xs text-stone-300">Mesmo padrão no anúncio, no site, no Google e no Instagram.</p></div></div>
+              <div class="ba-row rounded-xl bg-white/10 border border-white/15"><span class="ba-k mono text-red-300">CONTEÚDO</span><div><div class="font-bold text-sm">Berenice como autoridade em vídeo</div><p class="text-xs text-stone-300">Um gancho para cada perfil de cliente, toda semana.</p></div></div>
+              <div class="ba-row rounded-xl bg-white/10 border border-white/15"><span class="ba-k mono text-emerald-300">ATENDIMENTO</span><div><div class="font-bold text-sm">Roteiro + CRM: nenhum lead esquecido</div><p class="text-xs text-stone-300">Resposta rápida e conversa que vira reunião.</p></div></div>
+              <div class="ba-row rounded-xl bg-white/10 border border-white/15"><span class="ba-k mono text-emerald-300">RESULTADO</span><div><div class="font-bold text-sm">Custo por cliente medido todo mês</div><p class="text-xs text-stone-300">Relatório mostra quanto volta a cada real em tráfego.</p></div></div>
+            </div>
+            <div id="compareDivider" class="compare-divider"></div>
+            <div id="compareKnob" class="compare-knob" aria-hidden="true">↔</div>
+          </div>
+          <div class="flex items-center gap-4">
+            <label for="compareRange" class="mono text-xs text-inkMuted shrink-0">Posição</label>
+            <input id="compareRange" type="range" min="0" max="100" value="50" class="proposal-slider" aria-label="Posição do comparativo antes e depois" />
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Cena 07: Passo 2 -->
-  <section id="cena-07">
-    <div class="container">
-      <div class="scene-tag">Cena 07 • Passo 2 (Fechamento)</div>
-      <h2>Método em 5 Etapas e Próximo Passo</h2>
-      <p class="lead">Na reunião do Passo 2, calibramos os dados reais da operação na engrenagem interna, ajustamos o escopo e apresentamos valores.</p>
+    <!-- ============================ CENA 02 • PERSONAS ============================ -->
+    <section id="personas" class="border-b border-warmBorder py-16 sm:py-20 scroll-mt-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div class="max-w-3xl">
+          <div class="scene-tag mono text-xs uppercase tracking-[0.16em] text-flameRed font-bold mb-3">Cena 02 — Quem compra</div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Os 5 perfis que já procuram a Bernardo, mesmo sem saber o nome dela.</h2>
+          <p class="text-sm sm:text-base text-inkMuted mt-3 leading-relaxed">Ninguém acorda querendo “contratar uma contabilidade”. A pessoa tem um problema com data marcada: estourou o MEI, levou multa, precisa de CNPJ para um contrato, quer disputar um edital. Cada perfil abaixo tem um gatilho, uma busca e uma mensagem que converte.</p>
+        </div>
 
-      <div class="steps-5">
-        <div class="step-box"><strong>01 Diagnóstico</strong><br>Leitura da operação, canais e gargalos.</div>
-        <div class="step-box"><strong>02 Estratégia</strong><br>Definição de personas, funil e metas.</div>
-        <div class="step-box"><strong>03 Criação</strong><br>Roteiros, páginas, peças e rastreamento.</div>
-        <div class="step-box"><strong>04 Execução</strong><br>Publicação, mídia e rotina comercial.</div>
-        <div class="step-box"><strong>05 Otimização contínua</strong><br>Ajustes semanais e revisão no dia 15.</div>
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Perfis de cliente">
+          <!-- botões gerados pelo script -->
+          <div id="personaTabs" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div id="personaPanel" class="rounded-3xl surface-card border border-warmBorder p-6 sm:p-8" role="tabpanel" aria-live="polite"></div>
+
+        <div class="grid md:grid-cols-3 gap-4 text-sm">
+          <div class="rounded-2xl surface-stone border border-warmBorder p-5"><div class="mono text-[11px] uppercase text-flameRed font-bold">Leitura de mercado</div><p class="text-inkMuted mt-1.5">Em contabilidade a decisão é rara e cara de reverter: o cliente troca de escritório poucas vezes na vida. Quem aparece no momento do gatilho fica com o cliente por anos.</p></div>
+          <div class="rounded-2xl surface-stone border border-warmBorder p-5"><div class="mono text-[11px] uppercase text-flameRed font-bold">O que converte</div><p class="text-inkMuted mt-1.5">Resposta rápida, rosto conhecido e prova de que o escritório entende o problema específico. Por isso o plano combina busca no Google, vídeo com a Berenice e atendimento ágil no WhatsApp.</p></div>
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-5"><div class="mono text-[11px] uppercase text-emerald-800 font-bold">Prioridade sugerida</div><p class="text-inkMuted mt-1.5">1º PME insatisfeita (maior honorário) • 2º MEI em transição (maior volume) • 3º Empresas que licitam (menor concorrência).</p></div>
+        </div>
       </div>
+    </section>
 
-      <div class="closing-banner">
-        <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
-          <svg width="46" height="46" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-            <rect width="40" height="40" rx="10" fill="#1E1E24" stroke="#33333D"/>
-            <path d="M24.5 11.5C22.8 10.2 20.6 9.6 18.2 9.6C12.8 9.6 9.5 13.4 9.5 20C9.5 26.6 12.8 30.4 18.2 30.4C20.8 30.4 23.1 29.7 24.8 28.2L21.9 25.2C20.9 26 19.7 26.4 18.3 26.4C15.5 26.4 13.8 24.1 13.8 20C13.8 15.9 15.5 13.6 18.3 13.6C19.6 13.6 20.8 14 21.8 14.8L24.5 11.5Z" fill="#FCFBF8"/>
-            <path d="M21.5 21.5L23 17.5L25 19.6L27 16.5L29 19.6L31 17.5L32.5 21.5H21.5Z" fill="#E10600"/>
-          </svg>
-          <div>
-            <div style="font-weight:800; font-size:1.08rem;">Danny Araújo — Diretora Comercial</div>
-            <div style="font-size:0.88rem; color:#D4CFC6;">Chama Cine — Núcleo de Comunicação e Tecnologia em Vendas ("Nascidos do cinema, focados em conversão")</div>
-            <div style="font-size:0.82rem; color:#A8A298; margin-top:4px;">Centro Empresarial Oliveira, Rua José Ribeiro Dantas, 275, Sala 107, Lagoa Nova, Natal/RN • <a href="https://linkedin.com/company/chamacine" target="_blank" rel="noopener" style="color:#FF6B66;">linkedin.com/company/chamacine</a></div>
+    <!-- ============================ CENA 03 • VARREDURA 360° ============================ -->
+    <section id="varredura" class="surface-stone border-b border-warmBorder py-16 sm:py-20 scroll-mt-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="max-w-3xl">
+          <div class="scene-tag mono text-xs uppercase tracking-[0.16em] text-flameRed font-bold mb-3">Cena 03 — Varredura 360°</div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Índice de Maturidade Digital e mapa dos 7 canais.</h2>
+          <p class="text-sm sm:text-base text-inkMuted mt-3 leading-relaxed">Rubrica B2B da Chama Cine: cada canal recebe nota de 0 a 10 com critério escrito, multiplicada pelo peso do canal para quem vende para empresas.</p>
+        </div>
+        <div class="grid lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-4 rounded-3xl bg-inkMain text-white p-6 sm:p-8 space-y-6">
+            <div class="grid grid-cols-2 gap-4 text-center">
+              <div><div class="mono text-[11px] uppercase text-stone-400">Hoje</div><div id="scoreNow" class="mono text-5xl font-extrabold text-amber-400 mt-1">0</div><div class="text-xs text-stone-400">de 100</div></div>
+              <div><div class="mono text-[11px] uppercase text-stone-400">Potencial 90 dias</div><div id="scoreGoal" class="mono text-5xl font-extrabold text-emerald-400 mt-1">0</div><div class="text-xs text-stone-400">de 100</div></div>
+            </div>
+            <div class="space-y-2">
+              <div class="h-3 rounded-full bg-white/10 overflow-hidden relative" role="img" aria-label="Barra do índice atual e do potencial">
+                <div id="barGoal" class="absolute inset-y-0 left-0 bg-emerald-500/40"></div>
+                <div id="barNow" class="absolute inset-y-0 left-0 bg-amber-400"></div>
+              </div>
+              <p class="text-xs text-stone-300 leading-relaxed">Score = Σ (nota ÷ 10 × peso). O potencial considera o plano executado e é limitado a 95.</p>
+            </div>
+          </div>
+          <div class="lg:col-span-8 rounded-3xl surface-card border border-warmBorder p-4 sm:p-6 overflow-x-auto">
+            <table class="w-full text-sm min-w-[560px]">
+              <thead><tr class="mono text-[11px] uppercase text-inkMuted text-left border-b border-warmBorder"><th class="py-2 pr-3">Canal</th><th class="py-2 pr-3">Peso</th><th class="py-2 pr-3">Nota hoje</th><th class="py-2 pr-3">Critério observado</th><th class="py-2">Meta 90d</th></tr></thead>
+              <tbody id="rubricBody"></tbody>
+            </table>
           </div>
         </div>
-        <a id="closing-wa-btn" href="https://wa.me/5584974005115?text=Oi%20Danny%2C%20sou%20da%20Bernardo%20Consultoria.%20Recebi%20minha%20proposta%20e%20gostaria%20de%20seguir%20com%20uma%20reuni%C3%A3o%20final.%20Podemos%20marcar%3F" target="_blank" rel="noopener" class="btn-flame">Seguir para Reunião Final no WhatsApp</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer>
-    <div class="footer-wrap">
-      <div>
-        <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px;">
-          <svg width="24" height="24" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-            <rect width="40" height="40" rx="8" fill="#111111"/>
-            <path d="M24.5 11.5C22.8 10.2 20.6 9.6 18.2 9.6C12.8 9.6 9.5 13.4 9.5 20C9.5 26.6 12.8 30.4 18.2 30.4C20.8 30.4 23.1 29.7 24.8 28.2L21.9 25.2C20.9 26 19.7 26.4 18.3 26.4C15.5 26.4 13.8 24.1 13.8 20C13.8 15.9 15.5 13.6 18.3 13.6C19.6 13.6 20.8 14 21.8 14.8L24.5 11.5Z" fill="#FCFBF8"/>
-            <path d="M21.5 21.5L23 17.5L25 19.6L27 16.5L29 19.6L31 17.5L32.5 21.5H21.5Z" fill="#E10600"/>
-          </svg>
-          <span style="font-weight:800; color:var(--ink); letter-spacing:0.05em;">CHAMA CINE</span>
-          <span>— Núcleo de Comunicação e Tecnologia em Vendas</span>
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h3 class="text-xl font-extrabold">Mapa de canais: situação → ação → indicador</h3>
+            <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar canais por status">
+              <button type="button" class="chan-filter min-h-[44px] px-4 rounded-xl bg-inkMain text-white text-xs font-bold" data-filter="all" aria-pressed="true">Todos</button>
+              <button type="button" class="chan-filter min-h-[44px] px-4 rounded-xl surface-card border border-warmBorder text-xs font-semibold" data-filter="critico" aria-pressed="false">Crítico</button>
+              <button type="button" class="chan-filter min-h-[44px] px-4 rounded-xl surface-card border border-warmBorder text-xs font-semibold" data-filter="otimizar" aria-pressed="false">Otimizar</button>
+              <button type="button" class="chan-filter min-h-[44px] px-4 rounded-xl surface-card border border-warmBorder text-xs font-semibold" data-filter="oportunidade" aria-pressed="false">Oportunidade</button>
+            </div>
+          </div>
+          <div id="channelGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
         </div>
-        <div>"Nascidos do cinema, focados em conversão" • Danny Araújo, Diretora Comercial</div>
-        <div>Centro Empresarial Oliveira, Rua José Ribeiro Dantas, 275, Sala 107, Lagoa Nova, Natal/RN</div>
-        <div style="margin-top:6px;">
-          <a href="https://wa.me/5584974005115" target="_blank" rel="noopener">WhatsApp Danny (84) 97400-5115</a> •
-          <a href="https://wa.me/5584996305371" target="_blank" rel="noopener">WhatsApp Chama Cine (84) 99630-5371</a> •
-          <a href="https://instagram.com/chamacine" target="_blank" rel="noopener">@chamacine</a> •
-          <a href="https://chamacine.com.br" target="_blank" rel="noopener">chamacine.com.br</a> •
-          <a href="https://linkedin.com/company/chamacine" target="_blank" rel="noopener">LinkedIn</a>
-        </div>
-        <div style="margin-top:4px;">E-mails: <a href="mailto:adm@chamacine.com.br">adm@chamacine.com.br</a> • <a href="mailto:danicomercial.chamacine@gmail.com">danicomercial.chamacine@gmail.com</a></div>
       </div>
+    </section>
 
-      <button class="gear-btn" onclick="toggleDrawer(true)" aria-label="Abrir painel interno de calibração">⚙ Painel Interno</button>
+    <!-- ============================ CENA 04 • CRIAÇÃO ============================ -->
+    <section id="criacao" class="border-b border-warmBorder py-16 sm:py-20 scroll-mt-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="max-w-2xl">
+            <div class="scene-tag mono text-xs uppercase tracking-[0.16em] text-flameRed font-bold mb-3">Cena 04 — Criação</div>
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">O que vamos construir, antes de construir.</h2>
+            <p class="text-sm sm:text-base text-inkMuted mt-2">Toque nos elementos para ver gancho, formato e objetivo de cada peça.</p>
+          </div>
+          <div class="flex items-center gap-2.5 shrink-0">
+            <span class="px-3 py-1.5 rounded-full surface-card border border-warmBorder mono text-[11px] text-inkMuted">Protótipo ilustrativo — conteúdo final validado com o cliente</span>
+            <button type="button" id="btnToggleFocus" class="min-h-[44px] px-4 rounded-xl bg-inkMain hover:bg-stone-800 text-white mono text-xs font-semibold">Modo foco</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2.5" role="tablist" aria-label="Protótipos">
+          <button type="button" role="tab" aria-selected="true" data-tab="anuncio" class="mockup-tab min-h-[44px] px-5 rounded-xl text-xs sm:text-sm font-bold">1. Anúncios por perfil</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="instagram" class="mockup-tab min-h-[44px] px-5 rounded-xl text-xs sm:text-sm font-bold">2. Novo Instagram</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="landing" class="mockup-tab min-h-[44px] px-5 rounded-xl text-xs sm:text-sm font-bold">3. Página de conversão</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="google" class="mockup-tab min-h-[44px] px-5 rounded-xl text-xs sm:text-sm font-bold">4. Perfil no Google</button>
+        </div>
+
+        <!-- Aba • Anúncios por persona -->
+        <div id="panel-anuncio" role="tabpanel" class="mockup-panel rounded-3xl surface-card border border-warmBorder p-5 sm:p-8 space-y-6">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="mono text-xs font-bold text-inkMuted mr-1">Ver anúncio para:</span>
+            <div id="adPersonaBtns" class="flex flex-wrap gap-2"></div>
+          </div>
+          <div class="grid lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-5 rounded-2xl bg-warmBase/80 border border-warmBorder p-5 space-y-4">
+              <div class="flex items-center gap-2.5 text-xs">
+                <div class="w-9 h-9 rounded-full bg-inkMain text-white flex items-center justify-center font-bold js-iniciais">BC</div>
+                <div><div class="font-bold js-nome">Bernardo Consultoria</div><div class="mono text-[10px] text-inkMuted">Patrocinado • Natal/RN</div></div>
+              </div>
+              <div class="rounded-xl bg-inkMain text-white p-5 space-y-2.5 aspect-[4/5] max-w-full flex flex-col justify-end">
+                <div id="adChannel" class="mono text-[10px] uppercase tracking-wider text-red-300 font-bold"></div>
+                <p id="adHook" class="text-lg font-extrabold leading-snug"></p>
+                <p id="adSub" class="text-xs text-stone-300"></p>
+                <div class="pt-2"><span id="adCta" class="inline-block px-3 py-2 rounded-lg bg-white text-inkMain text-xs font-bold"></span></div>
+              </div>
+            </div>
+            <div class="lg:col-span-7 space-y-3 text-sm">
+              <h3 class="text-lg sm:text-xl font-extrabold">Roteiro de 30 s e palavras-chave</h3>
+              <div class="p-4 rounded-2xl bg-warmBase/80 border border-warmBorder"><div class="mono text-xs font-bold text-flameRed">00–03 s • Gancho</div><p id="adS1" class="text-inkMuted mt-1"></p></div>
+              <div class="p-4 rounded-2xl bg-warmBase/80 border border-warmBorder"><div class="mono text-xs font-bold">03–20 s • Autoridade</div><p id="adS2" class="text-inkMuted mt-1"></p></div>
+              <div class="p-4 rounded-2xl bg-warmBase/80 border border-warmBorder"><div class="mono text-xs font-bold">20–30 s • Chamada</div><p id="adS3" class="text-inkMuted mt-1"></p></div>
+              <div class="p-4 rounded-2xl bg-warmBase border border-warmBorder"><div class="mono text-xs font-bold">Google Ads • termos de busca</div><p id="adKw" class="mono text-xs text-inkMuted mt-1"></p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Aba • Instagram -->
+        <div id="panel-instagram" role="tabpanel" class="mockup-panel hidden rounded-3xl surface-card border border-warmBorder p-5 sm:p-8">
+          <div class="grid lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-5 flex justify-center">
+              <div class="phone">
+                <div class="phone-notch"></div>
+                <div class="p-4 space-y-3">
+                  <div class="flex items-center gap-3">
+                    <div class="w-16 h-16 rounded-full p-[3px] bg-gradient-to-tr from-flameRed to-amber-400 shrink-0"><div class="w-full h-full rounded-full bg-inkMain text-white flex items-center justify-center font-extrabold js-iniciais">BC</div></div>
+                    <div class="grid grid-cols-3 gap-2 text-center flex-1 text-[11px]"><div><div class="font-bold">—</div>posts</div><div><div class="font-bold">—</div>seguidores</div><div><div class="font-bold">—</div>seguindo</div></div>
+                  </div>
+                  <div class="text-xs space-y-0.5">
+                    <div class="font-extrabold flex flex-wrap items-center gap-1">Bernardo Consultoria | Contabilidade Natal <span class="mono text-[9px] px-1 rounded bg-sky-100 text-sky-800">Meta Verified*</span></div>
+                    <div class="text-inkMuted">Contabilidade, DP e Licitações para empresas em Natal/RN</div>
+                    <div class="text-inkMuted">📍 Lagoa Nova • Seg–Sex 8h–18h</div>
+                    <div class="text-inkMuted">👇 Fale com a equipe no WhatsApp</div>
+                    <div class="text-sky-800 font-semibold">bernardoconsultoria.com.br/contato</div>
+                  </div>
+                  <div class="grid grid-cols-5 gap-1.5 text-center">
+                    <button type="button" class="ig-item" data-info="Destaque Comece Aqui • Reel de 30 s: Berenice se apresenta, mostra o escritório em Lagoa Nova e explica como iniciar pelo WhatsApp. Objetivo: confiança no primeiro contato."><span class="block w-11 h-11 mx-auto rounded-full bg-flameRed text-white mono text-[10px] font-bold leading-[44px]">01</span><span class="text-[10px] font-semibold">Comece</span></button>
+                    <button type="button" class="ig-item" data-info="Destaque Trocar de contador • Passo a passo da migração assistida: o que a Bernardo pede, quanto tempo leva e o que o cliente não precisa fazer. Objetivo: derrubar a objeção “trocar dá trabalho”."><span class="block w-11 h-11 mx-auto rounded-full bg-warmStone border border-warmBorder mono text-[10px] font-bold leading-[42px]">02</span><span class="text-[10px] font-semibold">Trocar</span></button>
+                    <button type="button" class="ig-item" data-info="Destaque MEI → ME • O que muda quando passa do limite e como fazer a transição. Objetivo: captar MEIs em desenquadramento."><span class="block w-11 h-11 mx-auto rounded-full bg-warmStone border border-warmBorder mono text-[10px] font-bold leading-[42px]">03</span><span class="text-[10px] font-semibold">MEI</span></button>
+                    <button type="button" class="ig-item" data-info="Destaque Licitações • Como a assessoria prepara a empresa para disputar editais. Objetivo: posicionar o diferencial pouco explorado na praça."><span class="block w-11 h-11 mx-auto rounded-full bg-warmStone border border-warmBorder mono text-[10px] font-bold leading-[42px]">04</span><span class="text-[10px] font-semibold">Licitações</span></button>
+                    <button type="button" class="ig-item" data-info="Destaque Contato • Endereço, rota no Google Maps, horário e botão de WhatsApp. Objetivo: zero atrito para conversar."><span class="block w-11 h-11 mx-auto rounded-full bg-inkMain text-white mono text-[10px] font-bold leading-[44px]">05</span><span class="text-[10px] font-semibold">Contato</span></button>
+                  </div>
+                  <div id="igGrid" class="grid grid-cols-3 gap-1"></div>
+                </div>
+              </div>
+            </div>
+            <div class="lg:col-span-7 space-y-4">
+              <h3 class="text-lg sm:text-xl font-extrabold">Um único perfil, com 3 pilares de conteúdo</h3>
+              <div class="grid sm:grid-cols-3 gap-3 text-xs">
+                <div class="p-3 rounded-xl bg-inkMain text-white"><div class="mono text-[10px] text-red-300 font-bold">PILAR 1</div><div class="font-bold mt-1">Autoridade técnica</div><p class="text-stone-300 mt-1">Prazos, obrigações e decisões explicadas sem “contabilês”.</p></div>
+                <div class="p-3 rounded-xl bg-flameRed text-white"><div class="mono text-[10px] text-white/80 font-bold">PILAR 2</div><div class="font-bold mt-1">Showcase audiovisual</div><p class="text-white/85 mt-1">Berenice e equipe em vídeo com fotografia de cinema.</p></div>
+                <div class="p-3 rounded-xl bg-warmBase border border-warmBorder"><div class="mono text-[10px] text-emerald-800 font-bold">PILAR 3</div><div class="font-bold mt-1">Prova social e bastidores</div><p class="text-inkMuted mt-1">Depoimentos reais de clientes (a captar) e a rotina do escritório.</p></div>
+              </div>
+              <div class="p-4 rounded-2xl bg-warmBase border border-warmBorder text-sm text-inkMuted min-h-[96px]" aria-live="polite">
+                <strong class="mono uppercase text-xs text-inkMain">Leitura da peça:</strong>
+                <span id="igInspector" class="block mt-1">Toque num destaque ou num post da grade.</span>
+              </div>
+              <p class="text-xs text-inkMuted">*Meta Verified: solicitação incluída no plano. O selo depende de assinatura e de aprovação da Meta. Números de seguidores não são projetados no protótipo.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Aba • Landing -->
+        <div id="panel-landing" role="tabpanel" class="mockup-panel hidden rounded-3xl surface-card border border-warmBorder p-5 sm:p-8 space-y-4">
+          <div class="flex flex-wrap gap-2 text-[11px] mono">
+            <span class="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold">Meta Pixel + GTM</span>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold">Carregamento &lt; 2,5 s (meta)</span>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold">Lead direto no CRM</span>
+            <span class="px-2.5 py-1 rounded-full bg-warmStone border border-warmBorder">Protótipo ilustrativo</span>
+          </div>
+          <div class="rounded-2xl border border-warmBorder overflow-hidden">
+            <div class="flex items-center gap-2 px-4 py-2.5 bg-warmStone border-b border-warmBorder">
+              <span class="w-2.5 h-2.5 rounded-full bg-red-400"></span><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+              <span class="mono text-[11px] text-inkMuted ml-2 truncate">bernardoconsultoria.com.br/trocar-de-contador</span>
+            </div>
+            <div class="bg-inkMain text-white p-6 sm:p-10 space-y-4">
+              <div class="mono text-[10px] uppercase text-red-300 font-bold">Dobra 1 • Proposta de valor</div>
+              <h4 class="text-2xl sm:text-3xl font-extrabold leading-tight max-w-2xl">Trocar de contador em Natal sem parar sua empresa. A gente cuida da migração.</h4>
+              <p class="text-sm text-stone-300 max-w-xl">Contabilidade, fiscal, folha e licitações num só escritório em Lagoa Nova, com resposta pelo WhatsApp em horário comercial.</p>
+              <button type="button" class="lp-cta min-h-[48px] px-6 rounded-xl bg-flameRed text-white text-sm font-bold">Quero uma análise da minha empresa</button>
+              <p id="lpCtaPreview" class="text-xs text-stone-400 mono" aria-live="polite"></p>
+            </div>
+            <div class="bg-warmCard p-6 sm:p-10 grid md:grid-cols-3 gap-4 border-b border-warmBorder">
+              <div class="md:col-span-3 mono text-[10px] uppercase text-flameRed font-bold">Dobra 2 • Diferenciais e prova social</div>
+              <div class="p-4 rounded-xl bg-warmBase border border-warmBorder text-sm"><strong>Migração assistida</strong><p class="text-xs text-inkMuted mt-1">Pedimos os arquivos ao contador anterior por você.</p></div>
+              <div class="p-4 rounded-xl bg-warmBase border border-warmBorder text-sm"><strong>7 frentes integradas</strong><p class="text-xs text-inkMuted mt-1">Do CNPJ à folha e às licitações.</p></div>
+              <div class="p-4 rounded-xl bg-warmBase border border-dashed border-warmBorder text-sm"><strong>Depoimento real de cliente</strong><p class="text-xs text-inkMuted mt-1">(a captar na primeira diária de gravação)</p></div>
+            </div>
+            <div class="bg-warmCard p-6 sm:p-10 space-y-3">
+              <div class="mono text-[10px] uppercase text-flameRed font-bold">Dobra 3 • Oferta e agendamento</div>
+              <h5 class="text-xl font-extrabold">Análise gratuita de 20 minutos: impostos, pendências e enquadramento</h5>
+              <p class="text-sm text-inkMuted">Oferta de entrada sugerida, a definir com a Berenice. Formulário curto (nome, CNPJ, principal dúvida) que abre a conversa já qualificada no WhatsApp e registra o lead no CRM.</p>
+            </div>
+          </div>
+          <p class="text-xs text-inkMuted">Uma página por perfil: /trocar-de-contador, /mei-para-me, /abrir-empresa-natal e /assessoria-licitacoes. Cada anúncio leva à página que fala exatamente do problema de quem clicou.</p>
+        </div>
+
+        <!-- Aba • Google -->
+        <div id="panel-google" role="tabpanel" class="mockup-panel hidden rounded-3xl surface-card border border-warmBorder p-5 sm:p-8">
+          <div class="grid lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-6 rounded-2xl bg-white border border-warmBorder p-5 space-y-4 shadow-sm">
+              <div class="h-28 rounded-xl bg-gradient-to-br from-inkMain via-stone-700 to-flameRed flex items-end p-3"><span class="mono text-[10px] text-white/80">Fotos do escritório (produção Chama Cine)</span></div>
+              <div>
+                <h4 class="text-lg font-extrabold js-nome">Bernardo Consultoria</h4>
+                <div class="text-xs text-inkMuted">Contador • Lagoa Nova, Natal/RN</div>
+                <div class="text-xs mt-1"><span class="text-emerald-700 font-bold">Aberto</span> • Seg–Sex 08:00–18:00</div>
+              </div>
+              <div class="grid grid-cols-4 gap-2 text-center text-[11px] font-semibold text-sky-800">
+                <div class="py-2 rounded-lg bg-sky-50">Rotas</div><div class="py-2 rounded-lg bg-sky-50">Ligar</div><div class="py-2 rounded-lg bg-sky-50">WhatsApp</div><div class="py-2 rounded-lg bg-sky-50">Site</div>
+              </div>
+              <div class="text-xs text-inkMuted space-y-1 border-t border-warmBorder pt-3"><div>📍 Av. Lemuel Silva, 1911, Sala 406</div><div>📞 (84) 3346-3336</div></div>
+              <div class="p-3 rounded-xl bg-warmBase border border-dashed border-warmBorder text-xs text-inkMuted">Avaliações: espaço para avaliações reais de clientes, captadas com a rotina ao lado. Nenhuma nota é projetada.</div>
+            </div>
+            <div class="lg:col-span-6 space-y-3 text-sm">
+              <h3 class="text-lg sm:text-xl font-extrabold">Por que o Google vem primeiro</h3>
+              <p class="text-inkMuted">Quem procura contador tem urgência e data marcada. Essa busca termina no mapa, e hoje a Bernardo não está nele.</p>
+              <ul class="space-y-2 text-inkMuted">
+                <li class="p-3 rounded-xl bg-warmBase border border-warmBorder"><strong class="text-inkMain">Criação e verificação</strong> com categoria “Contador” e serviços secundários (abertura de empresa, DP, licitações).</li>
+                <li class="p-3 rounded-xl bg-warmBase border border-warmBorder"><strong class="text-inkMain">Fotos e vídeo</strong> do escritório e da equipe, produzidos pela Chama Cine.</li>
+                <li class="p-3 rounded-xl bg-warmBase border border-warmBorder"><strong class="text-inkMain">Captação de avaliações reais:</strong> pedido pós-atendimento por WhatsApp com link direto. Sem avaliações compradas.</li>
+                <li class="p-3 rounded-xl bg-warmBase border border-warmBorder"><strong class="text-inkMain">Posts semanais</strong> com prazos fiscais e perguntas frequentes.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ CENA 05 • PLANO POR URGÊNCIA ============================ -->
+    <section id="plano" class="surface-stone border-b border-warmBorder py-16 sm:py-20 scroll-mt-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="max-w-3xl">
+          <div class="scene-tag mono text-xs uppercase tracking-[0.16em] text-flameRed font-bold mb-3">Cena 05 — Plano de ação</div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">O que fazer agora, o que vem depois e o que pode esperar.</h2>
+          <p class="text-sm sm:text-base text-inkMuted mt-3 leading-relaxed">A ordem segue o calendário de quem compra contabilidade. Quem estiver no ar antes de janeiro pega a maior janela de troca de contador e abertura de empresas do ano.</p>
+        </div>
+
+        <!-- Calendário de conversão -->
+        <div class="rounded-3xl surface-card border border-warmBorder p-5 sm:p-7 space-y-4">
+          <h3 class="text-lg font-extrabold">Calendário de decisão do cliente de contabilidade</h3>
+          <div class="overflow-x-auto">
+            <ol class="grid grid-cols-5 gap-2 min-w-[640px] text-xs">
+              <li class="p-3 rounded-xl bg-inkMain text-white"><div class="mono font-bold text-red-300">DEZ/2026</div><p class="mt-1 text-stone-300">Fechamento do ano e planejamento tributário. O empresário decide se troca de contador.</p></li>
+              <li class="p-3 rounded-xl bg-flameRed text-white"><div class="mono font-bold">JAN/2027</div><p class="mt-1 text-white/90">Janela de opção pelo Simples Nacional, abertura de empresas e MEIs que estouraram o limite.</p></li>
+              <li class="p-3 rounded-xl bg-warmBase border border-warmBorder"><div class="mono font-bold">FEV/2027</div><p class="mt-1 text-inkMuted">Ajuste das campanhas e preparação dos vídeos para a temporada de IRPF.</p></li>
+              <li class="p-3 rounded-xl bg-warmBase border border-warmBorder"><div class="mono font-bold">MAR–MAI/2027</div><p class="mt-1 text-inkMuted">IRPF e declaração anual do MEI. O sócio que declara IR vira porta para o CNPJ.</p></li>
+              <li class="p-3 rounded-xl bg-warmBase border border-warmBorder"><div class="mono font-bold">JUN–DEZ/2027</div><p class="mt-1 text-inkMuted">Editais o ano todo, expansão e retenção dos clientes conquistados.</p></li>
+            </ol>
+          </div>
+          <p class="text-[11px] text-inkMuted">Datas oficiais (Simples Nacional, IRPF, DASN-SIMEI) são publicadas a cada ano pela Receita Federal e confirmadas na reunião.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h3 class="text-xl font-extrabold">Frentes da Chama Cine indicadas para a <span class="js-nome">Bernardo Consultoria</span></h3>
+          <span class="mono text-xs font-bold px-3 py-1.5 rounded-xl bg-white border border-warmBorder">Marcadas: <span id="planCount">0</span></span>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-6 items-start">
+          <!-- IMEDIATO -->
+          <div class="space-y-4">
+            <div class="rounded-2xl bg-flameRed text-white p-5">
+              <div class="mono text-xs font-bold">URGÊNCIA IMEDIATA • DIAS 0–30</div>
+              <p class="text-sm mt-1 text-white/90">Contratar até <strong>05/12/2026</strong>. Campanhas no ar até <strong>20/12</strong>, a tempo da janela de janeiro.</p>
+              <p class="text-xs mt-2 text-white/80">Por quê: estanca o vazamento. Sem isso, cada real em vídeo ou rede social chega num funil que não mede nem responde.</p>
+            </div>
+            <label class="urg-card block rounded-2xl surface-card border border-warmBorder p-5 space-y-2 cursor-pointer">
+              <div class="flex items-start gap-3"><input type="checkbox" class="plan-check mt-1 w-5 h-5 accent-[#E10600]" data-service="Tráfego pago, páginas de conversão e CRM" checked /><div><div class="font-extrabold">Tráfego pago, páginas &amp; CRM</div><div class="mono text-[11px] text-inkMuted">Execução: 10–15 dias para o 1º anúncio</div></div></div>
+              <p class="text-xs text-inkMuted">Perfil no Google, Pixel e GTM no site, páginas por perfil de cliente, Google Ads de busca e Click-to-WhatsApp, CRM para nenhum lead esfriar.</p>
+              <p class="mono text-[11px] text-emerald-800">KPI: custo por lead e tempo de 1ª resposta</p>
+            </label>
+            <label class="urg-card block rounded-2xl surface-card border border-warmBorder p-5 space-y-2 cursor-pointer">
+              <div class="flex items-start gap-3"><input type="checkbox" class="plan-check mt-1 w-5 h-5 accent-[#E10600]" data-service="Identidade visual: harmonização da marca" checked /><div><div class="font-extrabold">Identidade visual: harmonização</div><div class="mono text-[11px] text-inkMuted">Execução: 10–15 dias</div></div></div>
+              <p class="text-xs text-inkMuted">Sem obrigação de trocar a logo. Paleta, tipografia e modelos únicos para anúncios, Instagram, página e Google, para o cliente reconhecer a Bernardo em todo ponto de contato.</p>
+              <p class="mono text-[11px] text-emerald-800">KPI: um só @ e padrão aplicado em 100% das peças</p>
+            </label>
+            <label class="urg-card block rounded-2xl surface-card border border-warmBorder p-5 space-y-2 cursor-pointer">
+              <div class="flex items-start gap-3"><input type="checkbox" class="plan-check mt-1 w-5 h-5 accent-[#E10600]" data-service="Copywriting e roteiros de atendimento" checked /><div><div class="font-extrabold">Copywriting &amp; roteiros</div><div class="mono text-[11px] text-inkMuted">Execução: 7 dias</div></div></div>
+              <p class="text-xs text-inkMuted">Textos dos anúncios e páginas por perfil, oferta de entrada e roteiro de resposta no WhatsApp para transformar conversa em reunião.</p>
+              <p class="mono text-[11px] text-emerald-800">KPI: % de conversas que viram reunião</p>
+            </label>
+            <label class="urg-card block rounded-2xl surface-card border border-warmBorder p-5 space-y-2 cursor-pointer">
+              <div class="flex items-start gap-3"><input type="checkbox" class="plan-check mt-1 w-5 h-5 accent-[#E10600]" data-service="Gestão de redes sociais" checked /><div><div class="font-extrabold">Gestão de redes sociais</div><div class="mono text-[11px] text-inkMuted">Início: 7 dias • depois, calendário mensal</div></div></div>
+              <p class="text-xs text-inkMuted">Unificação do Instagram num só @ já na 1ª semana, nova bio e destaques, grade nos 3 pilares e calendário puxado pelos prazos fiscais. Quem clica no anúncio precisa encontrar um perfil vivo.</p>
+              <p class="mono text-[11px] text-emerald-800">KPI: cliques no link e mensagens</p>
+            </label>
+          </div>
+
+          <!-- MÉDIO -->
+          <div class="space-y-4">
+            <div class="rounded-2xl bg-inkMain text-white p-5">
+              <div class="mono text-xs font-bold text-amber-300">MÉDIO PRAZO • DIAS 30–90</div>
+              <p class="text-sm mt-1 text-stone-300">Contratar até <strong class="text-white">15/01/2027</strong>. Gravação em janeiro, vídeos no ar em <strong class="text-white">fevereiro</strong>, antes da temporada de IRPF.</p>
+              <p class="text-xs mt-2 text-stone-400">Por quê: com o funil medindo, o vídeo baixa o custo por lead e faz o cliente chegar já confiando na Berenice.</p>
+            </div>
+            <label class="urg-card block rounded-2xl surface-card border border-warmBorder p-5 space-y-2 cursor-pointer">
+              <div class="flex items-start gap-3"><input type="checkbox" class="plan-check mt-1 w-5 h-5 accent-[#E10600]" data-service="Filmes publicitários e Reels" checked /><div><div class="font-extrabold">Filmes publicitários &amp; Reels</div><div class="mono text-[11px] text-inkMuted">Execução: 10 dias de pré + 1 diária + 15 dias de edição</div></div></div>
+              <p class="text-xs text-inkMuted">Banco de criativos com um gancho para cada perfil de cliente e um filme de marca de 30 s com linguagem de cinema.</p>
+              <p class="mono text-[11px] text-emerald-800">KPI: retenção nos 3 s e queda do CPL</p>
+            </label>
+            <label class="urg-card block rounded-2xl surface-card border border-warmBorder p-5 space-y-2 cursor-pointer">
+              <div class="flex items-start gap-3"><input type="checkbox" class="plan-check mt-1 w-5 h-5 accent-[#E10600]" data-service="Conteúdo de autoridade para a Berenice" /><div><div class="font-extrabold">Conteúdo para profissionais</div><div class="mono text-[11px] text-inkMuted">Execução: contínua, a partir do 2º mês</div></div></div>
+              <p class="text-xs text-inkMuted">Berenice como autoridade em Natal: Instagram e LinkedIn com pautas que respondem as dúvidas de cada perfil de cliente.</p>
+              <p class="mono text-[11px] text-emerald-800">KPI: conversas vindas do orgânico</p>
+            </label>
+          </div>
+
+          <!-- NÃO URGENTE -->
+          <div class="space-y-4">
+            <div class="rounded-2xl bg-warmCard border border-warmBorder p-5">
+              <div class="mono text-xs font-bold text-emerald-700">NÃO URGENTE • APÓS 90 DIAS</div>
+              <p class="text-sm mt-1 text-inkMuted">Avaliar em <strong class="text-inkMain">abril–maio/2027</strong>, depois do IRPF, com os dados dos primeiros meses.</p>
+              <p class="text-xs mt-2 text-inkMuted">Por quê: estas frentes aumentam retenção e valor do cliente, mas só compensam com a base crescendo.</p>
+            </div>
+            <label class="urg-card block rounded-2xl surface-card border border-warmBorder p-5 space-y-2 cursor-pointer">
+              <div class="flex items-start gap-3"><input type="checkbox" class="plan-check mt-1 w-5 h-5 accent-[#E10600]" data-service="App nativo / área do cliente" /><div><div class="font-extrabold">App nativo / área do cliente</div><div class="mono text-[11px] text-inkMuted">Execução: 60–90 dias</div></div></div>
+              <p class="text-xs text-inkMuted">Envio de documentos, lembretes de prazos e guias num só lugar. Diferencial de retenção e argumento de venda contra escritórios analógicos.</p>
+              <p class="mono text-[11px] text-emerald-800">KPI: cancelamentos e honorário médio</p>
+            </label>
+            <label class="urg-card block rounded-2xl surface-card border border-warmBorder p-5 space-y-2 cursor-pointer">
+              <div class="flex items-start gap-3"><input type="checkbox" class="plan-check mt-1 w-5 h-5 accent-[#E10600]" data-service="Documentário institucional" /><div><div class="font-extrabold">Documentário institucional</div><div class="mono text-[11px] text-inkMuted">Execução: 30–45 dias</div></div></div>
+              <p class="text-xs text-inkMuted">A história da Bernardo e de clientes reais, para site, LinkedIn e reuniões com empresas maiores.</p>
+              <p class="mono text-[11px] text-emerald-800">KPI: fechamento em contas de maior porte</p>
+            </label>
+            <div class="rounded-2xl border border-dashed border-warmBorder p-5 text-xs text-inkMuted">
+              <div class="font-extrabold text-inkMain text-sm">Não recomendamos agora</div>
+              <p class="mt-1">Mascote ou personagem 3D. Em contabilidade para empresas, quem converte é um rosto humano de confiança, e esse rosto é a Berenice.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-white border border-warmBorder flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm">
+          <div><span class="mono text-xs uppercase font-bold text-inkMuted">Prioridade marcada:</span> <span id="planSummary" class="font-semibold ml-1"></span></div>
+          <a href="#" data-wa="servicos" class="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-flameRed hover:bg-crimsonDeep text-white text-xs font-bold shrink-0">Enviar seleção à Danny ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ CENA 06 • SIMULADOR ============================ -->
+    <section id="simulador" class="border-b border-warmBorder py-16 sm:py-20 scroll-mt-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div class="max-w-3xl">
+          <div class="scene-tag mono text-xs uppercase tracking-[0.16em] text-flameRed font-bold mb-3">Cena 06 — Simulador</div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Quantos clientes novos a mídia paga pode trazer.</h2>
+          <p class="text-sm sm:text-base text-inkMuted mt-3">Ajuste a verba, o honorário médio e a taxa de fechamento. Em contabilidade o cliente paga todo mês, então veja também a visão de 12 meses.</p>
+        </div>
+        <div class="grid lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-5 rounded-3xl surface-card border border-warmBorder p-6 sm:p-7 space-y-6">
+            <div>
+              <div class="flex items-baseline justify-between">
+                <label for="simBudget" class="mono text-xs uppercase font-bold">Verba mensal em mídia</label>
+                <output id="simBudgetLabel" for="simBudget" class="mono text-2xl font-extrabold text-flameRed">R$ 1.500</output>
+              </div>
+              <input id="simBudget" type="range" min="600" max="10000" step="100" value="1500" class="proposal-slider mt-3" aria-label="Verba mensal em mídia, de 600 a 10 mil reais" />
+              <div class="flex justify-between mono text-[11px] text-inkMuted mt-1"><span>R$ 600</span><span>R$ 10.000</span></div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="text-xs font-semibold">Honorário médio (R$/mês)
+                <input id="simTicket" type="number" min="100" step="50" value="800" inputmode="numeric" class="mt-1 w-full min-h-[44px] px-3 rounded-xl border border-warmBorder bg-warmBase mono text-sm" />
+              </label>
+              <label class="text-xs font-semibold">Fechamento conservador (%)
+                <input id="simCloseCons" type="number" min="1" max="100" step="1" value="8" inputmode="numeric" class="mt-1 w-full min-h-[44px] px-3 rounded-xl border border-warmBorder bg-warmBase mono text-sm" />
+              </label>
+              <label class="text-xs font-semibold">Fechamento provável (%)
+                <input id="simCloseProb" type="number" min="1" max="100" step="1" value="15" inputmode="numeric" class="mt-1 w-full min-h-[44px] px-3 rounded-xl border border-warmBorder bg-warmBase mono text-sm" />
+              </label>
+              <label class="text-xs font-semibold flex flex-col justify-end">
+                <span class="flex items-center gap-2 min-h-[44px] px-3 rounded-xl border border-warmBorder bg-warmBase cursor-pointer"><input id="simLtv" type="checkbox" class="w-5 h-5 accent-[#E10600]" /> Ver 12 meses</span>
+              </label>
+            </div>
+            <table class="w-full text-xs mono">
+              <caption class="text-left text-inkMuted pb-2 font-sans font-semibold">Divisão da verba e CPL de referência (conservador / provável)</caption>
+              <tbody id="simSplit"></tbody>
+            </table>
+          </div>
+          <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4">
+            <div class="sm:col-span-2 rounded-3xl bg-gradient-to-br from-emerald-50 to-warmCard border border-emerald-200 p-6 sm:p-7">
+              <div class="mono text-[11px] uppercase font-bold text-emerald-800">Retorno médio por real investido em tráfego</div>
+              <div class="flex flex-wrap items-end gap-x-4 gap-y-1 mt-2">
+                <span class="text-sm font-semibold text-inkMuted">Cada <strong class="text-inkMain">R$ 1</strong> vira</span>
+                <span id="roiAvg12" class="mono text-5xl sm:text-6xl font-extrabold text-emerald-700 leading-none">R$ 0</span>
+                <span class="text-sm font-semibold text-inkMuted">em honorários em 12 meses</span>
+              </div>
+              <p class="text-xs text-inkMuted mt-3">Média entre os dois cenários: <span id="roiRange" class="mono font-bold text-inkMain"></span>. No 1º mês, a média é <span id="roiAvg1" class="mono font-bold text-inkMain"></span>: o retorno cresce porque o cliente de contabilidade paga todo mês.</p>
+            </div>
+            <div class="rounded-3xl surface-card border border-warmBorder p-6 space-y-4">
+              <div class="flex justify-between mono text-xs"><span class="font-bold">CENÁRIO CONSERVADOR</span><span class="text-inkMuted">CPL alto</span></div>
+              <dl class="grid grid-cols-2 gap-4 mono">
+                <div><dt class="text-[11px] text-inkMuted">Leads/mês</dt><dd id="consLeads" class="text-2xl font-extrabold">0</dd></div>
+                <div><dt class="text-[11px] text-inkMuted">CPL médio</dt><dd id="consCpl" class="text-2xl font-extrabold">—</dd></div>
+                <div><dt class="text-[11px] text-inkMuted">Novos clientes</dt><dd id="consClients" class="text-2xl font-extrabold">0</dd></div>
+                <div><dt class="text-[11px] text-inkMuted">ROAS</dt><dd id="consRoas" class="text-2xl font-extrabold">—</dd></div>
+                <div class="col-span-2"><dt class="text-[11px] text-inkMuted js-rev-label">Receita em honorários (1º mês)</dt><dd id="consRev" class="text-2xl font-extrabold">—</dd></div>
+              </dl>
+            </div>
+            <div class="rounded-3xl bg-inkMain text-white p-6 space-y-4">
+              <div class="flex justify-between mono text-xs"><span class="font-bold text-red-300">CENÁRIO PROVÁVEL</span><span class="text-stone-400">com otimização</span></div>
+              <dl class="grid grid-cols-2 gap-4 mono">
+                <div><dt class="text-[11px] text-stone-400">Leads/mês</dt><dd id="probLeads" class="text-2xl font-extrabold">0</dd></div>
+                <div><dt class="text-[11px] text-stone-400">CPL médio</dt><dd id="probCpl" class="text-2xl font-extrabold">—</dd></div>
+                <div><dt class="text-[11px] text-stone-400">Novos clientes</dt><dd id="probClients" class="text-2xl font-extrabold text-emerald-400">0</dd></div>
+                <div><dt class="text-[11px] text-stone-400">ROAS</dt><dd id="probRoas" class="text-2xl font-extrabold text-emerald-400">—</dd></div>
+                <div class="col-span-2"><dt class="text-[11px] text-stone-400 js-rev-label">Receita em honorários (1º mês)</dt><dd id="probRev" class="text-2xl font-extrabold">—</dd></div>
+              </dl>
+            </div>
+            <p id="simHint" class="sm:col-span-2 text-xs text-amber-800 hidden">Com esta verba o mês funciona como fase de aprendizado: o foco é gerar dados e calibrar o custo por contato.</p>
+            <div class="sm:col-span-2 rounded-2xl bg-warmBase border border-warmBorder p-4 text-xs text-inkMuted leading-relaxed">
+              <strong class="text-inkMain">Nota metodológica.</strong> Projeção estimada, não garantia de resultado. Fórmulas: leads = Σ (verba do canal ÷ CPL do canal); clientes = leads × fechamento; receita = clientes × honorário; ROAS = receita ÷ verba. Leads arredondados para baixo; clientes mostrados como média esperada por mês (1,8 = quase 2 clientes). O retorno em 12 meses considera que o cliente conquistado permanece pagando honorários no ano. CPLs são premissas de referência da Chama Cine para serviços B2B locais no Nordeste (2025–2026), sem ajuste regional adicional, e serão recalibrados com os dados reais dos primeiros 30 dias. O honorário médio é referência e pode ser ajustado com o número real da Bernardo. O investimento em mídia é pago diretamente ao Google/Meta e não inclui os serviços da Chama Cine.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ CENA 07 • PASSO 2 ============================ -->
+    <section id="passo2" class="py-16 sm:py-20 scroll-mt-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <ol class="grid grid-cols-2 sm:grid-cols-5 gap-2.5" aria-label="Método Chama Cine">
+          <li class="p-3 rounded-xl surface-card border border-warmBorder"><div class="mono text-[10px] font-bold text-flameRed">01</div><div class="text-xs font-bold mt-0.5">Diagnóstico ✓</div></li>
+          <li class="p-3 rounded-xl surface-card border border-warmBorder"><div class="mono text-[10px] font-bold text-flameRed">02</div><div class="text-xs font-bold mt-0.5">Estratégia</div></li>
+          <li class="p-3 rounded-xl surface-card border border-warmBorder"><div class="mono text-[10px] font-bold text-flameRed">03</div><div class="text-xs font-bold mt-0.5">Criação</div></li>
+          <li class="p-3 rounded-xl surface-card border border-warmBorder"><div class="mono text-[10px] font-bold text-flameRed">04</div><div class="text-xs font-bold mt-0.5">Execução</div></li>
+          <li class="p-3 rounded-xl surface-card border border-warmBorder col-span-2 sm:col-span-1"><div class="mono text-[10px] font-bold text-emerald-700">05</div><div class="text-xs font-bold mt-0.5">Otimização contínua</div></li>
+        </ol>
+        <div class="rounded-3xl bg-inkMain text-white p-7 sm:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-10">
+          <div class="space-y-5 max-w-2xl">
+            <div class="scene-tag mono text-xs uppercase tracking-widest text-red-300 font-bold">Cena 07 — Passo 2 de 2</div>
+            <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight">Pronta para o próximo passo?</h2>
+            <p class="text-sm sm:text-base text-stone-300 leading-relaxed">
+              Você acabou de ver o Passo 1: o raio-x completo do potencial digital da <span class="js-nome">Bernardo Consultoria</span> e a arquitetura técnica que vamos construir. No <strong class="text-white">Passo 2</strong>, nossa Diretora Comercial apresenta o escopo fechado e a proposta financeira sob medida para iniciar sua operação.
+            </p>
+            <a href="#" data-wa class="inline-flex items-center gap-2 min-h-[52px] px-7 rounded-xl bg-flameRed hover:bg-crimsonDeep text-white text-sm font-bold transition-colors">Agendar reunião com a Danny <span aria-hidden="true">→</span></a>
+            <p class="text-xs text-stone-400">Diagnóstico válido até 10/12/2026. Para pegar a janela de janeiro, o ideal é decidir até 05/12.</p>
+          </div>
+          <div class="lg:w-80 rounded-2xl bg-white/5 border border-white/15 p-5 text-xs space-y-1.5 shrink-0">
+            <div class="mono text-[10px] uppercase font-bold text-red-300">Assinatura</div>
+            <div class="text-base font-extrabold">Danny Araújo</div>
+            <div class="text-stone-300">Diretora Comercial | Chama Cine</div>
+            <div class="pt-3 mt-2 border-t border-white/15 mono text-[11px] space-y-1 text-stone-200">
+              <div>WhatsApp Danny: (84) 97400-5115</div>
+              <div>Chama Cine: (84) 99630-5371</div>
+              <div>adm@chamacine.com.br</div>
+              <div>danicomercial.chamacine@gmail.com</div>
+              <div>@chamacine • chamacine.com.br</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="surface-card border-t border-warmBorder py-8 text-xs text-inkMuted">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div><strong class="text-inkMain font-extrabold">CHAMA CINE</strong> • Centro Empresarial Oliveira, Rua José Ribeiro Dantas, 275, Sala 107, Lagoa Nova, Natal/RN</div>
+      <div class="flex items-center gap-3">
+        <span class="mono">Documento confidencial • Passo 1 de 2</span>
+        <button type="button" id="btnOpenModal" class="w-11 h-11 rounded-xl hover:bg-warmStone flex items-center justify-center text-base" aria-label="Personalizar proposta">⚙</button>
+      </div>
     </div>
   </footer>
-  <div class="chama-stripe"></div>
 
-  <!-- Gear Drawer -->
-  <div id="drawer-backdrop" class="drawer-backdrop" onclick="if(event.target===this)toggleDrawer(false)">
-    <div class="drawer-panel">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
-        <h3>⚙ Calibração ao Vivo (Passo 2)</h3>
-        <button class="btn-outline" style="padding:6px 12px;" onclick="toggleDrawer(false)">Fechar</button>
+  <a href="#" data-wa class="wa-float lg:hidden fixed bottom-4 right-4 z-50 w-14 h-14 rounded-full bg-emerald-600 shadow-xl flex items-center justify-center" aria-label="Falar com a Danny no WhatsApp">
+    <svg viewBox="0 0 24 24" class="w-7 h-7 fill-white" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>
+  </a>
+
+  <!-- Modal de personalização (uso interno na reunião) -->
+  <div id="custom-modal" class="hidden fixed inset-0 z-[60] bg-black/50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl bg-warmCard border border-warmBorder p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 id="modalTitle" class="text-lg font-extrabold">Personalizar proposta</h2>
+        <button type="button" id="btnCloseModal" class="w-11 h-11 rounded-xl hover:bg-warmStone text-lg" aria-label="Fechar">×</button>
       </div>
-
-      <div class="field">
-        <label for="inp-client-name">Nome do estabelecimento</label>
-        <input id="inp-client-name" type="text" value="Bernardo Consultoria" oninput="applyClientEdits()">
+      <fieldset class="space-y-3">
+        <legend class="mono text-[11px] uppercase font-bold text-flameRed mb-1">Cliente</legend>
+        <label class="block text-xs font-semibold">Nome do cliente
+          <input id="inpNome" type="text" class="mt-1 w-full min-h-[44px] px-3 rounded-xl border border-warmBorder bg-warmBase text-sm" />
+        </label>
+        <label class="block text-xs font-semibold">Logo (arquivo)
+          <input id="inpLogoFile" type="file" accept="image/*" class="mt-1 w-full text-xs" />
+        </label>
+        <label class="block text-xs font-semibold">ou URL da logo
+          <input id="inpLogoUrl" type="url" placeholder="https://" class="mt-1 w-full min-h-[44px] px-3 rounded-xl border border-warmBorder bg-warmBase text-sm" />
+        </label>
+        <button type="button" id="btnClearLogo" class="min-h-[44px] px-4 rounded-xl border border-warmBorder text-xs font-semibold">Remover logo</button>
+      </fieldset>
+      <fieldset class="space-y-3 pt-3 border-t border-warmBorder">
+        <legend class="mono text-[11px] uppercase font-bold text-flameRed mb-1">Dados da reunião (recalcula o simulador)</legend>
+        <label class="block text-xs font-semibold">Honorário médio real (R$/mês)
+          <input id="inpTicket" type="number" min="100" step="50" inputmode="numeric" class="mt-1 w-full min-h-[44px] px-3 rounded-xl border border-warmBorder bg-warmBase mono text-sm" />
+        </label>
+        <div class="grid grid-cols-2 gap-3">
+          <label class="block text-xs font-semibold">Fechamento conservador (%)
+            <input id="inpCloseCons" type="number" min="1" max="100" step="1" inputmode="numeric" class="mt-1 w-full min-h-[44px] px-3 rounded-xl border border-warmBorder bg-warmBase mono text-sm" />
+          </label>
+          <label class="block text-xs font-semibold">Fechamento provável (%)
+            <input id="inpCloseProb" type="number" min="1" max="100" step="1" inputmode="numeric" class="mt-1 w-full min-h-[44px] px-3 rounded-xl border border-warmBorder bg-warmBase mono text-sm" />
+          </label>
+        </div>
+        <label class="block text-xs font-semibold">Verba mensal em mídia (R$)
+          <input id="inpBudget" type="number" min="600" max="10000" step="100" inputmode="numeric" class="mt-1 w-full min-h-[44px] px-3 rounded-xl border border-warmBorder bg-warmBase mono text-sm" />
+        </label>
+        <p id="modalSimPreview" class="mono text-[11px] text-inkMuted" aria-live="polite"></p>
+        <a href="#simulador" id="btnGoSim" class="inline-flex items-center min-h-[44px] px-4 rounded-xl border border-warmBorder text-xs font-semibold">Ver no simulador ↓</a>
+      </fieldset>
+      <div class="pt-3 border-t border-warmBorder space-y-1.5">
+        <button type="button" id="btnDownload" class="w-full min-h-[44px] px-4 rounded-xl bg-flameRed hover:bg-crimsonDeep text-white text-xs font-bold">Baixar HTML pronto</button>
+        <p class="text-[11px] text-inkMuted">Salva nome, logo, honorário e frentes marcadas. Funciona com o arquivo aberto no computador.</p>
       </div>
-
-      <div class="field">
-        <label for="inp-logo-url">Logo por URL</label>
-        <input id="inp-logo-url" type="url" placeholder="https://..." oninput="applyLogoUrl()">
-      </div>
-
-      <div class="field">
-        <label for="inp-logo-file">Carregar logo por arquivo</label>
-        <input id="inp-logo-file" type="file" accept="image/*" onchange="applyLogoFile(event)">
-      </div>
-
-      <button class="btn-outline" style="width:100%; margin-bottom:18px;" onclick="removeLogo()">Remover logo (usar monograma)</button>
-
-      <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;">
-
-      <div class="field">
-        <label for="inp-honorario">Honorário / Ticket de referência (R$)</label>
-        <input id="inp-honorario" type="number" value="2500" step="100" oninput="syncSimFromDrawer()">
-      </div>
-
-      <div class="field">
-        <label for="inp-verba-drawer">Verba mensal de mídia (R$)</label>
-        <input id="inp-verba-drawer" type="number" value="2500" step="100" oninput="syncSimFromDrawer()">
-      </div>
-
-      <div class="field">
-        <label for="inp-close-cons">Fechamento conservador (%)</label>
-        <input id="inp-close-cons" type="number" value="10" min="1" max="100" oninput="syncSimFromDrawer()">
-      </div>
-
-      <div class="field">
-        <label for="inp-close-prob">Fechamento provável (%)</label>
-        <input id="inp-close-prob" type="number" value="20" min="1" max="100" oninput="syncSimFromDrawer()">
-      </div>
-
-      <div id="drawer-summary" class="card-stone" style="margin-bottom:16px; font-size:0.86rem;"></div>
-
-      <button class="btn-flame" style="width:100%;" onclick="downloadUpdatedHtml()">Baixar HTML pronto</button>
     </div>
   </div>
 
   <script>
-    const compareItems = [
-      {
-        num: "01",
-        dim: "Google",
-        before: "Busca local e descoberta digital sem estrutura dedicada para captar demandas de consultoria em Natal/RN.",
-        after: "Presença local e páginas direcionadas para captar buscas qualificadas de gestão e consultoria."
-      },
-      {
-        num: "02",
-        dim: "Marca",
-        before: "Atuação consultiva com potencial técnico, mas sem narrativa digital unificada.",
-        after: "Posicionamento claro conectando método, proximidade em Natal/RN e autoridade."
-      },
-      {
-        num: "03",
-        dim: "Conteúdo",
-        before: "Comunicação pontual sem sequência contínua de roteiros sobre problemas reais de gestão.",
-        after: "Roteiros, peças e páginas que educam o decisor antes da reunião."
-      },
-      {
-        num: "04",
-        dim: "Atendimento",
-        before: "Contatos chegando ao WhatsApp sem triagem prévia do porte ou urgência do negócio.",
-        after: "Fluxo direto com qualificação inicial e agendamento rápido para diagnóstico."
-      },
-      {
-        num: "05",
-        dim: "Resultado",
-        before: "Aquisição dependente de indicações sem leitura contínua de origem e retorno por canal.",
-        after: "Acompanhamento mensurável de leads, reuniões e retorno com otimização recorrente."
-      }
-    ];
+  (function () {
+    'use strict';
+    var $ = function (id) { return document.getElementById(id); };
+    var WA_NUM = '5584974005115';
+    var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
 
-    const channelsData = [
-      { name: "Site", weight: 20, score: 4, group: "b2b-busca", note: "Página de conversão e rastreamento (Pixel/GTM) a estruturar ou validar na reunião." },
-      { name: "LinkedIn", weight: 20, score: 5, group: "b2b-busca", note: "Canal estratégico para relacionamento B2B e autoridade com sócios, diretores e parceiros em Natal/RN." },
-      { name: "Instagram", weight: 15, score: 5, group: "video-social", note: "Apoio de marca e proximidade regional; reforçar roteiros educativos e CTA para WhatsApp." },
-      { name: "Diretórios", weight: 15, score: 5, group: "prioridade", note: "Diretórios empresariais e mapas locais em Natal/RN com ganho rápido de consistência." },
-      { name: "Google", weight: 10, score: 5, group: "b2b-busca", note: "Busca local e Perfil no Google para captar quem pesquisa consultoria na cidade; foco em avaliações reais." },
-      { name: "WhatsApp", weight: 10, score: 5, group: "prioridade", note: "Canal direto para triagem rápida e agendamento de reuniões comerciais." },
-      { name: "Vídeo", weight: 10, score: 3, group: "video-social", note: "Vídeos curtos explicando dores de gestão e método aumentam confiança antes do contato." }
-    ];
-
-    let activeCompare = "antes";
-    let customLogoDataUrl = "";
-    let customLogoUrl = "";
-
-    function setCompareMode(mode) {
-      activeCompare = mode;
-      document.getElementById("btn-antes").classList.toggle("active", mode === "antes");
-      document.getElementById("btn-depois").classList.toggle("active", mode === "depois");
-      renderCompare();
+    /* ---------- Nome, logo e WhatsApp ---------- */
+    function nomeAtual() { return ($('nome-estabelecimento').textContent || '').trim() || 'minha empresa'; }
+    function iniciais(n) {
+      return n.split(/\s+/).filter(function (w) { return w.length > 2; }).slice(0, 2).map(function (w) { return w[0]; }).join('').toUpperCase() || n.slice(0, 2).toUpperCase();
     }
-
-    function renderCompare() {
-      const wrap = document.getElementById("ba-stack");
-      const focusClass = activeCompare === "antes" ? "focus-before" : "focus-after";
-      wrap.innerHTML = compareItems.map(item => `
-        <div class="ba-row-card ${focusClass}">
-          <div class="ba-dim-box">
-            <span class="ba-dim-num">LINHA ${item.num}</span>
-            <strong style="font-size:1rem;">${item.dim}</strong>
-          </div>
-          <div class="ba-col-before">
-            <span class="mini-badge badge-before">Antes</span>
-            <div>${item.before}</div>
-          </div>
-          <div class="ba-arrow" aria-hidden="true">→</div>
-          <div class="ba-col-after">
-            <span class="mini-badge badge-after">Depois</span>
-            <div>${item.after}</div>
-          </div>
-        </div>
-      `).join("");
+    function waLink(extra) {
+      var msg = 'Oi Danny, sou da ' + nomeAtual() + '. Recebi minha proposta e gostaria de seguir com uma reunião final. Podemos marcar?';
+      if (extra) msg += '\n\n' + extra;
+      return 'https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent(msg);
     }
-
-    function filterChannels(filter, btnEl) {
-      document.querySelectorAll("#channel-filters .chip-btn").forEach(b => b.classList.remove("active"));
-      if (btnEl) btnEl.classList.add("active");
-      const tbody = document.getElementById("channels-tbody");
-      const list = channelsData.filter(ch => {
-        if (filter === "all") return true;
-        if (filter === "prioridade") return ch.group === "prioridade" || ch.name === "LinkedIn";
-        return ch.group === filter;
+    function refreshWa() {
+      document.querySelectorAll('[data-wa]').forEach(function (a) {
+        a.href = waLink(a.getAttribute('data-wa') === 'servicos' ? servicosTexto() : '');
+        a.target = '_blank'; a.rel = 'noopener noreferrer';
       });
-      tbody.innerHTML = list.map(ch => {
-        const pts = (ch.score / 10) * ch.weight;
-        return `
-          <tr>
-            <td><strong>${ch.name}</strong></td>
-            <td class="mono">${ch.weight}</td>
-            <td class="mono">${ch.score} / 10</td>
-            <td class="mono">${pts.toFixed(1)}</td>
-            <td>${ch.note}</td>
-          </tr>
-        `;
-      }).join("");
     }
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('[data-wa]');
+      if (a) a.href = waLink(a.getAttribute('data-wa') === 'servicos' ? servicosTexto() : '');
+    });
 
-    function formatBRL(v) {
-      return Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+    var logoSrc = '';
+    function renderLogo() {
+      var box = $('client-logo-display');
+      box.textContent = '';
+      if (logoSrc) {
+        var img = document.createElement('img');
+        img.src = logoSrc; img.alt = 'Logo ' + nomeAtual(); img.className = 'w-full h-full object-cover bg-white';
+        box.appendChild(img);
+      } else { box.textContent = iniciais(nomeAtual()); }
     }
-
-    function updateSim() {
-      const verba = Number(document.getElementById("rng-verba").value);
-      const ticket = Number(document.getElementById("rng-ticket").value);
-      const closePct = Number(document.getElementById("rng-close").value);
-      const months = Number(document.getElementById("rng-months").value);
-
-      document.getElementById("lbl-verba").textContent = formatBRL(verba);
-      document.getElementById("lbl-ticket").textContent = formatBRL(ticket);
-      document.getElementById("lbl-close").textContent = closePct + "%";
-      document.getElementById("lbl-months").textContent = months + (months === 1 ? " mês" : " meses");
-
-      const gBudget = verba * 0.40;
-      const mBudget = verba * 0.35;
-      const wBudget = verba * 0.25;
-
-      const consLeads = Math.floor(gBudget / 45) + Math.floor(mBudget / 32) + Math.floor(wBudget / 25);
-      const probLeads = Math.floor(gBudget / 30) + Math.floor(mBudget / 22) + Math.floor(wBudget / 18);
-
-      const consClients = Number((consLeads * (closePct / 100)).toFixed(1));
-      const probClients = Number((probLeads * (closePct / 100)).toFixed(1));
-
-      const annualVerba = verba * 12;
-      const consMult = annualVerba > 0 ? (consClients * ticket * months) / annualVerba : 0;
-      const probMult = annualVerba > 0 ? (probClients * ticket * months) / annualVerba : 0;
-      const avgReturn = ((consMult + probMult) / 2).toFixed(2).replace(".", ",");
-
-      document.getElementById("cons-leads").textContent = consLeads;
-      document.getElementById("cons-clients").textContent = consClients.toFixed(1);
-      document.getElementById("cons-mult").textContent = consMult.toFixed(2).replace(".", ",") + "x";
-
-      document.getElementById("prob-leads").textContent = probLeads;
-      document.getElementById("prob-clients").textContent = probClients.toFixed(1);
-      document.getElementById("prob-mult").textContent = probMult.toFixed(2).replace(".", ",") + "x";
-
-      document.getElementById("roi-headline").textContent = `Cada R$ 1 vira R$ ${avgReturn} em 12 meses`;
-
-      document.getElementById("drawer-summary").innerHTML = `
-        <div><strong>Resumo ao vivo:</strong></div>
-        <div>Conservador: <span class="mono">${consClients.toFixed(1)}</span> clientes/mês (${consMult.toFixed(2).replace(".", ",")}x em 12m)</div>
-        <div>Provável: <span class="mono">${probClients.toFixed(1)}</span> clientes/mês (${probMult.toFixed(2).replace(".", ",")}x em 12m)</div>
-      `;
+    function setNome(n) {
+      n = (n || '').trim(); if (!n) return;
+      $('nome-estabelecimento').textContent = n;
+      document.querySelectorAll('.js-nome').forEach(function (el) { el.textContent = n; });
+      document.querySelectorAll('.js-iniciais').forEach(function (el) { el.textContent = iniciais(n); });
+      document.title = 'Proposta Estratégica | ' + n + ' × Chama Cine';
+      var og = document.querySelector('meta[property="og:title"]'); if (og) og.setAttribute('content', document.title);
+      renderLogo(); refreshWa();
     }
+    function safeLogo(u) { return /^(https:\/\/|data:image\/)/i.test(u || '') ? u : ''; }
 
-    function syncSimFromDrawer() {
-      const verba = Number(document.getElementById("inp-verba-drawer").value) || 2500;
-      const ticket = Number(document.getElementById("inp-honorario").value) || 2500;
-      const cCons = Number(document.getElementById("inp-close-cons").value) || 10;
-      const cProb = Number(document.getElementById("inp-close-prob").value) || 20;
-      const midClose = Math.max(1, Math.min(100, Math.round((cCons + cProb) / 2)));
-
-      document.getElementById("rng-verba").value = verba;
-      document.getElementById("rng-ticket").value = ticket;
-      document.getElementById("rng-close").value = midClose;
-      updateSim();
+    /* ---------- Antes × Depois ---------- */
+    var stage = $('compareStage'), range = $('compareRange');
+    function setCompare(p) {
+      var v = Math.max(0, Math.min(100, Number(p)));
+      $('compareAfter').style.clipPath = 'inset(0 0 0 ' + v + '%)';
+      $('compareDivider').style.left = v + '%'; $('compareKnob').style.left = v + '%';
+      range.value = String(Math.round(v)); $('comparePctLabel').textContent = Math.round(v) + '%';
     }
-
-    function getInitials(name) {
-      const parts = (name || "BC").trim().split(/\s+/).filter(Boolean);
-      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
-    }
-
-    function applyClientEdits() {
-      const name = (document.getElementById("inp-client-name").value || "Bernardo Consultoria").trim();
-      document.querySelectorAll("[data-client-name]").forEach(el => { el.textContent = name; });
-      document.getElementById("page-title").textContent = `Proposta Estratégica — Passo 1 de 2 | Chama Cine × ${name}`;
-
-      const msg = encodeURIComponent(`Oi Danny, sou da ${name}. Recebi minha proposta e gostaria de seguir com uma reunião final. Podemos marcar?`);
-      const waHref = `https://wa.me/5584974005115?text=${msg}`;
-      document.getElementById("header-wa-btn").href = waHref;
-      document.getElementById("closing-wa-btn").href = waHref;
-
-      if (!customLogoDataUrl && !customLogoUrl) {
-        const slot = document.getElementById("client-logo-slot");
-        slot.className = "monogram";
-        slot.innerHTML = getInitials(name);
+    range.addEventListener('input', function (e) { setCompare(e.target.value); });
+    var dragging = false, startX = 0, startY = 0, decided = false;
+    function fromX(x) { var r = stage.getBoundingClientRect(); if (r.width) setCompare((x - r.left) / r.width * 100); }
+    stage.addEventListener('pointerdown', function (e) {
+      dragging = true; decided = e.pointerType === 'mouse'; startX = e.clientX; startY = e.clientY;
+      if (decided) fromX(e.clientX);
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      if (!decided) {
+        var dx = Math.abs(e.clientX - startX), dy = Math.abs(e.clientY - startY);
+        if (dx > 8 && dx > dy) decided = true;
+        else if (dy > 8) { dragging = false; return; }
+        else return;
       }
+      fromX(e.clientX);
+    });
+    window.addEventListener('pointerup', function () { dragging = false; });
+    window.addEventListener('pointercancel', function () { dragging = false; });
+    setCompare(50);
+
+    /* ---------- Personas ---------- */
+    var personas = [
+      { id: 'pme', tag: 'Prioridade 1 • maior honorário', nome: 'O dono de PME insatisfeito com o contador',
+        quem: 'Comércio ou serviço em Natal com 5 a 30 funcionários. Dono de 35 a 55 anos, decide sozinho ou com o sócio.',
+        gatilho: 'Levou multa, descobriu imposto atrasado ou o contador atual demora dias para responder. Pico em dezembro e janeiro, no fechamento do ano.',
+        busca: '“trocar de contador natal”, “contabilidade para empresas natal”, “escritório de contabilidade lagoa nova”',
+        objecao: '“Trocar de contador dá muito trabalho.” Resposta: migração assistida, a Bernardo pede tudo ao escritório anterior.',
+        mensagem: 'Trocar de contador sem parar sua empresa. A gente cuida da migração.',
+        canal: 'Google Ads de busca + remarketing no Instagram + LinkedIn da Berenice',
+        valor: 'Honorário mais alto e cliente que fica por anos. Contrata também DP e folha.' },
+      { id: 'mei', tag: 'Prioridade 2 • maior volume', nome: 'O MEI que passou do limite',
+        quem: 'Prestador de serviço ou pequeno comércio que cresceu. Faz tudo pelo celular e nunca teve contador.',
+        gatilho: 'Faturamento acima do limite do MEI, primeiro funcionário ou cliente exigindo nota de empresa maior. Janela de desenquadramento e opção pelo Simples em janeiro.',
+        busca: '“mei estourou limite o que fazer”, “passar de mei para me”, “contador para mei natal”',
+        objecao: '“Contador é caro, eu mesmo resolvo.” Resposta: mostrar quanto custa errar o enquadramento.',
+        mensagem: 'Passou do limite do MEI? Fazemos a transição para ME sem multa e sem susto.',
+        canal: 'Reels + Click-to-WhatsApp no Instagram, Google de busca em janeiro',
+        valor: 'Entrada com honorário menor, cresce junto com a empresa.' },
+      { id: 'lic', tag: 'Prioridade 3 • menor concorrência', nome: 'A empresa que quer vender para o governo',
+        quem: 'Construção, manutenção, alimentação, limpeza, TI e fornecedores locais que querem disputar editais.',
+        gatilho: 'Edital aberto com prazo curto, certidão vencida ou inabilitação numa disputa anterior.',
+        busca: '“assessoria em licitação natal”, “documentos para licitação”, “como participar de licitação”',
+        objecao: '“Licitação é complicado e só ganha quem tem contato.” Resposta: processo com checklist e acompanhamento.',
+        mensagem: 'Sua empresa pode vender para o governo. A gente prepara a documentação e acompanha o edital.',
+        canal: 'Google Ads de busca + LinkedIn + página específica de licitações',
+        valor: 'Nicho que os concorrentes do topo da busca não comunicam. Ticket alto por projeto, depois recorrente.' },
+      { id: 'abrir', tag: 'Porta de entrada', nome: 'O profissional abrindo a primeira empresa',
+        quem: 'Profissional liberal (saúde, TI, engenharia, consultoria) saindo do carnê-leão para PJ.',
+        gatilho: 'Contrato ou hospital exigindo CNPJ, ou a conta do imposto como pessoa física ficou alta.',
+        busca: '“abrir empresa natal”, “abrir cnpj médico”, “pj ou pessoa física imposto”',
+        objecao: '“Não sei se vale a pena virar PJ.” Resposta: simulação do imposto PF × PJ na primeira conversa.',
+        mensagem: 'Vale a pena virar PJ? Fazemos a conta com você e abrimos o CNPJ.',
+        canal: 'Google Ads de busca + conteúdo de autoridade no Instagram',
+        valor: 'Cliente que já nasce recorrente e indica colegas da mesma profissão.' },
+      { id: 'irpf', tag: 'Sazonal • março a maio', nome: 'A pessoa física do IRPF',
+        quem: 'Assalariado, aposentado ou sócio de empresa que declara Imposto de Renda.',
+        gatilho: 'Temporada de declaração, malha fina ou venda de imóvel.',
+        busca: '“declaração imposto de renda natal”, “contador irpf”, “caí na malha fina”',
+        objecao: '“Eu mesmo faço pelo app.” Resposta: deduções que a pessoa deixa de usar e risco de malha.',
+        mensagem: 'Declare seu IR com quem entende de empresa. E se você tem CNPJ, a gente olha os dois.',
+        canal: 'Click-to-WhatsApp de março a maio + base de clientes',
+        valor: 'Ticket baixo, mas é a isca para o sócio que tem empresa virar cliente PJ.' }
+    ];
+    var curPersona = 'pme';
+    function personaHTML(p) {
+      var row = function (t, v, cls) { return '<div class="p-4 rounded-2xl ' + (cls || 'bg-warmBase/80 border border-warmBorder') + '"><div class="mono text-[11px] uppercase font-bold ' + (cls ? 'text-red-300' : 'text-flameRed') + '">' + t + '</div><p class="text-sm mt-1 ' + (cls ? 'text-white' : 'text-inkMuted') + '">' + esc(v) + '</p></div>'; };
+      return '<div class="flex flex-wrap items-center justify-between gap-2 mb-5"><h3 class="text-xl sm:text-2xl font-extrabold">' + esc(p.nome) + '</h3><span class="px-2.5 py-1 rounded-full bg-warmStone border border-warmBorder mono text-[11px] font-bold">' + esc(p.tag) + '</span></div>' +
+        '<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-3">' +
+        row('Quem é', p.quem) + row('Gatilho de compra', p.gatilho) + row('O que digita no Google', p.busca) +
+        row('Objeção', p.objecao) + row('Mensagem que converte', '“' + p.mensagem + '”', 'bg-inkMain') + row('Canal e formato', p.canal) +
+        '</div><p class="mt-4 text-sm"><strong>Valor para a Bernardo:</strong> <span class="text-inkMuted">' + esc(p.valor) + '</span></p>';
     }
-
-    function renderLogoImage(src, altName) {
-      const slot = document.getElementById("client-logo-slot");
-      slot.className = "";
-      slot.innerHTML = `<img src="${src}" alt="Logo ${altName}" style="max-height:48px; max-width:140px; object-fit:contain; border-radius:8px;">`;
+    function btnCls(on) { return 'min-h-[44px] px-4 rounded-xl text-xs font-bold ' + (on ? 'bg-inkMain text-white' : 'surface-card border border-warmBorder'); }
+    function renderPersonas() {
+      $('personaTabs').innerHTML = personas.map(function (p) {
+        return '<button type="button" role="tab" aria-selected="' + (p.id === curPersona) + '" data-persona="' + p.id + '" class="' + btnCls(p.id === curPersona) + '">' + esc(p.nome.replace(/^(O|A) /, '')) + '</button>';
+      }).join('');
+      $('personaPanel').innerHTML = personaHTML(personas.filter(function (p) { return p.id === curPersona; })[0]);
     }
+    $('personaTabs').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-persona]'); if (!b) return;
+      curPersona = b.getAttribute('data-persona'); renderPersonas();
+    });
+    renderPersonas();
 
-    function applyLogoUrl() {
-      const url = document.getElementById("inp-logo-url").value.trim();
-      customLogoUrl = url;
-      const name = document.getElementById("inp-client-name").value || "Bernardo Consultoria";
-      if (url) {
-        customLogoDataUrl = "";
-        renderLogoImage(url, name);
-      } else {
-        removeLogo();
-      }
+    /* ---------- Anúncios por persona ---------- */
+    var ads = {
+      pme: { ch: 'Google + Instagram • Remarketing', hook: 'Seu contador demora dias para responder?', sub: 'Troca assistida de contabilidade em Lagoa Nova.', cta: 'Enviar mensagem',
+        s1: 'Close no celular com mensagem “visualizada” e sem resposta. Texto na tela: “Seu contador demora dias para responder?”',
+        s2: 'Berenice em plano médio, luz natural: “Aqui a gente pede tudo ao seu contador anterior. Você não para a empresa.” Inserts da equipe.',
+        s3: '“Mande uma mensagem e receba uma análise da sua empresa.” Botão de WhatsApp em destaque.',
+        kw: 'trocar de contador natal • contabilidade para empresas natal • escritório de contabilidade lagoa nova' },
+      mei: { ch: 'Reels + Click-to-WhatsApp', hook: 'Passou do limite do MEI? Calma.', sub: 'Transição de MEI para ME sem multa.', cta: 'Falar no WhatsApp',
+        s1: 'Empreendedor olhando o extrato, cara de susto. Texto: “Passou do limite do MEI?”',
+        s2: 'Berenice explica em 15 s o que acontece e o que fazer primeiro. Lista na tela com 3 passos.',
+        s3: '“Chama no WhatsApp que a gente faz a transição com você.”',
+        kw: 'mei estourou limite • passar de mei para me • contador para mei natal' },
+      lic: { ch: 'Google de busca + LinkedIn', hook: 'Sua empresa pode vender para o governo.', sub: 'Assessoria em licitações em Natal/RN.', cta: 'Quero saber como',
+        s1: 'Pilha de documentos e um edital na tela. Texto: “Sua empresa pode vender para o governo?”',
+        s2: 'Berenice mostra o checklist de habilitação: “A gente prepara a documentação e acompanha cada etapa.”',
+        s3: '“Fale com a equipe e descubra em quais editais sua empresa já pode entrar.”',
+        kw: 'assessoria em licitação natal • documentos para licitação • como participar de licitação' },
+      abrir: { ch: 'Google de busca + Instagram', hook: 'Vale a pena virar PJ?', sub: 'A conta do seu imposto, PF × PJ, em 20 minutos.', cta: 'Fazer a conta',
+        s1: 'Profissional de jaleco ou notebook olhando o boleto do carnê-leão. Texto: “Vale a pena virar PJ?”',
+        s2: 'Berenice: “Depende da sua renda e da sua profissão. A gente faz a conta com você antes de abrir o CNPJ.”',
+        s3: '“Mande sua profissão no WhatsApp e receba a simulação.”',
+        kw: 'abrir empresa natal • abrir cnpj médico • pj ou pessoa física imposto' },
+      irpf: { ch: 'Click-to-WhatsApp • março a maio', hook: 'Imposto de Renda sem malha fina.', sub: 'Declaração feita por quem entende de empresa.', cta: 'Agendar declaração',
+        s1: 'Calendário com a data final da declaração circulada. Texto: “Já declarou seu IR?”',
+        s2: 'Berenice: “Revisamos suas deduções e, se você tem empresa, olhamos as duas declarações juntas.”',
+        s3: '“Mande seus documentos pelo WhatsApp e a gente cuida do resto.”',
+        kw: 'declaração imposto de renda natal • contador irpf • caí na malha fina' }
+    };
+    var curAd = 'pme';
+    function renderAd() {
+      $('adPersonaBtns').innerHTML = personas.map(function (p) {
+        return '<button type="button" data-ad="' + p.id + '" aria-pressed="' + (p.id === curAd) + '" class="' + btnCls(p.id === curAd) + '">' + esc(p.nome.replace(/^(O|A) /, '')) + '</button>';
+      }).join('');
+      var a = ads[curAd];
+      $('adChannel').textContent = a.ch; $('adHook').textContent = a.hook; $('adSub').textContent = a.sub; $('adCta').textContent = a.cta;
+      $('adS1').textContent = a.s1; $('adS2').textContent = a.s2; $('adS3').textContent = a.s3; $('adKw').textContent = a.kw;
     }
+    $('adPersonaBtns').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-ad]'); if (!b) return;
+      curAd = b.getAttribute('data-ad'); renderAd();
+    });
+    renderAd();
 
-    function applyLogoFile(ev) {
-      const file = ev.target.files && ev.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        customLogoDataUrl = reader.result;
-        customLogoUrl = "";
-        const name = document.getElementById("inp-client-name").value || "Bernardo Consultoria";
-        renderLogoImage(customLogoDataUrl, name);
-      };
-      reader.readAsDataURL(file);
+    /* ---------- Índice de maturidade (rubrica B2B) ---------- */
+    var rubric = [
+      { c: 'Site + rastreamento', w: 20, n: 5, g: 9, why: 'HTTPS e responsivo; sem Pixel/GTM/GA, CTA indireto, ~6,7 s.' },
+      { c: 'Perfil da Empresa no Google', w: 10, n: 0, g: 8, why: 'Perfil não localizado na busca local.' },
+      { c: 'Instagram comercial', w: 15, n: 4, g: 8, why: 'Ativo, mas dividido entre dois @; vídeo a validar.' },
+      { c: 'WhatsApp Business', w: 10, n: 6, g: 9, why: 'Link curto Business e horário; fluxo de triagem a validar.' },
+      { c: 'Vídeo / YouTube', w: 10, n: 3, g: 7, why: 'Canal existe e está no site; sem uso em anúncios.' },
+      { c: 'LinkedIn', w: 20, n: 0, g: 6, why: 'Página da empresa não mapeada (a validar).' },
+      { c: 'Diretórios do segmento', w: 15, n: 2, g: 6, why: 'Apenas página de links (Mídia Card) identificada.' }
+    ];
+    var now = 0, goal = 0, rows = '';
+    rubric.forEach(function (r) {
+      now += r.n / 10 * r.w; goal += r.g / 10 * r.w;
+      rows += '<tr class="border-b border-warmBorder/70 align-top"><td class="py-2.5 pr-3 font-semibold">' + r.c + '</td><td class="py-2.5 pr-3 mono">' + r.w +
+        '</td><td class="py-2.5 pr-3 mono font-bold ' + (r.n <= 2 ? 'text-flameRed' : 'text-amber-700') + '">' + r.n + '/10</td><td class="py-2.5 pr-3 text-xs text-inkMuted">' + r.why +
+        '</td><td class="py-2.5 mono text-emerald-700 font-bold">' + r.g + '/10</td></tr>';
+    });
+    now = Math.round(now); goal = Math.min(95, Math.round(goal));
+    $('rubricBody').innerHTML = rows;
+    $('scoreNow').textContent = now; $('scoreGoal').textContent = goal;
+    $('barNow').style.width = now + '%'; $('barGoal').style.width = goal + '%';
+
+    /* ---------- Mapa de canais ---------- */
+    var channels = [
+      { s: 'critico', t: 'Perfil da Empresa no Google', a: 'Não localizado no mapa de Natal.', d: 'Criar, verificar, fotografar e ativar rotina de avaliações reais.', k: 'Ligações e rotas pelo perfil' },
+      { s: 'critico', t: 'Site bernardoconsultoria.com.br', a: 'Sem Pixel/GTM, CTA vai para página de serviços.', d: 'Instalar rastreamento e criar páginas por perfil com CTA direto ao WhatsApp.', k: 'Taxa de conversão da página' },
+      { s: 'otimizar', t: 'Instagram', a: 'Dois perfis (@bernardo_consultoria e @bernardoconsultoria_).', d: 'Unificar num só @, nova bio, destaques e grade em 3 pilares.', k: 'Cliques no link e conversas' },
+      { s: 'otimizar', t: 'WhatsApp Business', a: 'Link curto ativo e horário publicado.', d: 'Roteiro de atendimento, respostas rápidas, etiquetas por perfil e CRM.', k: 'Tempo de primeira resposta' },
+      { s: 'oportunidade', t: 'YouTube e vídeo', a: 'Canal existente, linkado no site.', d: 'Diária de gravação com a Berenice; cortes para Reels e anúncios.', k: 'Retenção nos 3 primeiros segundos' },
+      { s: 'oportunidade', t: 'LinkedIn', a: 'Não mapeado nesta varredura.', d: 'Página da empresa e perfil da Berenice com conteúdo para decisores e licitantes.', k: 'Visitas de empresas da região' },
+      { s: 'oportunidade', t: 'Diretórios e Facebook', a: 'Mídia Card e página no Facebook.', d: 'Padronizar nome, endereço e telefone; usar o Facebook como base do Meta Ads.', k: 'Consistência dos dados locais' }
+    ];
+    var badge = { critico: ['Crítico', 'bg-red-50 border-red-200 text-flameRed'], otimizar: ['Otimizar', 'bg-amber-50 border-amber-300 text-amber-800'], oportunidade: ['Oportunidade', 'bg-emerald-50 border-emerald-200 text-emerald-800'] };
+    $('channelGrid').innerHTML = channels.map(function (c) {
+      return '<article class="chan-card rounded-2xl surface-card border border-warmBorder p-5 space-y-3" data-status="' + c.s + '">' +
+        '<div class="flex items-center justify-between gap-2"><h4 class="font-extrabold">' + c.t + '</h4><span class="px-2 py-0.5 rounded-full border mono text-[10px] font-bold ' + badge[c.s][1] + '">' + badge[c.s][0] + '</span></div>' +
+        '<p class="text-xs text-inkMuted"><strong class="text-inkMain">Hoje:</strong> ' + c.a + '</p>' +
+        '<p class="text-xs text-inkMuted"><strong class="text-inkMain">Chama Cine:</strong> ' + c.d + '</p>' +
+        '<p class="mono text-[11px] text-emerald-800 pt-2 border-t border-warmBorder">KPI: ' + c.k + '</p></article>';
+    }).join('');
+    document.querySelectorAll('.chan-filter').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var f = b.getAttribute('data-filter');
+        document.querySelectorAll('.chan-filter').forEach(function (x) {
+          var on = x === b; x.setAttribute('aria-pressed', String(on));
+          x.className = 'chan-filter min-h-[44px] px-4 rounded-xl text-xs ' + (on ? 'bg-inkMain text-white font-bold' : 'surface-card border border-warmBorder font-semibold');
+        });
+        document.querySelectorAll('.chan-card').forEach(function (c) { c.classList.toggle('hidden', f !== 'all' && c.getAttribute('data-status') !== f); });
+      });
+    });
+
+    /* ---------- Plano por urgência (seleção) ---------- */
+    var checks = document.querySelectorAll('.plan-check');
+    function escolhidos() { return Array.prototype.filter.call(checks, function (c) { return c.checked; }).map(function (c) { return c.getAttribute('data-service'); }); }
+    function servicosTexto() { var s = escolhidos(); return s.length ? 'Frentes que marquei: ' + s.join(', ') + '.' : ''; }
+    function updPlan() {
+      var s = escolhidos();
+      $('planCount').textContent = s.length;
+      $('planSummary').textContent = s.length ? s.join(' • ') : 'Nenhuma frente marcada.';
+      refreshWa();
     }
+    checks.forEach(function (c) { c.addEventListener('change', updPlan); });
 
-    function removeLogo() {
-      customLogoDataUrl = "";
-      customLogoUrl = "";
-      document.getElementById("inp-logo-url").value = "";
-      document.getElementById("inp-logo-file").value = "";
-      const name = document.getElementById("inp-client-name").value || "Bernardo Consultoria";
-      const slot = document.getElementById("client-logo-slot");
-      slot.className = "monogram";
-      slot.textContent = getInitials(name);
+    /* ---------- Abas de mockup e modo foco ---------- */
+    var tabs = document.querySelectorAll('.mockup-tab');
+    function selectTab(name) {
+      tabs.forEach(function (t) {
+        var on = t.getAttribute('data-tab') === name;
+        t.setAttribute('aria-selected', String(on));
+        t.className = 'mockup-tab min-h-[44px] px-5 rounded-xl text-xs sm:text-sm font-bold ' + (on ? 'bg-inkMain text-white' : 'surface-card hover:bg-warmStone border border-warmBorder');
+      });
+      document.querySelectorAll('.mockup-panel').forEach(function (p) { p.classList.toggle('hidden', p.id !== 'panel-' + name); });
     }
+    tabs.forEach(function (t) { t.addEventListener('click', function () { selectTab(t.getAttribute('data-tab')); }); });
+    selectTab('anuncio');
+    $('btnToggleFocus').addEventListener('click', function () {
+      var on = document.body.classList.toggle('studio-focus-mode');
+      this.textContent = on ? 'Sair do modo foco' : 'Modo foco';
+      $('criacao').scrollIntoView({ block: 'start' });
+    });
 
-    function toggleDrawer(open) {
-      document.getElementById("drawer-backdrop").classList.toggle("open", open);
+    /* ---------- Grade do Instagram ---------- */
+    var posts = [
+      ['Reel', 'p1', '“3 sinais de que sua empresa precisa trocar de contador”', 'Atrair a PME insatisfeita com o escritório atual.'],
+      ['Carrossel', 'p1', '“Calendário fiscal do mês em 1 tela”', 'Ser salvo e compartilhado; autoridade recorrente.'],
+      ['Reel', 'p2', 'Berenice abre o escritório às 8h: bastidores em 20 s', 'Humanizar a marca e o rosto da liderança.'],
+      ['Reel', 'p3', 'Depoimento real de cliente (a captar)', 'Prova social para quem está decidindo.'],
+      ['Carrossel', 'p1', '“Sua empresa pode vender para o governo?”', 'Posicionar a assessoria de licitações.'],
+      ['Reel', 'p2', 'Filme de marca de 30 s com linguagem de cinema', 'Peça-âncora para anúncios.'],
+      ['Post', 'p3', 'A equipe por trás da sua folha de pagamento', 'Gerar confiança no DP terceirizado.'],
+      ['Reel', 'p1', '“Passou do limite do MEI? O que fazer agora”', 'Captar MEIs em transição para ME.'],
+      ['Carrossel', 'p1', '“PJ ou pessoa física: a conta para médicos e dentistas”', 'Captar profissionais abrindo a primeira empresa.']
+    ];
+    var pillarCls = { p1: 'bg-inkMain text-white', p2: 'bg-flameRed text-white', p3: 'bg-warmStone text-inkMain' };
+    var pillarName = { p1: 'Autoridade técnica', p2: 'Showcase audiovisual', p3: 'Prova social e bastidores' };
+    $('igGrid').innerHTML = posts.map(function (p, i) {
+      return '<button type="button" class="ig-item aspect-square max-w-full p-1.5 text-left flex flex-col justify-between overflow-hidden ' + pillarCls[p[1]] + '" data-info="' +
+        esc(p[0] + ' • ' + pillarName[p[1]] + ' • Gancho: ' + p[2] + ' • Objetivo: ' + p[3]) + '" aria-label="Post ' + (i + 1) + ': ' + p[0] + '">' +
+        '<span class="mono text-[8px] uppercase opacity-80">' + p[0] + '</span><span class="text-[9px] font-bold leading-tight">' + esc(p[2]) + '</span></button>';
+    }).join('');
+    document.addEventListener('click', function (e) {
+      var it = e.target.closest('.ig-item'); if (!it) return;
+      $('igInspector').textContent = it.getAttribute('data-info');
+    });
+    document.querySelector('.lp-cta').addEventListener('click', function () {
+      $('lpCtaPreview').textContent = 'Simulação: abre o WhatsApp da ' + nomeAtual() + ' com “Olá! Vim pela página e quero trocar de contador.” e registra o lead no CRM.';
+    });
+
+    /* ---------- Simulador ---------- */
+    var split = [
+      { c: 'Google Ads (busca)', pct: 0.40, cons: 90, prob: 60 },
+      { c: 'Instagram Ads', pct: 0.35, cons: 60, prob: 40 },
+      { c: 'Click-to-WhatsApp', pct: 0.25, cons: 45, prob: 30 }
+    ];
+    var brl = function (v) { return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }); };
+    function num(id, def) { var v = parseFloat($(id).value); return isFinite(v) && v > 0 ? v : def; }
+    function scenario(I, key, f, T, months) {
+      var raw = split.reduce(function (s, x) { return s + (I * x.pct) / x[key]; }, 0);
+      var leads = Math.floor(raw), clients = leads * f, rev = clients * T * months;
+      return { leads: leads, cpl: leads ? I / leads : 0, clients: clients, rev: rev, roas: I ? rev / I : 0,
+        r1: I ? clients * T / I : 0, r12: I ? clients * T * 12 / I : 0 };
     }
-
-    function downloadUpdatedHtml() {
-      const name = (document.getElementById("inp-client-name").value || "cliente")
-        .toLowerCase()
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-|-$/g, "");
-      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `proposta-chamacine-${name || "cliente"}.html`;
-      a.click();
-      URL.revokeObjectURL(url);
+    var dec1 = function (v) { return v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }); };
+    var brl2 = function (v) { return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+    function paint(prefix, r) {
+      $(prefix + 'Leads').textContent = r.leads;
+      $(prefix + 'Cpl').textContent = r.leads ? brl(r.cpl) : '—';
+      $(prefix + 'Clients').textContent = dec1(r.clients);
+      $(prefix + 'Rev').textContent = brl(r.rev);
+      $(prefix + 'Roas').textContent = r.roas.toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + 'x';
     }
-
-    function applyQueryParams() {
-      const params = new URLSearchParams(window.location.search);
-      const qCliente = params.get("cliente");
-      const qLogo = params.get("logo");
-      const qHonorario = params.get("honorario");
-
-      if (qCliente) {
-        document.getElementById("inp-client-name").value = qCliente;
-        applyClientEdits();
-      }
-      if (qLogo) {
-        document.getElementById("inp-logo-url").value = qLogo;
-        applyLogoUrl();
-      }
-      if (qHonorario && !Number.isNaN(Number(qHonorario))) {
-        document.getElementById("inp-honorario").value = Number(qHonorario);
-        syncSimFromDrawer();
-      }
+    var last = {};
+    function updSim() {
+      var I = Number($('simBudget').value), T = num('simTicket', 800);
+      var fc = Math.min(100, num('simCloseCons', 8)) / 100, fp = Math.min(100, num('simCloseProb', 15)) / 100;
+      var months = $('simLtv').checked ? 12 : 1;
+      $('simBudgetLabel').textContent = brl(I);
+      document.querySelectorAll('.js-rev-label').forEach(function (l) { l.textContent = months === 12 ? 'Receita em honorários (12 meses)' : 'Receita em honorários (1º mês)'; });
+      $('simSplit').innerHTML = split.map(function (x) {
+        return '<tr class="border-b border-warmBorder/70"><td class="py-1.5 font-sans">' + x.c + ' (' + Math.round(x.pct * 100) + '%)</td><td class="py-1.5 text-right">' + brl(I * x.pct) + '</td><td class="py-1.5 text-right text-inkMuted">R$ ' + x.cons + ' / R$ ' + x.prob + '</td></tr>';
+      }).join('');
+      var c = scenario(I, 'cons', fc, T, months), p = scenario(I, 'prob', fp, T, months);
+      paint('cons', c); paint('prob', p);
+      $('simHint').classList.toggle('hidden', c.clients >= 1);
+      $('roiAvg12').textContent = brl2((c.r12 + p.r12) / 2);
+      $('roiRange').textContent = brl2(c.r12) + ' a ' + brl2(p.r12);
+      $('roiAvg1').textContent = brl2((c.r1 + p.r1) / 2);
+      last = { I: I, T: T, c: c, p: p, months: months };
+      $('modalSimPreview').textContent = 'Com ' + brl(I) + '/mês e honorário de ' + brl(T) + ': ' + dec1(c.clients) + ' a ' + dec1(p.clients) + ' clientes novos por mês. Cada R$ 1 em tráfego vira ' +
+        brl2((c.r12 + p.r12) / 2) + ' em 12 meses (média).';
     }
+    ['simBudget', 'simTicket', 'simCloseCons', 'simCloseProb', 'simLtv'].forEach(function (id) { $(id).addEventListener('input', updSim); $(id).addEventListener('change', updSim); });
 
-    renderCompare();
-    filterChannels("all", document.querySelector("#channel-filters .chip-btn"));
-    updateSim();
-    applyQueryParams();
+    /* ---------- Modal de personalização ---------- */
+    var modal = $('custom-modal');
+    var syncPairs = [['inpTicket', 'simTicket'], ['inpCloseCons', 'simCloseCons'], ['inpCloseProb', 'simCloseProb'], ['inpBudget', 'simBudget']];
+    function openModal() {
+      $('inpNome').value = nomeAtual();
+      $('inpLogoUrl').value = /^https/.test(logoSrc) ? logoSrc : '';
+      syncPairs.forEach(function (p) { $(p[0]).value = $(p[1]).value; });
+      modal.classList.remove('hidden'); $('inpNome').focus();
+    }
+    function closeModal() { modal.classList.add('hidden'); $('btnOpenModal').focus(); }
+    $('btnOpenModal').addEventListener('click', openModal);
+    $('btnCloseModal').addEventListener('click', closeModal);
+    $('btnGoSim').addEventListener('click', function () { modal.classList.add('hidden'); });
+    modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal(); });
+    $('inpNome').addEventListener('input', function () { setNome(this.value); });
+    syncPairs.forEach(function (p) {
+      $(p[0]).addEventListener('input', function () {
+        var v = parseFloat(this.value); if (!isFinite(v) || v <= 0) return;
+        if (p[1] === 'simBudget') v = Math.max(600, Math.min(10000, Math.round(v / 100) * 100));
+        $(p[1]).value = String(v); updSim();
+      });
+    });
+    $('inpLogoUrl').addEventListener('change', function () { logoSrc = safeLogo(this.value.trim()); renderLogo(); });
+    $('inpLogoFile').addEventListener('change', function () {
+      var f = this.files && this.files[0]; if (!f || !/^image\//.test(f.type)) return;
+      var rd = new FileReader(); rd.onload = function () { logoSrc = String(rd.result); renderLogo(); }; rd.readAsDataURL(f);
+    });
+    $('btnClearLogo').addEventListener('click', function () { logoSrc = ''; $('inpLogoUrl').value = ''; $('inpLogoFile').value = ''; renderLogo(); });
+    $('btnDownload').addEventListener('click', function () {
+      // grava o estado atual dos campos como atributos para a cópia salva
+      document.querySelectorAll('input').forEach(function (i) {
+        if (i.type === 'file') return;
+        if (i.type === 'checkbox') { if (i.checked) i.setAttribute('checked', ''); else i.removeAttribute('checked'); }
+        else i.setAttribute('value', i.value);
+      });
+      var clone = document.documentElement.cloneNode(true);
+      clone.querySelector('#custom-modal').classList.add('hidden');
+      clone.querySelector('body').classList.remove('studio-focus-mode');
+      clone.querySelectorAll('style').forEach(function (s) { if (s.textContent.indexOf('--flame') === -1) s.remove(); });
+      var slug = nomeAtual().normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      var blob = new Blob(['\n' + clone.outerHTML], { type: 'text/html;charset=utf-8' });
+      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'proposta-chamacine-' + slug + '.html';
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    });
+
+    /* ---------- Inicialização ---------- */
+    var params = new URLSearchParams(location.search);
+    var pNome = params.get('cliente') || params.get('empresa');
+    var existingImg = $('client-logo-display').querySelector('img');
+    if (existingImg) logoSrc = existingImg.getAttribute('src');
+    if (params.get('logo')) logoSrc = safeLogo(params.get('logo'));
+    if (params.get('honorario')) { var h = parseFloat(params.get('honorario')); if (h > 0) $('simTicket').value = String(h); }
+    if (pNome) setNome(pNome); else renderLogo();
+    updPlan();
+    updSim();
+    refreshWa();
+  })();
   </script>
+
 </body>
 </html>
