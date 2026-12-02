@@ -445,47 +445,15 @@
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button type="button" class="btn-outline btn-sm" onclick="changePasswordPrompt()">Alterar senha</button>
-            <button type="button" class="btn-outline btn-sm" onclick="downloadIndexHtml()">Baixar index.html</button>
+            <button type="button" class="btn-outline btn-sm" onclick="renderProposals(true)">Atualizar lista</button>
             <button type="button" class="btn-flame btn-sm" onclick="logoutMenu()">Sair</button>
           </div>
         </div>
 
         <div id="proposals-list" class="proposals-list"></div>
 
-        <!-- Cadastro rápido de nova proposta -->
-        <div class="add-form-box">
-          <h3>Registrar nova proposta no menu de acompanhamento</h3>
-          <form id="add-proposal-form" onsubmit="addProposal(event)" style="margin-top:12px;">
-            <div class="form-row-3">
-              <div class="field">
-                <label for="prop-name">Nome da proposta / cliente</label>
-                <input id="prop-name" type="text" placeholder="Ex.: Center Massas" required>
-              </div>
-              <div class="field">
-                <label for="prop-slug">Pasta / Slug na URL</label>
-                <input id="prop-slug" type="text" placeholder="Ex.: center-massas" required>
-              </div>
-              <div class="field">
-                <label for="prop-date">Data de criação</label>
-                <input id="prop-date" type="date" required>
-              </div>
-            </div>
-            <div class="form-row-3">
-              <div class="field">
-                <label for="prop-status">Status de acompanhamento</label>
-                <select id="prop-status">
-                  <option value="Passo 1 enviado">Passo 1 enviado</option>
-                  <option value="Reunião Passo 2 agendada">Reunião Passo 2 agendada</option>
-                  <option value="Em negociação">Em negociação</option>
-                  <option value="Aprovada">Aprovada</option>
-                </select>
-              </div>
-              <div class="field" style="grid-column: span 2; display:flex; align-items:flex-end;">
-                <button type="submit" class="btn-flame" style="width:100%;">Adicionar ao Menu de Propostas</button>
-              </div>
-            </div>
-          </form>
-        </div>
+        <p class="proposal-meta" id="proposals-fonte" style="margin-top:14px;"></p>
+
       </section>
     </div>
   </main>
@@ -502,7 +470,7 @@
 
   <div class="chama-stripe"></div>
 
-  <!-- Dados iniciais das propostas (altere ou adicione conforme criar novas pastas) -->
+  <!-- Lista de reserva: só aparece se o GitHub não responder. O menu normal se monta sozinho pelas pastas. -->
   <script id="initial-proposals-data" type="application/json">
     [
       {
@@ -530,7 +498,14 @@
   </script>
 
   <script>
-    const STORAGE_PROPOSALS_KEY = "chamacine_propostas_menu_v1";
+    // Menu automático: lê as pastas do repositório no GitHub. Pasta nova + Push = aparece aqui.
+    const REPO = "stenniar/chamacine-propostas";
+    const PASTAS_IGNORADAS = ["assets"];
+    const CACHE_KEY = "chamacine_propostas_cache_v1";      // lista lida do GitHub (10 min)
+    const DATAS_KEY = "chamacine_propostas_datas_v1";      // data de criação de cada pasta (não muda)
+    const STATUS_KEY = "chamacine_propostas_status_v1";    // status escolhido por pasta
+    const OCULTAS_KEY = "chamacine_propostas_ocultas_v1";  // pastas ocultadas neste navegador
+    const CACHE_MIN = 10;
     const STORAGE_PASS_KEY = "chamacine_propostas_pass_v2";   // senha trocada neste navegador (guarda só o código)
     const STORAGE_ATTEMPTS_KEY = "chamacine_propostas_attempts_v1";
     const BASE_URL = "https://propostas.chamacine.com.br";
@@ -555,19 +530,77 @@
       try { return JSON.parse(localStorage.getItem(STORAGE_PASS_KEY) || "{}"); } catch (e) { return {}; }
     }
 
-    function loadProposals() {
-      try {
-        const saved = localStorage.getItem(STORAGE_PROPOSALS_KEY);
-        if (saved) return JSON.parse(saved);
-      } catch (e) {}
-      const raw = document.getElementById("initial-proposals-data").textContent;
-      return JSON.parse(raw);
+    function lerLS(chave, padrao) {
+      try { const v = localStorage.getItem(chave); return v ? JSON.parse(v) : padrao; } catch (e) { return padrao; }
+    }
+    function gravarLS(chave, valor) {
+      try { localStorage.setItem(chave, JSON.stringify(valor)); } catch (e) {}
     }
 
-    function saveProposals(list) {
+    function listaReserva() {
+      try { return JSON.parse(document.getElementById("initial-proposals-data").textContent); } catch (e) { return []; }
+    }
+
+    function nomeDaPasta(slug) {
+      return slug.split("-").map(p => p.charAt(0).toUpperCase() + p.slice(1)).join(" ");
+    }
+
+    // Nome do cliente: lido do título da própria proposta ("... Chama Cine × Cliente").
+    async function nomeDaProposta(slug) {
       try {
-        localStorage.setItem(STORAGE_PROPOSALS_KEY, JSON.stringify(list));
-      } catch (e) {}
+        const r = await fetch(`./${slug}/`, { cache: "no-cache" });
+        if (!r.ok) return null;
+        const html = await r.text();
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        const og = doc.querySelector('meta[property="og:title"]');
+        const titulo = (og && og.getAttribute("content")) || doc.title || "";
+        const partes = titulo.split("×");
+        const nome = (partes.length > 1 ? partes[partes.length - 1] : "").replace(/\|.*$/, "").trim();
+        return nome || null;
+      } catch (e) { return null; }
+    }
+
+    // Data de criação = primeiro commit da pasta. Guardada para não gastar a cota da API de novo.
+    async function dataDaPasta(slug, datas) {
+      if (datas[slug]) return datas[slug];
+      try {
+        const r = await fetch(`https://api.github.com/repos/${REPO}/commits?path=${encodeURIComponent(slug)}&per_page=100`);
+        if (!r.ok) return null;
+        const commits = await r.json();
+        if (!commits.length) return null;
+        const data = commits[commits.length - 1].commit.author.date.slice(0, 10);
+        datas[slug] = data;
+        return data;
+      } catch (e) { return null; }
+    }
+
+    async function buscarPropostas(forcar) {
+      const cache = lerLS(CACHE_KEY, null);
+      if (!forcar && cache && Date.now() - cache.em < CACHE_MIN * 60000) {
+        return { lista: cache.lista, fonte: "github", em: cache.em };
+      }
+      try {
+        const r = await fetch(`https://api.github.com/repos/${REPO}/contents/`, { cache: "no-cache" });
+        if (!r.ok) throw new Error("GitHub respondeu " + r.status);
+        const itens = await r.json();
+        const pastas = itens
+          .filter(i => i.type === "dir" && !PASTAS_IGNORADAS.includes(i.name) && !/^[._]/.test(i.name))
+          .map(i => i.name);
+        const reserva = listaReserva();
+        const datas = lerLS(DATAS_KEY, {});
+        const lista = await Promise.all(pastas.map(async slug => {
+          const antigo = reserva.find(p => p.slug === slug) || {};
+          const [nome, data] = await Promise.all([nomeDaProposta(slug), dataDaPasta(slug, datas)]);
+          return { slug, name: nome || antigo.name || nomeDaPasta(slug), createdAt: data || antigo.createdAt || "" };
+        }));
+        gravarLS(DATAS_KEY, datas);
+        const em = Date.now();
+        gravarLS(CACHE_KEY, { em, lista });
+        return { lista, fonte: "github", em };
+      } catch (e) {
+        if (cache) return { lista: cache.lista, fonte: "cache", em: cache.em, erro: e.message };
+        return { lista: listaReserva(), fonte: "reserva", erro: e.message };
+      }
     }
 
 
@@ -596,17 +629,37 @@
         .replace(/'/g, "&#39;");
     }
 
-    function renderProposals() {
-      const list = loadProposals();
+    const STATUS_OPCOES = ["Passo 1 enviado", "Reunião Passo 2 agendada", "Em negociação", "Aprovada"];
+
+    async function renderProposals(forcar) {
       const container = document.getElementById("proposals-list");
+      const fonteEl = document.getElementById("proposals-fonte");
+      container.innerHTML = `<div class="proposal-item"><div class="proposal-meta">Lendo as pastas publicadas…</div></div>`;
+
+      const res = await buscarPropostas(forcar === true);
+      const statusSalvos = lerLS(STATUS_KEY, {});
+      const ocultas = lerLS(OCULTAS_KEY, []);
+      const list = res.lista
+        .filter(p => !ocultas.includes(p.slug))
+        .map(p => ({ ...p, status: statusSalvos[p.slug] || p.status || "Passo 1 enviado" }))
+        .sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || "") || a.name.localeCompare(b.name));
       document.getElementById("proposals-count").textContent = list.length;
 
+      const hora = res.em ? new Date(res.em).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) : "";
+      let fonte = res.fonte === "github"
+        ? `Lista lida automaticamente das pastas publicadas no GitHub (às ${hora}).`
+        : res.fonte === "cache"
+          ? `Sem resposta do GitHub agora; mostrando a última leitura (às ${hora}).`
+          : `Sem resposta do GitHub agora; mostrando a lista de reserva desta página.`;
+      if (ocultas.length) fonte += ` ${ocultas.length} oculta(s) neste navegador — <a href="#" onclick="mostrarOcultas(); return false;">mostrar todas</a>.`;
+      fonteEl.innerHTML = fonte;
+
       if (!list.length) {
-        container.innerHTML = `<div class="proposal-item"><div class="proposal-meta">Nenhuma proposta cadastrada no menu ainda.</div></div>`;
+        container.innerHTML = `<div class="proposal-item"><div class="proposal-meta">Nenhuma pasta de proposta publicada ainda.</div></div>`;
         return;
       }
 
-      container.innerHTML = list.map((item, idx) => {
+      container.innerHTML = list.map((item) => {
         const cleanSlug = sanitizeSlug(item.slug);
         const fullUrl = `${BASE_URL}/${cleanSlug}/`;
         return `
@@ -622,15 +675,12 @@
               </div>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-              <select aria-label="Status de ${escapeHtml(item.name)}" onchange="updateStatus(${idx}, this.value)" style="padding:7px 10px; border-radius:8px; border:1px solid var(--border); background:var(--surface); font-size:0.8rem;">
-                <option value="Passo 1 enviado" ${item.status === "Passo 1 enviado" ? "selected" : ""}>Passo 1 enviado</option>
-                <option value="Reunião Passo 2 agendada" ${item.status === "Reunião Passo 2 agendada" ? "selected" : ""}>Reunião Passo 2 agendada</option>
-                <option value="Em negociação" ${item.status === "Em negociação" ? "selected" : ""}>Em negociação</option>
-                <option value="Aprovada" ${item.status === "Aprovada" ? "selected" : ""}>Aprovada</option>
+              <select aria-label="Status de ${escapeHtml(item.name)}" onchange="updateStatus('${cleanSlug}', this.value)" style="padding:7px 10px; border-radius:8px; border:1px solid var(--border); background:var(--surface); font-size:0.8rem;">
+                ${STATUS_OPCOES.map(s => `<option value="${escapeHtml(s)}" ${item.status === s ? "selected" : ""}>${escapeHtml(s)}</option>`).join("")}
               </select>
               <a href="${escapeHtml(fullUrl)}" target="_blank" rel="noopener" class="btn-flame btn-sm">Abrir Proposta</a>
               <button type="button" class="btn-outline btn-sm" onclick="copyLink('${escapeHtml(fullUrl)}')">Copiar link</button>
-              <button type="button" class="btn-outline btn-sm" onclick="removeProposal(${idx})">Remover</button>
+              <button type="button" class="btn-outline btn-sm" title="Esconde só neste navegador. Para tirar do ar, apague a pasta no GitHub." onclick="removeProposal('${cleanSlug}')">Ocultar</button>
             </div>
           </div>
         `;
@@ -707,42 +757,22 @@
       }
     }
 
-    function addProposal(ev) {
-      ev.preventDefault();
-      const name = document.getElementById("prop-name").value.trim();
-      const slug = sanitizeSlug(document.getElementById("prop-slug").value);
-      const createdAt = document.getElementById("prop-date").value;
-      const status = document.getElementById("prop-status").value;
-
-      if (!name || !slug || !createdAt) return;
-
-      const list = loadProposals();
-      list.unshift({
-        id: `${slug}-${createdAt}-${Date.now()}`,
-        name,
-        slug,
-        createdAt,
-        status
-      });
-      saveProposals(list);
-      renderProposals();
-      document.getElementById("add-proposal-form").reset();
-      document.getElementById("prop-date").value = new Date().toISOString().slice(0, 10);
-    }
-
-    function updateStatus(idx, newStatus) {
-      const list = loadProposals();
-      if (!list[idx]) return;
-      list[idx].status = newStatus;
-      saveProposals(list);
+    function updateStatus(slug, newStatus) {
+      const s = lerLS(STATUS_KEY, {});
+      s[slug] = newStatus;
+      gravarLS(STATUS_KEY, s);
       renderProposals();
     }
 
-    function removeProposal(idx) {
-      const list = loadProposals();
-      if (!list[idx]) return;
-      list.splice(idx, 1);
-      saveProposals(list);
+    function removeProposal(slug) {
+      const o = lerLS(OCULTAS_KEY, []);
+      if (!o.includes(slug)) o.push(slug);
+      gravarLS(OCULTAS_KEY, o);
+      renderProposals();
+    }
+
+    function mostrarOcultas() {
+      gravarLS(OCULTAS_KEY, []);
       renderProposals();
     }
 
@@ -754,23 +784,6 @@
       }
     }
 
-    function downloadIndexHtml() {
-      const currentList = loadProposals();
-      const dataScript = document.getElementById("initial-proposals-data");
-      if (dataScript) {
-        dataScript.textContent = "\n" + JSON.stringify(currentList, null, 2) + "\n  ";
-      }
-      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "index.html";
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    document.getElementById("prop-date").value = new Date().toISOString().slice(0, 10);
   </script>
 </body>
 </html>
