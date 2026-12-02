@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow, noarchive" />
   <meta property="og:title" content="Propostas Estratégicas | Chama Cine" />
-  <meta property="og:description" content="Ambiente de propostas comerciais e diagnósticos estratégicos da Chama Cine — Núcleo de Comunicação e Tecnologia em Vendas." />
+  <meta property="og:description" content="Portal de propostas comerciais e acompanhamento da Chama Cine — Núcleo de Comunicação e Tecnologia em Vendas." />
   <meta property="og:type" content="website" />
   <title>Propostas Estratégicas | Chama Cine — Natal/RN</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,6 +21,10 @@
       --muted: #55524C;
       --flame: #E10600;
       --flame-soft: rgba(225, 6, 0, 0.10);
+      --emerald: #137A4B;
+      --emerald-soft: rgba(19, 122, 75, 0.12);
+      --amber: #A86400;
+      --amber-soft: rgba(168, 100, 0, 0.12);
       --radius: 16px;
     }
 
@@ -52,12 +56,15 @@
     }
 
     header {
-      background: rgba(252, 251, 248, 0.92);
+      background: rgba(252, 251, 248, 0.94);
       border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
     }
 
     .wrap {
-      max-width: 960px;
+      max-width: 1040px;
       margin: 0 auto;
       padding: 0 24px;
       width: 100%;
@@ -93,16 +100,21 @@
 
     main {
       flex: 1;
-      display: flex;
-      align-items: center;
-      padding: 56px 0;
+      padding: 44px 0 60px;
+    }
+
+    .grid-main {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: start;
     }
 
     .box {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 36px;
+      padding: 28px;
       box-shadow: 0 12px 30px rgba(17, 17, 17, 0.05);
     }
 
@@ -114,78 +126,215 @@
       border-radius: 999px;
       padding: 5px 12px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     h1 {
-      font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+      font-size: clamp(1.7rem, 3.2vw, 2.35rem);
       font-weight: 800;
       line-height: 1.15;
       letter-spacing: -0.02em;
       margin-bottom: 12px;
     }
 
-    p {
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    p.lead {
       color: var(--muted);
-      font-size: 0.98rem;
-      max-width: 660px;
-      margin-bottom: 24px;
+      font-size: 0.95rem;
+      margin-bottom: 20px;
     }
 
     .actions {
       display: flex;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 28px;
+      margin-bottom: 22px;
     }
 
     .btn-flame {
       background: var(--flame);
       color: #FFFFFF;
+      border: none;
       text-decoration: none;
-      padding: 12px 20px;
+      padding: 11px 18px;
       border-radius: 10px;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
+
+    .btn-flame:hover { opacity: 0.94; }
 
     .btn-outline {
       background: var(--bg);
       color: var(--ink);
       border: 1px solid var(--border);
       text-decoration: none;
-      padding: 12px 20px;
+      padding: 11px 18px;
       border-radius: 10px;
       font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-outline:hover { background: var(--stone); }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-family: inherit;
       font-size: 0.9rem;
+    }
+
+    .alert-err {
+      background: var(--flame-soft);
+      color: var(--flame);
+      border: 1px solid rgba(225, 6, 0, 0.3);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      display: none;
     }
 
     .info-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
+      gap: 12px;
       border-top: 1px solid var(--border);
-      padding-top: 22px;
-      font-size: 0.85rem;
+      padding-top: 18px;
+      font-size: 0.83rem;
     }
 
     .info-card {
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 14px;
+      padding: 12px;
     }
 
     .info-label {
       display: block;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-family: 'JetBrains Mono', monospace;
       color: var(--muted);
       text-transform: uppercase;
       margin-bottom: 4px;
+    }
+
+    /* Painel Logado */
+    #menu-logado {
+      display: none;
+      margin-top: 24px;
+    }
+
+    .top-bar-menu {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .proposals-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .proposal-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .proposal-title {
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .proposal-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .badge-status {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      margin-left: 8px;
+    }
+
+    .add-form-box {
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .form-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .note-security {
+      margin-top: 14px;
+      background: var(--amber-soft);
+      border: 1px solid rgba(168, 100, 0, 0.3);
+      color: var(--amber);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.8rem;
     }
 
     footer {
@@ -196,9 +345,9 @@
       color: var(--muted);
     }
 
-    @media (max-width: 760px) {
-      .info-grid { grid-template-columns: 1fr; }
-      .box { padding: 24px; }
+    @media (max-width: 860px) {
+      .grid-main, .info-grid, .form-row-3 { grid-template-columns: 1fr; }
+      .box { padding: 20px; }
     }
   </style>
 </head>
@@ -219,40 +368,125 @@
         </div>
       </a>
 
-      <a href="https://chamacine.com.br" target="_blank" rel="noopener" class="btn-outline">Ir para chamacine.com.br</a>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a href="#acesso-restrito" class="btn-outline btn-sm">Acesso da Equipe</a>
+        <a href="https://chamacine.com.br" target="_blank" rel="noopener" class="btn-outline btn-sm">chamacine.com.br</a>
+      </div>
     </div>
   </header>
 
   <main>
     <div class="wrap">
-      <div class="box">
-        <span class="pill">Central de Propostas • Acesso Direto</span>
-        <h1>Ambiente de Propostas & Diagnósticos Estratégicos</h1>
-        <p>Cada proposta comercial da <strong>Chama Cine</strong> é publicada em um endereço individual exclusivo para o cliente (por exemplo, <code class="mono">propostas.chamacine.com.br/nome-do-cliente/</code>). Caso você tenha recebido um link direto, utilize a URL enviada pela nossa equipe.</p>
+      <div class="grid-main">
+        <!-- Coluna Esquerda: Institucional Neutro -->
+        <div class="box">
+          <span class="pill">Central de Propostas • Acesso Direto</span>
+          <h1>Ambiente de Propostas & Diagnósticos Estratégicos</h1>
+          <p class="lead">Cada proposta comercial da <strong>Chama Cine</strong> é publicada em um endereço individual exclusivo para o cliente (por exemplo, <code class="mono">propostas.chamacine.com.br/center-massas/</code>). Se você recebeu um link direto, acesse a URL enviada pela nossa equipe.</p>
 
-        <div class="actions">
-          <a href="https://wa.me/5584974005115?text=Ol%C3%A1%20Danny%2C%20acessei%20o%20portal%20de%20propostas%20da%20Chama%20Cine%20e%20gostaria%20de%20falar%20com%20voc%C3%AA." target="_blank" rel="noopener" class="btn-flame">Falar com Danny Araújo no WhatsApp</a>
-          <a href="https://chamacine.com.br" target="_blank" rel="noopener" class="btn-outline">Conhecer a Chama Cine</a>
+          <div class="actions">
+            <a href="https://wa.me/5584974005115?text=Ol%C3%A1%20Danny%2C%20acessei%20o%20portal%20de%20propostas%20da%20Chama%20Cine%20e%20gostaria%20de%20falar%20com%20voc%C3%AA." target="_blank" rel="noopener" class="btn-flame">Falar com Danny Araújo no WhatsApp</a>
+            <a href="https://chamacine.com.br" target="_blank" rel="noopener" class="btn-outline">Conhecer a Chama Cine</a>
+          </div>
+
+          <div class="info-grid">
+            <div class="info-card">
+              <span class="info-label">Diretoria Comercial</span>
+              <strong>Danny Araújo</strong><br>
+              WhatsApp: <a href="https://wa.me/5584974005115" target="_blank" rel="noopener">(84) 97400-5115</a>
+            </div>
+            <div class="info-card">
+              <span class="info-label">Endereço em Natal/RN</span>
+              Centro Empresarial Oliveira, Rua José Ribeiro Dantas, 275, Sala 107, Lagoa Nova
+            </div>
+            <div class="info-card">
+              <span class="info-label">Canais Oficiais</span>
+              <a href="https://instagram.com/chamacine" target="_blank" rel="noopener">@chamacine</a> •
+              <a href="https://linkedin.com/company/chamacine" target="_blank" rel="noopener">LinkedIn</a><br>
+              <a href="mailto:adm@chamacine.com.br">adm@chamacine.com.br</a>
+            </div>
+          </div>
         </div>
 
-        <div class="info-grid">
-          <div class="info-card">
-            <span class="info-label">Diretoria Comercial</span>
-            <strong>Danny Araújo</strong><br>
-            WhatsApp: <a href="https://wa.me/5584974005115" target="_blank" rel="noopener">(84) 97400-5115</a>
-          </div>
-          <div class="info-card">
-            <span class="info-label">Endereço em Natal/RN</span>
-            Centro Empresarial Oliveira, Rua José Ribeiro Dantas, 275, Sala 107, Lagoa Nova
-          </div>
-          <div class="info-card">
-            <span class="info-label">Canais Oficiais</span>
-            <a href="https://instagram.com/chamacine" target="_blank" rel="noopener">@chamacine</a> •
-            <a href="https://linkedin.com/company/chamacine" target="_blank" rel="noopener">LinkedIn</a><br>
-            <a href="mailto:adm@chamacine.com.br">adm@chamacine.com.br</a>
+        <!-- Coluna Direita: Login e Senha -->
+        <div id="acesso-restrito" class="box">
+          <span class="pill">Acesso Restrito • Equipe</span>
+          <h2>Menu de Propostas Realizadas</h2>
+          <p class="lead" style="margin-bottom:16px;">Entre com seu login e senha para consultar as propostas criadas, datas de emissão e links de acompanhamento.</p>
+
+          <div id="login-err" class="alert-err"></div>
+
+          <form id="login-form" onsubmit="handleLogin(event)">
+            <div class="field">
+              <label for="inp-user">Login ou e-mail</label>
+              <input id="inp-user" type="text" autocomplete="username" placeholder="danny ou adm@chamacine.com.br" required>
+            </div>
+
+            <div class="field">
+              <label for="inp-pass">Senha</label>
+              <input id="inp-pass" type="password" autocomplete="current-password" placeholder="Digite sua senha" required>
+            </div>
+
+            <button type="submit" class="btn-flame" style="width:100%;">Entrar no Menu de Propostas</button>
+          </form>
+
+          <div class="note-security">
+            <strong>Aviso de segurança:</strong> Em páginas estáticas no GitHub Pages, o login controla a exibição deste menu no navegador. Não armazene dados sensíveis no código-fonte público.
           </div>
         </div>
       </div>
+
+      <!-- Painel exibido após login -->
+      <section id="menu-logado" class="box" aria-live="polite">
+        <div class="top-bar-menu">
+          <div>
+            <span class="pill" style="margin-bottom:6px;">Sessão Ativa • Acompanhamento de Propostas</span>
+            <h2 style="margin:0;">Propostas Realizadas (<span id="proposals-count">0</span>)</h2>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn-outline btn-sm" onclick="changePasswordPrompt()">Alterar senha</button>
+            <button type="button" class="btn-outline btn-sm" onclick="downloadIndexHtml()">Baixar index.html</button>
+            <button type="button" class="btn-flame btn-sm" onclick="logoutMenu()">Sair</button>
+          </div>
+        </div>
+
+        <div id="proposals-list" class="proposals-list"></div>
+
+        <!-- Cadastro rápido de nova proposta -->
+        <div class="add-form-box">
+          <h3>Registrar nova proposta no menu de acompanhamento</h3>
+          <form id="add-proposal-form" onsubmit="addProposal(event)" style="margin-top:12px;">
+            <div class="form-row-3">
+              <div class="field">
+                <label for="prop-name">Nome da proposta / cliente</label>
+                <input id="prop-name" type="text" placeholder="Ex.: Center Massas" required>
+              </div>
+              <div class="field">
+                <label for="prop-slug">Pasta / Slug na URL</label>
+                <input id="prop-slug" type="text" placeholder="Ex.: center-massas" required>
+              </div>
+              <div class="field">
+                <label for="prop-date">Data de criação</label>
+                <input id="prop-date" type="date" required>
+              </div>
+            </div>
+            <div class="form-row-3">
+              <div class="field">
+                <label for="prop-status">Status de acompanhamento</label>
+                <select id="prop-status">
+                  <option value="Passo 1 enviado">Passo 1 enviado</option>
+                  <option value="Reunião Passo 2 agendada">Reunião Passo 2 agendada</option>
+                  <option value="Em negociação">Em negociação</option>
+                  <option value="Aprovada">Aprovada</option>
+                </select>
+              </div>
+              <div class="field" style="grid-column: span 2; display:flex; align-items:flex-end;">
+                <button type="submit" class="btn-flame" style="width:100%;">Adicionar ao Menu de Propostas</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
     </div>
   </main>
 
@@ -267,5 +501,238 @@
   </footer>
 
   <div class="chama-stripe"></div>
+
+  <!-- Dados iniciais das propostas (altere ou adicione conforme criar novas pastas) -->
+  <script id="initial-proposals-data" type="application/json">
+    [
+      {
+        "id": "center-massas-2026-12-02",
+        "name": "Center Massas",
+        "slug": "center-massas",
+        "createdAt": "2026-12-02",
+        "status": "Passo 1 enviado"
+      }
+    ]
+  </script>
+
+  <script>
+    const STORAGE_PROPOSALS_KEY = "chamacine_propostas_menu_v1";
+    const STORAGE_PASS_KEY = "chamacine_propostas_pass_v1";
+    const STORAGE_ATTEMPTS_KEY = "chamacine_propostas_attempts_v1";
+    const ALLOWED_USERS = ["danny", "adm@chamacine.com.br", "danicomercial.chamacine@gmail.com"];
+    const DEFAULT_PASS = "@Chama.Chama";
+    const BASE_URL = "https://propostas.chamacine.com.br";
+
+    function loadProposals() {
+      try {
+        const saved = localStorage.getItem(STORAGE_PROPOSALS_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      const raw = document.getElementById("initial-proposals-data").textContent;
+      return JSON.parse(raw);
+    }
+
+    function saveProposals(list) {
+      try {
+        localStorage.setItem(STORAGE_PROPOSALS_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    function getActivePassword() {
+      try {
+        return localStorage.getItem(STORAGE_PASS_KEY) || DEFAULT_PASS;
+      } catch (e) {
+        return DEFAULT_PASS;
+      }
+    }
+
+    function formatDateBR(isoDate) {
+      if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return isoDate || "—";
+      const [y, m, d] = isoDate.split("-");
+      return `${d}/${m}/${y}`;
+    }
+
+    function sanitizeSlug(raw) {
+      return (raw || "")
+        .toLowerCase()
+        .trim()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9-]+/g, "-")
+        .replace(/^-+|-+$/g, "");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&")
+        .replace(/</g, "<")
+        .replace(/>/g, ">")
+        .replace(/"/g, """);
+    }
+
+    function renderProposals() {
+      const list = loadProposals();
+      const container = document.getElementById("proposals-list");
+      document.getElementById("proposals-count").textContent = list.length;
+
+      if (!list.length) {
+        container.innerHTML = `<div class="proposal-item"><div class="proposal-meta">Nenhuma proposta cadastrada no menu ainda.</div></div>`;
+        return;
+      }
+
+      container.innerHTML = list.map((item, idx) => {
+        const cleanSlug = sanitizeSlug(item.slug);
+        const fullUrl = `${BASE_URL}/${cleanSlug}/`;
+        return `
+          <div class="proposal-item">
+            <div>
+              <div class="proposal-title">
+                ${escapeHtml(item.name)}
+                <span class="badge-status">${escapeHtml(item.status || "Passo 1 enviado")}</span>
+              </div>
+              <div class="proposal-meta">
+                Criada em: <strong class="mono">${escapeHtml(formatDateBR(item.createdAt))}</strong> •
+                Link: <a href="${escapeHtml(fullUrl)}" target="_blank" rel="noopener" class="mono">${escapeHtml(fullUrl)}</a>
+              </div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <select aria-label="Status de ${escapeHtml(item.name)}" onchange="updateStatus(${idx}, this.value)" style="padding:7px 10px; border-radius:8px; border:1px solid var(--border); background:var(--surface); font-size:0.8rem;">
+                <option value="Passo 1 enviado" ${item.status === "Passo 1 enviado" ? "selected" : ""}>Passo 1 enviado</option>
+                <option value="Reunião Passo 2 agendada" ${item.status === "Reunião Passo 2 agendada" ? "selected" : ""}>Reunião Passo 2 agendada</option>
+                <option value="Em negociação" ${item.status === "Em negociação" ? "selected" : ""}>Em negociação</option>
+                <option value="Aprovada" ${item.status === "Aprovada" ? "selected" : ""}>Aprovada</option>
+              </select>
+              <a href="${escapeHtml(fullUrl)}" target="_blank" rel="noopener" class="btn-flame btn-sm">Abrir Proposta</a>
+              <button type="button" class="btn-outline btn-sm" onclick="copyLink('${escapeHtml(fullUrl)}')">Copiar link</button>
+              <button type="button" class="btn-outline btn-sm" onclick="removeProposal(${idx})">Remover</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function handleLogin(ev) {
+      ev.preventDefault();
+      const errBox = document.getElementById("login-err");
+      errBox.style.display = "none";
+
+      let attempts = { count: 0, until: 0 };
+      try {
+        attempts = JSON.parse(localStorage.getItem(STORAGE_ATTEMPTS_KEY) || '{"count":0,"until":0}');
+      } catch (e) {}
+
+      const now = Date.now();
+      if (attempts.until && now < attempts.until) {
+        const secs = Math.ceil((attempts.until - now) / 1000);
+        errBox.textContent = `Muitas tentativas. Aguarde ${secs}s para tentar novamente.`;
+        errBox.style.display = "block";
+        return;
+      }
+
+      const userVal = document.getElementById("inp-user").value.trim().toLowerCase();
+      const passVal = document.getElementById("inp-pass").value;
+
+      if (ALLOWED_USERS.includes(userVal) && passVal === getActivePassword()) {
+        try { localStorage.removeItem(STORAGE_ATTEMPTS_KEY); } catch (e) {}
+        document.getElementById("menu-logado").style.display = "block";
+        document.getElementById("login-form").reset();
+        renderProposals();
+        document.getElementById("menu-logado").scrollIntoView({ behavior: "smooth" });
+      } else {
+        attempts.count = (attempts.count || 0) + 1;
+        if (attempts.count >= 5) {
+          attempts.until = now + 60000;
+          attempts.count = 0;
+        }
+        try { localStorage.setItem(STORAGE_ATTEMPTS_KEY, JSON.stringify(attempts)); } catch (e) {}
+        errBox.textContent = "Login ou senha inválidos.";
+        errBox.style.display = "block";
+      }
+    }
+
+    function logoutMenu() {
+      document.getElementById("menu-logado").style.display = "none";
+    }
+
+    function changePasswordPrompt() {
+      const nextPass = prompt("Digite a nova senha de acesso ao menu:");
+      if (!nextPass) return;
+      if (nextPass.trim().length < 6) {
+        alert("Escolha uma senha com pelo menos 6 caracteres.");
+        return;
+      }
+      try {
+        localStorage.setItem(STORAGE_PASS_KEY, nextPass.trim());
+        alert("Senha atualizada neste navegador.");
+      } catch (e) {
+        alert("Não foi possível salvar a senha neste navegador.");
+      }
+    }
+
+    function addProposal(ev) {
+      ev.preventDefault();
+      const name = document.getElementById("prop-name").value.trim();
+      const slug = sanitizeSlug(document.getElementById("prop-slug").value);
+      const createdAt = document.getElementById("prop-date").value;
+      const status = document.getElementById("prop-status").value;
+
+      if (!name || !slug || !createdAt) return;
+
+      const list = loadProposals();
+      list.unshift({
+        id: `${slug}-${createdAt}-${Date.now()}`,
+        name,
+        slug,
+        createdAt,
+        status
+      });
+      saveProposals(list);
+      renderProposals();
+      document.getElementById("add-proposal-form").reset();
+      document.getElementById("prop-date").value = new Date().toISOString().slice(0, 10);
+    }
+
+    function updateStatus(idx, newStatus) {
+      const list = loadProposals();
+      if (!list[idx]) return;
+      list[idx].status = newStatus;
+      saveProposals(list);
+      renderProposals();
+    }
+
+    function removeProposal(idx) {
+      const list = loadProposals();
+      if (!list[idx]) return;
+      list.splice(idx, 1);
+      saveProposals(list);
+      renderProposals();
+    }
+
+    function copyLink(url) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => alert("Link copiado: " + url)).catch(() => prompt("Copie o link:", url));
+      } else {
+        prompt("Copie o link:", url);
+      }
+    }
+
+    function downloadIndexHtml() {
+      const currentList = loadProposals();
+      const dataScript = document.getElementById("initial-proposals-data");
+      if (dataScript) {
+        dataScript.textContent = "\n" + JSON.stringify(currentList, null, 2) + "\n  ";
+      }
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "index.html";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById("prop-date").value = new Date().toISOString().slice(0, 10);
+  </script>
 </body>
 </html>
