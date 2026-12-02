@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta property="og:title" content="Propostas Estratégicas | Chama Cine" />
+  <meta property="og:description" content="Ambiente de propostas comerciais e diagnósticos estratégicos da Chama Cine — Núcleo de Comunicação e Tecnologia em Vendas." />
+  <meta property="og:type" content="website" />
+  <title>Propostas Estratégicas | Chama Cine — Natal/RN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F4F1EA;
+      --surface: #FCFBF8;
+      --stone: #EAE4D9;
+      --border: #DCD5C9;
+      --ink: #111111;
+      --muted: #55524C;
+      --flame: #E10600;
+      --flame-soft: rgba(225, 6, 0, 0.10);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(rgba(17, 17, 17, 0.08) 1px, transparent 0);
+      background-size: 18px 18px;
+      color: var(--ink);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    a { color: inherit; }
+
+    .chama-stripe {
+      height: 5px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--ink) 0 28px,
+        var(--flame) 28px 44px,
+        var(--stone) 44px 52px
+      );
+    }
+
+    header {
+      background: rgba(252, 251, 248, 0.92);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+      width: 100%;
+    }
+
+    .nav-inner {
+      padding: 14px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 0.05em;
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      padding: 56px 0;
+    }
+
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px;
+      box-shadow: 0 12px 30px rgba(17, 17, 17, 0.05);
+    }
+
+    .pill {
+      display: inline-block;
+      background: var(--flame-soft);
+      color: var(--flame);
+      border: 1px solid rgba(225, 6, 0, 0.25);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    p {
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 660px;
+      margin-bottom: 24px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .btn-flame {
+      background: var(--flame);
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .btn-outline {
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      border-top: 1px solid var(--border);
+      padding-top: 22px;
+      font-size: 0.85rem;
+    }
+
+    .info-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .info-label {
+      display: block;
+      font-size: 0.72rem;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    footer {
+      background: var(--stone);
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 760px) {
+      .info-grid { grid-template-columns: 1fr; }
+      .box { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="chama-stripe"></div>
+
+  <header>
+    <div class="wrap nav-inner">
+      <a href="https://chamacine.com.br" class="brand" target="_blank" rel="noopener">
+        <svg width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#111111"/>
+          <path d="M24.5 11.5C22.8 10.2 20.6 9.6 18.2 9.6C12.8 9.6 9.5 13.4 9.5 20C9.5 26.6 12.8 30.4 18.2 30.4C20.8 30.4 23.1 29.7 24.8 28.2L21.9 25.2C20.9 26 19.7 26.4 18.3 26.4C15.5 26.4 13.8 24.1 13.8 20C13.8 15.9 15.5 13.6 18.3 13.6C19.6 13.6 20.8 14 21.8 14.8L24.5 11.5Z" fill="#FCFBF8"/>
+          <path d="M21.5 21.5L23 17.5L25 19.6L27 16.5L29 19.6L31 17.5L32.5 21.5H21.5Z" fill="#E10600"/>
+        </svg>
+        <div>
+          <span class="brand-title">CHAMA CINE</span>
+          <span class="brand-sub">Nascidos do cinema, focados em conversão</span>
+        </div>
+      </a>
+
+      <a href="https://chamacine.com.br" target="_blank" rel="noopener" class="btn-outline">Ir para chamacine.com.br</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div class="box">
+        <span class="pill">Central de Propostas • Acesso Direto</span>
+        <h1>Ambiente de Propostas & Diagnósticos Estratégicos</h1>
+        <p>Cada proposta comercial da <strong>Chama Cine</strong> é publicada em um endereço individual exclusivo para o cliente (por exemplo, <code class="mono">propostas.chamacine.com.br/nome-do-cliente/</code>). Caso você tenha recebido um link direto, utilize a URL enviada pela nossa equipe.</p>
+
+        <div class="actions">
+          <a href="https://wa.me/5584974005115?text=Ol%C3%A1%20Danny%2C%20acessei%20o%20portal%20de%20propostas%20da%20Chama%20Cine%20e%20gostaria%20de%20falar%20com%20voc%C3%AA." target="_blank" rel="noopener" class="btn-flame">Falar com Danny Araújo no WhatsApp</a>
+          <a href="https://chamacine.com.br" target="_blank" rel="noopener" class="btn-outline">Conhecer a Chama Cine</a>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-card">
+            <span class="info-label">Diretoria Comercial</span>
+            <strong>Danny Araújo</strong><br>
+            WhatsApp: <a href="https://wa.me/5584974005115" target="_blank" rel="noopener">(84) 97400-5115</a>
+          </div>
+          <div class="info-card">
+            <span class="info-label">Endereço em Natal/RN</span>
+            Centro Empresarial Oliveira, Rua José Ribeiro Dantas, 275, Sala 107, Lagoa Nova
+          </div>
+          <div class="info-card">
+            <span class="info-label">Canais Oficiais</span>
+            <a href="https://instagram.com/chamacine" target="_blank" rel="noopener">@chamacine</a> •
+            <a href="https://linkedin.com/company/chamacine" target="_blank" rel="noopener">LinkedIn</a><br>
+            <a href="mailto:adm@chamacine.com.br">adm@chamacine.com.br</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+      <div><strong>Chama Cine</strong> — Núcleo de Comunicação e Tecnologia em Vendas • Natal/RN</div>
+      <div>
+        <a href="https://wa.me/5584996305371" target="_blank" rel="noopener">WhatsApp Chama Cine (84) 99630-5371</a> •
+        <a href="mailto:danicomercial.chamacine@gmail.com">danicomercial.chamacine@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="chama-stripe"></div>
+</body>
+</html>
