@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta property="og:title" content="Proposta Estratégica | Chama Cine × Multcon" />
+  <meta property="og:description" content="Diagnóstico 360°, personas, antes × depois visual, protótipos, plano por urgência e simulador de retorno para Multcon." />
+  <meta property="og:type" content="website" />
+  <title id="page-title">Proposta Estratégica — Passo 1 de 2 | Chama Cine × Multcon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F4F1EA;
+      --surface: #FCFBF8;
+      --stone: #EAE4D9;
+      --border: #DCD5C9;
+      --ink: #111111;
+      --muted: #55524C;
+      --flame: #E10600;
+      --flame-soft: rgba(225, 6, 0, 0.10);
+      --emerald: #137A4B;
+      --emerald-soft: rgba(19, 122, 75, 0.12);
+      --amber: #A86400;
+      --amber-soft: rgba(168, 100, 0, 0.12);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(rgba(17, 17, 17, 0.08) 1px, transparent 0);
+      background-size: 18px 18px;
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    code, .mono { font-family: 'JetBrains Mono', monospace; }
+    a { color: inherit; }
+
+    /* Elementos visuais Chama Cine */
+    .chama-stripe {
+      height: 5px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--ink) 0 28px,
+        var(--flame) 28px 44px,
+        var(--stone) 44px 52px
+      );
+    }
+
+    .halftone-accent {
+      background-image:
+        radial-gradient(rgba(225, 6, 0, 0.16) 1.2px, transparent 1.2px),
+        radial-gradient(rgba(17, 17, 17, 0.10) 1px, transparent 1px);
+      background-size: 14px 14px;
+      background-position: 0 0, 7px 7px;
+    }
+
+    .project-frame {
+      position: relative;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      padding: 24px;
+      box-shadow: 0 10px 28px rgba(17, 17, 17, 0.04);
+    }
+
+    .project-frame::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius);
+      padding: 1px;
+      background: linear-gradient(120deg, rgba(225, 6, 0, 0.35), transparent 45%, rgba(17, 17, 17, 0.18));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(244, 241, 234, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-lockup { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+
+    .brand-wordmark {
+      font-weight: 800;
+      font-size: 1.04rem;
+      letter-spacing: 0.06em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-tag-red {
+      color: var(--flame);
+      font-size: 0.72rem;
+      font-family: 'JetBrains Mono', monospace;
+      border: 1px solid rgba(225, 6, 0, 0.3);
+      background: var(--flame-soft);
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+
+    .brand-sub { font-size: 0.74rem; color: var(--muted); display: block; }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 18px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .nav-links a { text-decoration: none; }
+    .nav-links a:hover { color: var(--flame); }
+
+    .btn-flame {
+      background: var(--flame);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 0.18s ease, opacity 0.18s ease;
+    }
+
+    .btn-flame:hover { transform: translateY(-1px); opacity: 0.95; }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .btn-outline:hover { background: var(--stone); }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    section { padding: 72px 0; border-bottom: 1px solid var(--border); }
+
+    .step-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--flame-soft);
+      color: var(--flame);
+      border: 1px solid rgba(225, 6, 0, 0.25);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 16px;
+    }
+
+    .scene-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--flame);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.2vw, 3.25rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      font-size: clamp(1.55rem, 2.8vw, 2.25rem);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; }
+    .lead { color: var(--muted); font-size: 1rem; max-width: 740px; }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+    .card-stone { background: var(--stone); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+
+    .preview-bar { background: var(--stone); border-bottom: 1px solid var(--border); padding: 14px 24px; }
+    .preview-bar-inner { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .preview-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .preview-link { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 5px 10px; font-size: 0.78rem; font-weight: 600; text-decoration: none; }
+    .preview-link:hover { border-color: var(--flame); color: var(--flame); }
+
+    .hero { padding: 52px 0 68px; border-bottom: 1px solid var(--border); }
+    .hero-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 28px; align-items: start; }
+
+    .quote-box {
+      margin: 22px 0;
+      padding: 18px 20px;
+      background: var(--surface);
+      border-left: 4px solid var(--flame);
+      border-radius: 0 12px 12px 0;
+      font-style: italic;
+      color: var(--ink);
+    }
+
+    .quote-meta { margin-top: 6px; font-style: normal; font-size: 0.8rem; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 24px; }
+    .meta-chip { background: var(--stone); border: 1px solid var(--border); border-radius: 8px; padding: 7px 12px; font-size: 0.82rem; }
+
+    .ficha-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; font-size: 0.84rem; }
+    .ficha-item { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    .ficha-label { display: block; font-size: 0.72rem; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+
+    .client-mark { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .monogram {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--ink);
+      color: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+
+    .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 24px; }
+    .bullet-list { padding-left: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 0.92rem; }
+
+    /* Before x After Visual */
+    .ba-header-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin: 32px 0 16px; }
+    .comp-bar { display: flex; gap: 10px; flex-wrap: wrap; }
+    .mode-btn { padding: 10px 18px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); font-weight: 700; cursor: pointer; }
+    .mode-btn.active { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+
+    .ba-stack { display: flex; flex-direction: column; gap: 12px; }
+    .ba-row-card {
+      display: grid;
+      grid-template-columns: 185px 1fr 44px 1fr;
+      align-items: stretch;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .ba-row-card:hover { border-color: rgba(225, 6, 0, 0.4); transform: translateY(-1px); }
+
+    .ba-dim-box { background: var(--stone); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; justify-content: center; }
+    .ba-dim-num { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--flame); font-weight: 700; }
+
+    .ba-col-before { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; font-size: 0.88rem; }
+    .ba-col-after { background: var(--emerald-soft); border: 1px solid rgba(19, 122, 75, 0.25); border-radius: 10px; padding: 12px 14px; font-size: 0.88rem; }
+
+    .ba-row-card.focus-before .ba-col-before { border-color: rgba(225, 6, 0, 0.45); background: #FFF9F8; }
+    .ba-row-card.focus-after .ba-col-after { border-color: var(--emerald); box-shadow: inset 0 0 0 1px rgba(19, 122, 75, 0.22); }
+
+    .ba-arrow { display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: var(--flame); font-size: 1.05rem; }
+
+    .mini-badge {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 5px;
+      margin-bottom: 6px;
+    }
+    .badge-before { background: var(--amber-soft); color: var(--amber); }
+    .badge-after { background: var(--emerald-soft); color: var(--emerald); }
+
+    .two-col { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 24px; }
+    .persona-kv { margin-top: 12px; display: grid; gap: 8px; font-size: 0.88rem; }
+    .persona-kv span { font-weight: 700; color: var(--ink); }
+
+    .score-banner { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 24px 0; }
+    .big-num { font-family: 'JetBrains Mono', monospace; font-size: 2.2rem; font-weight: 700; line-height: 1.1; }
+
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .chip-btn { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+    .chip-btn.active { background: var(--flame); color: #fff; border-color: var(--flame); }
+
+    table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--stone); font-weight: 800; font-size: 0.82rem; text-transform: uppercase; }
+
+    .proto-badge {
+      display: inline-block;
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid rgba(168, 100, 0, 0.3);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    .phone-frame { background: var(--bg); border: 2px solid var(--ink); border-radius: 24px; padding: 18px; max-width: 360px; }
+    .phone-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin: 12px 0;
+      font-size: 0.8rem;
+    }
+    .grid-3x3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
+    .tile-cell {
+      aspect-ratio: 1 / 1;
+      background: var(--stone);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 4px;
+    }
+
+    .urgency-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 24px; }
+    .not-now-box {
+      margin-top: 22px;
+      background: var(--amber-soft);
+      border: 1px solid rgba(168, 100, 0, 0.35);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+    }
+
+    .sim-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 24px; margin-top: 24px; }
+    .control-item { margin-bottom: 18px; }
+    .control-head { display: flex; justify-content: space-between; font-weight: 700; font-size: 0.9rem; margin-bottom: 6px; }
+    input[type="range"] { width: 100%; accent-color: var(--flame); cursor: pointer; }
+
+    .scenario-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
+    .roi-highlight {
+      background: var(--emerald-soft);
+      border: 1px solid rgba(19, 122, 75, 0.3);
+      color: var(--emerald);
+      border-radius: 12px;
+      padding: 16px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      margin-bottom: 12px;
+    }
+    .disclaimer-box {
+      background: var(--stone);
+      border-left: 3px solid var(--amber);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .steps-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 22px 0 28px; }
+    .step-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; font-size: 0.84rem; }
+
+    .closing-banner {
+      background: var(--ink);
+      color: var(--surface);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    footer { background: var(--stone); border-top: 1px solid var(--border); padding: 36px 24px; font-size: 0.86rem; color: var(--muted); }
+    .footer-wrap { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; flex-wrap: wrap; }
+
+    .gear-btn {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 17, 17, 0.55);
+      z-index: 200;
+      display: none;
+      justify-content: flex-end;
+    }
+    .drawer-backdrop.open { display: flex; }
+
+    .drawer-panel {
+      width: min(440px, 100%);
+      background: var(--surface);
+      height: 100%;
+      overflow-y: auto;
+      padding: 24px;
+      border-left: 1px solid var(--border);
+    }
+
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 5px; }
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid, .three-col, .two-col, .urgency-grid, .sim-grid, .score-banner, .steps-5 {
+        grid-template-columns: 1fr;
+      }
+      .ba-row-card { grid-template-columns: 1fr; }
+      .ba-arrow { transform: rotate(90deg); }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="chama-stripe"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-wrap">
+      <a href="#topo" class="brand-lockup" aria-label="Logo Chama Cine">
+        <svg width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#111111"/>
+          <path d="M24.5 11.5C22.8 10.2 20.6 9.6 18.2 9.6C12.8 9.6 9.5 13.4 9.5 20C9.5 26.6 12.8 30.4 18.2 30.4C20.8 30.4 23.1 29.7 24.8 28.2L21.9 25.2C20.9 26 19.7 26.4 18.3 26.4C15.5 26.4 13.8 24.1 13.8 20C13.8 15.9 15.5 13.6 18.3 13.6C19.6 13.6 20.8 14 21.8 14.8L24.5 11.5Z" fill="#FCFBF8"/>
+          <path d="M21.5 21.5L23 17.5L25 19.6L27 16.5L29 19.6L31 17.5L32.5 21.5H21.5Z" fill="#E10600"/>
+        </svg>
+        <div>
+          <span class="brand-wordmark">CHAMA CINE <span class="brand-tag-red">STUDIO</span></span>
+          <span class="brand-sub">Núcleo de Comunicação e Tecnologia em Vendas</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#cena-01">01 Diagnóstico</a></li>
+        <li><a href="#cena-02">02 Personas</a></li>
+        <li><a href="#cena-03">03 360°</a></li>
+        <li><a href="#cena-04">04 Protótipos</a></li>
+        <li><a href="#cena-05">05 Urgência</a></li>
+        <li><a href="#cena-06">06 Simulador</a></li>
+      </ul>
+
+      <a id="header-wa-btn" href="https://wa.me/5584974005115?text=Oi%20Danny%2C%20sou%20da%20Multcon.%20Recebi%20minha%20proposta%20e%20gostaria%20de%20seguir%20com%20uma%20reuni%C3%A3o%20final.%20Podemos%20marcar%3F" target="_blank" rel="noopener" class="btn-flame">Agendar Passo 2</a>
+    </div>
+  </header>
+
+  <!-- Prévia -->
+  <div class="preview-bar">
+    <div class="preview-bar-inner">
+      <div style="font-size:0.82rem;"><strong>Prévia da Página (Passo 1 de 2):</strong> Diagnóstico 360°, comparador Antes × Depois visual em 5 linhas, 4 personas, protótipos, plano por urgência, simulador e engrenagem <code>⚙</code>.</div>
+      <div class="preview-links">
+        <a href="#ba-section" class="preview-link">Antes × Depois</a>
+        <a href="#cena-02" class="preview-link">Personas</a>
+        <a href="#cena-03" class="preview-link">Maturidade 360°</a>
+        <a href="#cena-04" class="preview-link">Protótipos</a>
+        <a href="#cena-05" class="preview-link">Urgência</a>
+        <a href="#cena-06" class="preview-link">Simulador</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <section id="topo" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="step-pill">Passo 1 de 2 • Validade: 15 dias corridos</div>
+        <h1>Arquitetura de Demanda & Conversão para <span data-client-name>Multcon</span></h1>
+        <p class="lead">Diagnóstico de descoberta, jornadas de decisão e plano de conversão para a operação da <code>multcon.com.br</code> e <code>@multconbr</code>, sem divulgar honorários antes da reunião de fechamento.</p>
+
+        <div class="quote-box">
+          “Decisões empresariais consistentes ganham força quando clareza técnica, orientação confiável e atendimento próximo caminham juntos.”
+          <div class="quote-meta">Síntese de posicionamento • <span data-client-name>Multcon</span> (a validar na reunião)</div>
+        </div>
+
+        <div class="meta-row">
+          <div class="meta-chip"><strong>Segmento:</strong> Consultoria & Serviços Empresariais (a validar na reunião)</div>
+          <div class="meta-chip"><strong>Praça / Canais:</strong> a validar na reunião • multcon.com.br & @multconbr</div>
+          <div class="meta-chip"><strong>Modelo B2C / B2B:</strong> a validar na reunião</div>
+        </div>
+
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <a href="#cena-06" class="btn-flame">Abrir Simulador Interativo</a>
+          <a href="#cena-01" class="btn-outline">Ver Diagnóstico Completo</a>
+        </div>
+      </div>
+
+      <div class="project-frame halftone-accent">
+        <div class="client-mark">
+          <div id="client-logo-slot" class="monogram" aria-label="Monograma da empresa">MC</div>
+          <div>
+            <div style="font-size:0.74rem; text-transform:uppercase; color:var(--muted); font-weight:700;">Preparado para</div>
+            <div style="font-size:1.15rem; font-weight:800;" data-client-name>Multcon</div>
+          </div>
+        </div>
+
+        <div class="ficha-grid">
+          <div class="ficha-item"><span class="ficha-label">Decisor</span>a validar na reunião</div>
+          <div class="ficha-item"><span class="ficha-label">Porte / Unidades</span>a validar na reunião</div>
+          <div class="ficha-item"><span class="ficha-label">Ticket / Honorário Real</span>a validar na reunião</div>
+          <div class="ficha-item"><span class="ficha-label">Recorrência / Retenção</span>a validar na reunião</div>
+          <div class="ficha-item"><span class="ficha-label">Investe em Anúncios?</span>a validar na reunião</div>
+          <div class="ficha-item"><span class="ficha-label">Dores do CRM</span>a validar na reunião</div>
+          <div class="ficha-item"><span class="ficha-label">Site / Google / IG</span>multcon.com.br & @multconbr (a validar na reunião)</div>
+          <div class="ficha-item"><span class="ficha-label">LinkedIn / YouTube</span>a validar na reunião</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cena 01: Diagnóstico -->
+  <section id="cena-01">
+    <div class="container">
+      <div class="scene-tag">Cena 01 • Diagnóstico</div>
+      <h2>Pontos Fortes, Gargalos Reais e Antes × Depois</h2>
+      <p class="lead">Leitura estratégica da jornada de descoberta e conversão a partir dos endereços <code>https://multcon.com.br/</code> e <code>https://www.instagram.com/multconbr/</code> (coleta em 02/12/2026), sem presumir dados não verificados.</p>
+
+      <div class="three-col">
+        <div class="card">
+          <div class="scene-tag" style="color:var(--emerald);">3 Pontos Fortes</div>
+          <ul class="bullet-list">
+            <li><strong>Base digital já estabelecida:</strong> Contar com domínio próprio (<code>multcon.com.br</code>) e perfil no Instagram (<code>@multconbr</code>) oferece ponto de partida para organizar o funil.</li>
+            <li><strong>Natureza consultiva e de confiança:</strong> Serviços empresariais e de gestão/conformidade valorizam clareza, autoridade e proximidade antes do fechamento.</li>
+            <li><strong>Potencial de indicação e retenção:</strong> Quando a entrega resolve obrigações ou gargalos reais, o relacionamento tende a gerar indicações e recorrência.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="scene-tag" style="color:var(--flame);">3 Gargalos com Impacto Real</div>
+          <ul class="bullet-list">
+            <li><strong>Falta de funis dedicados por tipo de demanda:</strong> Quem busca orientação pontual, abertura/regularização ou acompanhamento contínuo precisa de caminhos claros e diretos.</li>
+            <li><strong>Ausência de rastreamento e leitura de origem:</strong> Sem medição estruturada (Pixel/GTM e eventos de conversão), fica difícil saber quais canais geram oportunidades qualificadas.</li>
+            <li><strong>Atendimento sem triagem prévia:</strong> Contatos que chegam sem contexto de porte, urgência ou necessidade consomem tempo comercial antes da qualificação.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="scene-tag" style="color:var(--amber);">Panorama da Concorrência</div>
+          <p style="font-size:0.9rem; color:var(--muted); margin-bottom:10px;">No mercado de serviços empresariais e gestão/contabilidade, a disputa acontece entre buscas diretas no Google, indicações, autoridade nas redes e agilidade no contato.</p>
+          <p style="font-size:0.9rem;">Ganha espaço quem traduz temas técnicos em <strong>linguagem objetiva</strong>, apresenta <strong>provas e clareza de escopo</strong> e responde rápido no WhatsApp.</p>
+        </div>
+      </div>
+
+      <!-- Comparador Visual Antes x Depois em 5 linhas -->
+      <div id="ba-section" class="ba-header-bar">
+        <div>
+          <div class="scene-tag" style="margin-bottom:2px;">Comparativo Visual • 5 Linhas</div>
+          <h3 style="margin:0; font-size:1.25rem;">Antes × Depois na Jornada de Compra</h3>
+        </div>
+        <div class="comp-bar" style="margin:0;">
+          <button class="mode-btn active" id="btn-antes" onclick="setCompareMode('antes')">Destacar Antes</button>
+          <button class="mode-btn" id="btn-depois" onclick="setCompareMode('depois')">Destacar Depois</button>
+        </div>
+      </div>
+
+      <div class="ba-stack" id="ba-stack"></div>
+    </div>
+  </section>
+
+  <!-- Cena 02: Personas -->
+  <section id="cena-02">
+    <div class="container">
+      <div class="scene-tag">Cena 02 • Quem Compra (Personas)</div>
+      <h2>Perfis de Decisão em Serviços Empresariais</h2>
+      <p class="lead">Quatro personas mapeadas para decisões de contratação e acompanhamento empresarial.</p>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="scene-tag">Persona 01 • B2B / Gestão & Operação</div>
+          <h3>Empresário ou Sócio Buscando Organização e Segurança</h3>
+          <div class="persona-kv">
+            <div><span>Quem é:</span> Proprietário ou gestor de empresa que precisa de clareza operacional, conformidade e apoio confiável na tomada de decisão.</div>
+            <div><span>Gatilho de compra:</span> Crescimento da operação, mudança de cenário ou necessidade de reduzir riscos e retrabalho.</div>
+            <div><span>O que digita no Google:</span> "multcon", "consultoria empresarial", "suporte para empresa".</div>
+            <div><span>Objeção principal:</span> Receio de troca trabalhosa, burocracia ou falta de acompanhamento próximo.</div>
+            <div><span>Mensagem que converte:</span> Clareza de processo, segurança na condução e resposta direta para tirar dúvidas.</div>
+            <div><span>Canal ideal & Valor estimado:</span> Google, WhatsApp e LinkedIn • Valor a validar na reunião.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="scene-tag">Persona 02 • B2B / Abertura & Regularização</div>
+          <h3>Empreendedor em Fase de Abertura ou Transição</h3>
+          <div class="persona-kv">
+            <div><span>Quem é:</span> Profissional ou sócio estruturando um novo negócio ou ajustando enquadramento e rotinas iniciais.</div>
+            <div><span>Gatilho de compra:</span> Início de operação, regularização ou necessidade de começar do jeito certo.</div>
+            <div><span>O que digita no Google:</span> "como abrir empresa", "regularizar empresa", "atendimento multcon".</div>
+            <div><span>Objeção principal:</span> Dúvida sobre prazos, etapas necessárias e custo total envolvido.</div>
+            <div><span>Mensagem que converte:</span> Passo a passo simples, linguagem acessível e convite para conversa objetiva.</div>
+            <div><span>Canal ideal & Valor estimado:</span> Instagram, Google e WhatsApp • Valor a validar na reunião.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="scene-tag">Persona 03 • B2B / Administrativo & Financeiro</div>
+          <h3>Gestor Administrativo / Financeiro em Busca de Eficiência</h3>
+          <div class="persona-kv">
+            <div><span>Quem é:</span> Responsável por rotinas internas, controles e prazos que busca previsibilidade e menos atrito operacional.</div>
+            <div><span>Gatilho de compra:</span> Gargalos em rotinas recorrentes, prazos apertados ou necessidade de padronização.</div>
+            <div><span>O que digita no Google:</span> "solução administrativa para empresas", "organização de rotinas empresariais".</div>
+            <div><span>Objeção principal:</span> Medo de perda de tempo na implantação ou falta de alinhamento com a equipe interna.</div>
+            <div><span>Mensagem que converte:</span> Organização objetiva, previsibilidade de rotina e canal direto de atendimento.</div>
+            <div><span>Canal ideal & Valor estimado:</span> LinkedIn, Google e WhatsApp • Valor a validar na reunião.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="scene-tag">Persona 04 • B2B / Expansão & Parcerias</div>
+          <h3>Decisor Buscando Parceiro Estratégico de Longo Prazo</h3>
+          <div class="persona-kv">
+            <div><span>Quem é:</span> Líder de operação em expansão que avalia parceiros com visão prática e consistência de entrega.</div>
+            <div><span>Gatilho de compra:</span> Novos projetos, expansão de unidade ou revisão de fornecedores estratégicos.</div>
+            <div><span>O que digita no Google:</span> "multcon consultoria", "parceiro empresarial".</div>
+            <div><span>Objeção principal:</span> Falta de clareza sobre como o parceiro atua no dia a dia após o primeiro contato.</div>
+            <div><span>Mensagem que converte:</span> Método estruturado, postura consultiva e agendamento rápido de conversa.</div>
+            <div><span>Canal ideal & Valor estimado:</span> LinkedIn, WhatsApp e Instagram • Valor a validar na reunião.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cena 03: Varredura 360° -->
+  <section id="cena-03">
+    <div class="container">
+      <div class="scene-tag">Cena 03 • Varredura 360°</div>
+      <h2>Índice de Maturidade Digital & Mapa dos 7 Canais</h2>
+      <p class="lead">Pontuação de 0 a 10 por canal (teto em 90 dias limitado a 95 pontos).</p>
+
+      <div class="score-banner">
+        <div class="card">
+          <div class="scene-tag">Índice Atual</div>
+          <div class="big-num">48 / 100</div>
+          <p style="font-size:0.84rem; color:var(--muted);">Pontuação inicial considerando multcon.com.br, @multconbr e itens a validar na reunião.</p>
+        </div>
+        <div class="card">
+          <div class="scene-tag" style="color:var(--emerald);">Potencial em 90 Dias (Teto 95)</div>
+          <div class="big-num" style="color:var(--emerald);">87 / 95</div>
+          <p style="font-size:0.84rem; color:var(--muted);">Com páginas de conversão, rastreamento, roteiros em vídeo e mídia paga ativa.</p>
+        </div>
+        <div class="card">
+          <div class="scene-tag" style="color:var(--amber);">Pesos Aplicados (B2B)</div>
+          <div class="big-num" style="font-size:1.15rem; margin-top:6px;">Site 20 • LinkedIn 20 • IG 15 • Dir 15 • Google 10 • WA 10 • Vídeos 10</div>
+          <p style="font-size:0.84rem; color:var(--muted); margin-top:6px;">Soma total dos pesos = 100 pontos.</p>
+        </div>
+      </div>
+
+      <div class="filter-row" id="channel-filters">
+        <button class="chip-btn active" onclick="filterChannels('all', this)">Todos os 7 Canais</button>
+        <button class="chip-btn" onclick="filterChannels('prioridade', this)">Prioridade Imediata</button>
+        <button class="chip-btn" onclick="filterChannels('video-social', this)">Marca & Vídeo</button>
+        <button class="chip-btn" onclick="filterChannels('b2b-busca', this)">Busca & Conversão</button>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Canal</th>
+            <th>Peso</th>
+            <th>Nota (0–10)</th>
+            <th>Pts</th>
+            <th>Critério Escrito & Ação</th>
+          </tr>
+        </thead>
+        <tbody id="channels-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Cena 04: Protótipos -->
+  <section id="cena-04">
+    <div class="container">
+      <div class="scene-tag">Cena 04 • Criação (Protótipos)</div>
+      <h2>Protótipos Ilustrativos de Anúncios, Social e Conversão</h2>
+      <p class="lead">Exemplos conceituais para orientar roteiros, páginas de conversão e atendimento no Passo 2.</p>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="proto-badge">Protótipo ilustrativo</div>
+          <h3>Anúncio de 30s — Clareza, Segurança & Próximo Passo</h3>
+          <p style="font-size:0.88rem; color:var(--muted); margin-bottom:10px;"><strong>Termos de busca associados:</strong> "multcon", "consultoria empresarial", "suporte para empresa".</p>
+          <ul class="bullet-list">
+            <li><strong>00s–08s:</strong> Gancho sobre como evitar decisões no escuro e ganhar tranquilidade na rotina empresarial.</li>
+            <li><strong>08s–20s:</strong> Apresentação objetiva da abordagem consultiva e do suporte prático ao negócio.</li>
+            <li><strong>20s–30s:</strong> CTA direto para falar no WhatsApp e alinhar o cenário da empresa.</li>
+          </ul>
+          <p style="font-size:0.82rem; color:var(--muted); margin-top:12px;">Depoimentos: <em>a captar</em></p>
+        </div>
+
+        <div class="card">
+          <div class="proto-badge">Protótipo ilustrativo</div>
+          <h3>Página de Conversão por Persona</h3>
+          <p style="font-size:0.88rem; color:var(--muted); margin-bottom:12px;">Página dedicada para converter cliques de anúncios e buscas em conversas qualificadas:</p>
+          <ul class="bullet-list">
+            <li><strong>Rotas por Perfil:</strong> Gestão e operação, abertura/regularização, administrativo/financeiro e expansão/parcerias.</li>
+            <li><strong>CTA Direto:</strong> Botão de WhatsApp com mensagem contextualizada para agilizar a triagem.</li>
+            <li><strong>Rastreamento:</strong> Pixel/GTM configurados para acompanhar cliques e conversões.</li>
+          </ul>
+          <p style="font-size:0.82rem; color:var(--muted); margin-top:12px;">Depoimentos: <em>a captar</em></p>
+        </div>
+      </div>
+
+      <div class="two-col" style="margin-top:20px;">
+        <div class="phone-frame">
+          <div class="proto-badge">Protótipo ilustrativo</div>
+          <div style="font-weight:800; font-size:1rem;" data-client-name>Multcon</div>
+          <div style="font-size:0.78rem; color:var(--muted);">@multconbr • Soluções & Gestão Empresarial</div>
+          <div class="phone-stats">
+            <div><strong>—</strong><br><span style="color:var(--muted);">Seguidores</span></div>
+            <div><strong>—</strong><br><span style="color:var(--muted);">Seguindo</span></div>
+            <div><strong>—</strong><br><span style="color:var(--muted);">Publicações</span></div>
+          </div>
+          <p style="font-size:0.82rem; color:var(--muted);">Grade ilustrativa unindo orientações práticas, esclarecimento de dúvidas e CTA para WhatsApp.</p>
+          <div class="grid-3x3">
+            <div class="tile-cell">Reels 30s</div>
+            <div class="tile-cell">Gestão</div>
+            <div class="tile-cell">Prazos</div>
+            <div class="tile-cell">Abertura</div>
+            <div class="tile-cell">Rotinas</div>
+            <div class="tile-cell">Dúvidas</div>
+            <div class="tile-cell">Bastidor</div>
+            <div class="tile-cell">Atendimento</div>
+            <div class="tile-cell">WhatsApp</div>
+          </div>
+          <p style="font-size:0.78rem; color:var(--muted); margin-top:10px;">Selo azul: Meta Verified (solicitação incluída no plano; depende de assinatura e aprovação da Meta).</p>
+        </div>
+
+        <div class="card">
+          <div class="proto-badge">Protótipo ilustrativo</div>
+          <h3>Perfil no Google & Presença no LinkedIn</h3>
+          <p style="font-size:0.88rem; color:var(--muted); margin-bottom:12px;">Reforço de confiança institucional e busca local:</p>
+          <ul class="bullet-list">
+            <li><strong>Perfil no Google:</strong> Informações atualizadas, localização e captação de avaliações reais de clientes.</li>
+            <li><strong>LinkedIn:</strong> Página institucional para relacionamento com decisores, parceiros e empresas.</li>
+            <li><strong>Depoimentos de clientes:</strong> a captar</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cena 05: Plano por Urgência -->
+  <section id="cena-05">
+    <div class="container">
+      <div class="scene-tag">Cena 05 • Plano por Urgência</div>
+      <h2>Calendário de Decisão & Priorização por Etapas</h2>
+      <p class="lead">No segmento empresarial e de consultoria/gestão, as decisões costumam se concentrar em viradas de ano e planejamento orçamentário, fechamentos e obrigações periódicas ao longo do calendário e momentos de expansão ou reestruturação de empresas.</p>
+
+      <div class="urgency-grid">
+        <div class="card">
+          <div class="scene-tag" style="color:var(--flame);">Imediato • Contratar em ~10 dias</div>
+          <h3>Execução: 0–30 dias • KPI: Leads & Cliques Qualificados</h3>
+          <ul class="bullet-list" style="margin-top:10px;">
+            <li><strong>Tráfego pago, páginas & CRM</strong> (inclui Perfil no Google e Pixel/GTM)</li>
+            <li><strong>Identidade visual — harmonização</strong> (sem obrigar troca de logo)</li>
+            <li><strong>Copywriting & roteiros</strong></li>
+            <li><strong>Gestão de redes sociais</strong></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="scene-tag" style="color:var(--amber);">Médio Prazo • Contratar em ~50 dias</div>
+          <h3>Execução: 30–90 dias • KPI: Retenção em Vídeo & Conversas</h3>
+          <ul class="bullet-list" style="margin-top:10px;">
+            <li><strong>Filmes publicitários & Reels</strong></li>
+            <li><strong>Conteúdo para profissionais</strong></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="scene-tag" style="color:var(--muted);">Não Urgente • Avaliar em 4–6 meses</div>
+          <h3>Execução: Pós-validação • KPI: Adoção & Recorrência</h3>
+          <ul class="bullet-list" style="margin-top:10px;">
+            <li><strong>App / área do cliente</strong></li>
+            <li><strong>Documentário</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="not-now-box">
+        <div class="scene-tag" style="color:var(--amber); margin-bottom:4px;">Não recomendamos agora</div>
+        <p style="font-size:0.92rem;"><strong>App / área do cliente neste primeiro ciclo:</strong> construir um aplicativo próprio agora exige investimento elevado e curva de adoção antes de consolidar a aquisição; priorizar páginas de conversão, rastreamento, roteiros e mídia paga gera oportunidades mais rápidas.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cena 06: Simulador Interativo -->
+  <section id="cena-06">
+    <div class="container">
+      <div class="scene-tag">Cena 06 • Simulador Interativo</div>
+      <h2>Projeção de Leads, Clientes e Retorno em 12 Meses</h2>
+      <p class="lead">Divisão padrão da verba: 40% Google Ads • 35% Instagram/Meta Ads • 25% Click-to-WhatsApp.</p>
+
+      <div class="sim-grid">
+        <div class="card">
+          <div class="control-item">
+            <div class="control-head"><span>Verba Mensal de Mídia (R$)</span><span class="mono" id="lbl-verba">R$ 2.500</span></div>
+            <input id="rng-verba" type="range" min="1000" max="15000" step="500" value="2500" oninput="updateSim()">
+          </div>
+
+          <div class="control-item">
+            <div class="control-head"><span>Ticket / Honorário Médio (R$)</span><span class="mono" id="lbl-ticket">R$ 1.200</span></div>
+            <input id="rng-ticket" type="range" min="300" max="8000" step="100" value="1200" oninput="updateSim()">
+          </div>
+
+          <div class="control-item">
+            <div class="control-head"><span>Taxa de Fechamento (%)</span><span class="mono" id="lbl-close">18%</span></div>
+            <input id="rng-close" type="range" min="5" max="50" step="1" value="18" oninput="updateSim()">
+          </div>
+
+          <div class="control-item">
+            <div class="control-head"><span>Meses de Recorrência (até 12)</span><span class="mono" id="lbl-months">6 meses</span></div>
+            <input id="rng-months" type="range" min="1" max="12" step="1" value="6" oninput="updateSim()">
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="roi-highlight" id="roi-headline">Cada R$ 1 vira R$ 0,00 em 12 meses</div>
+
+          <div class="scenario-cards">
+            <div class="card-stone">
+              <div class="scene-tag">Cenário Conservador</div>
+              <div style="font-size:0.88rem; margin-top:6px;">Leads/mês: <strong class="mono" id="cons-leads">0</strong></div>
+              <div style="font-size:0.88rem;">Clientes/mês (média): <strong class="mono" id="cons-clients">0.0</strong></div>
+              <div style="font-size:0.88rem;">Retorno 12m: <strong class="mono" id="cons-mult">0,00x</strong></div>
+            </div>
+
+            <div class="card-stone">
+              <div class="scene-tag" style="color:var(--emerald);">Cenário Provável</div>
+              <div style="font-size:0.88rem; margin-top:6px;">Leads/mês: <strong class="mono" id="prob-leads">0</strong></div>
+              <div style="font-size:0.88rem;">Clientes/mês (média): <strong class="mono" id="prob-clients">0.0</strong></div>
+              <div style="font-size:0.88rem;">Retorno 12m: <strong class="mono" id="prob-mult">0,00x</strong></div>
+            </div>
+          </div>
+
+          <div class="disclaimer-box">
+            <strong>Aviso importante:</strong> Esta simulação é uma projeção estimada e não garante resultado futuro. A verba simulada refere-se exclusivamente ao investimento direto em mídia (Google/Meta), sem incluir os honorários da Chama Cine.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cena 07: Passo 2 -->
+  <section id="cena-07">
+    <div class="container">
+      <div class="scene-tag">Cena 07 • Passo 2 (Fechamento)</div>
+      <h2>Método em 5 Etapas e Próximo Passo</h2>
+      <p class="lead">Na reunião do Passo 2, calibramos os dados reais da operação na engrenagem interna, ajustamos o escopo e apresentamos valores.</p>
+
+      <div class="steps-5">
+        <div class="step-box"><strong>01 Diagnóstico</strong><br>Leitura da operação, canais e gargalos.</div>
+        <div class="step-box"><strong>02 Estratégia</strong><br>Definição de personas, funil e metas.</div>
+        <div class="step-box"><strong>03 Criação</strong><br>Roteiros, páginas, peças e rastreamento.</div>
+        <div class="step-box"><strong>04 Execução</strong><br>Publicação, mídia e rotina comercial.</div>
+        <div class="step-box"><strong>05 Otimização contínua</strong><br>Ajustes semanais e revisão no dia 15.</div>
+      </div>
+
+      <div class="closing-banner">
+        <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+          <svg width="46" height="46" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <rect width="40" height="40" rx="10" fill="#1E1E24" stroke="#33333D"/>
+            <path d="M24.5 11.5C22.8 10.2 20.6 9.6 18.2 9.6C12.8 9.6 9.5 13.4 9.5 20C9.5 26.6 12.8 30.4 18.2 30.4C20.8 30.4 23.1 29.7 24.8 28.2L21.9 25.2C20.9 26 19.7 26.4 18.3 26.4C15.5 26.4 13.8 24.1 13.8 20C13.8 15.9 15.5 13.6 18.3 13.6C19.6 13.6 20.8 14 21.8 14.8L24.5 11.5Z" fill="#FCFBF8"/>
+            <path d="M21.5 21.5L23 17.5L25 19.6L27 16.5L29 19.6L31 17.5L32.5 21.5H21.5Z" fill="#E10600"/>
+          </svg>
+          <div>
+            <div style="font-weight:800; font-size:1.08rem;">Danny Araújo — Diretora Comercial</div>
+            <div style="font-size:0.88rem; color:#D4CFC6;">Chama Cine — Núcleo de Comunicação e Tecnologia em Vendas ("Nascidos do cinema, focados em conversão")</div>
+            <div style="font-size:0.82rem; color:#A8A298; margin-top:4px;">Centro Empresarial Oliveira, Rua José Ribeiro Dantas, 275, Sala 107, Lagoa Nova, Natal/RN • <a href="https://linkedin.com/company/chamacine" target="_blank" rel="noopener" style="color:#FF6B66;">linkedin.com/company/chamacine</a></div>
+          </div>
+        </div>
+        <a id="closing-wa-btn" href="https://wa.me/5584974005115?text=Oi%20Danny%2C%20sou%20da%20Multcon.%20Recebi%20minha%20proposta%20e%20gostaria%20de%20seguir%20com%20uma%20reuni%C3%A3o%20final.%20Podemos%20marcar%3F" target="_blank" rel="noopener" class="btn-flame">Seguir para Reunião Final no WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-wrap">
+      <div>
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px;">
+          <svg width="24" height="24" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <rect width="40" height="40" rx="8" fill="#111111"/>
+            <path d="M24.5 11.5C22.8 10.2 20.6 9.6 18.2 9.6C12.8 9.6 9.5 13.4 9.5 20C9.5 26.6 12.8 30.4 18.2 30.4C20.8 30.4 23.1 29.7 24.8 28.2L21.9 25.2C20.9 26 19.7 26.4 18.3 26.4C15.5 26.4 13.8 24.1 13.8 20C13.8 15.9 15.5 13.6 18.3 13.6C19.6 13.6 20.8 14 21.8 14.8L24.5 11.5Z" fill="#FCFBF8"/>
+            <path d="M21.5 21.5L23 17.5L25 19.6L27 16.5L29 19.6L31 17.5L32.5 21.5H21.5Z" fill="#E10600"/>
+          </svg>
+          <span style="font-weight:800; color:var(--ink); letter-spacing:0.05em;">CHAMA CINE</span>
+          <span>— Núcleo de Comunicação e Tecnologia em Vendas</span>
+        </div>
+        <div>"Nascidos do cinema, focados em conversão" • Danny Araújo, Diretora Comercial</div>
+        <div>Centro Empresarial Oliveira, Rua José Ribeiro Dantas, 275, Sala 107, Lagoa Nova, Natal/RN</div>
+        <div style="margin-top:6px;">
+          <a href="https://wa.me/5584974005115" target="_blank" rel="noopener">WhatsApp Danny (84) 97400-5115</a> •
+          <a href="https://wa.me/5584996305371" target="_blank" rel="noopener">WhatsApp Chama Cine (84) 99630-5371</a> •
+          <a href="https://instagram.com/chamacine" target="_blank" rel="noopener">@chamacine</a> •
+          <a href="https://chamacine.com.br" target="_blank" rel="noopener">chamacine.com.br</a> •
+          <a href="https://linkedin.com/company/chamacine" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+        <div style="margin-top:4px;">E-mails: <a href="mailto:adm@chamacine.com.br">adm@chamacine.com.br</a> • <a href="mailto:danicomercial.chamacine@gmail.com">danicomercial.chamacine@gmail.com</a></div>
+      </div>
+
+      <button class="gear-btn" onclick="toggleDrawer(true)" aria-label="Abrir painel interno de calibração">⚙ Painel Interno</button>
+    </div>
+  </footer>
+  <div class="chama-stripe"></div>
+
+  <!-- Gear Drawer -->
+  <div id="drawer-backdrop" class="drawer-backdrop" onclick="if(event.target===this)toggleDrawer(false)">
+    <div class="drawer-panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <h3>⚙ Calibração ao Vivo (Passo 2)</h3>
+        <button class="btn-outline" style="padding:6px 12px;" onclick="toggleDrawer(false)">Fechar</button>
+      </div>
+
+      <div class="field">
+        <label for="inp-client-name">Nome do estabelecimento</label>
+        <input id="inp-client-name" type="text" value="Multcon" oninput="applyClientEdits()">
+      </div>
+
+      <div class="field">
+        <label for="inp-logo-url">Logo por URL</label>
+        <input id="inp-logo-url" type="url" placeholder="https://..." oninput="applyLogoUrl()">
+      </div>
+
+      <div class="field">
+        <label for="inp-logo-file">Carregar logo por arquivo</label>
+        <input id="inp-logo-file" type="file" accept="image/*" onchange="applyLogoFile(event)">
+      </div>
+
+      <button class="btn-outline" style="width:100%; margin-bottom:18px;" onclick="removeLogo()">Remover logo (usar monograma)</button>
+
+      <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;">
+
+      <div class="field">
+        <label for="inp-honorario">Honorário / Ticket de referência (R$)</label>
+        <input id="inp-honorario" type="number" value="1200" step="100" oninput="syncSimFromDrawer()">
+      </div>
+
+      <div class="field">
+        <label for="inp-verba-drawer">Verba mensal de mídia (R$)</label>
+        <input id="inp-verba-drawer" type="number" value="2500" step="100" oninput="syncSimFromDrawer()">
+      </div>
+
+      <div class="field">
+        <label for="inp-close-cons">Fechamento conservador (%)</label>
+        <input id="inp-close-cons" type="number" value="12" min="1" max="100" oninput="syncSimFromDrawer()">
+      </div>
+
+      <div class="field">
+        <label for="inp-close-prob">Fechamento provável (%)</label>
+        <input id="inp-close-prob" type="number" value="24" min="1" max="100" oninput="syncSimFromDrawer()">
+      </div>
+
+      <div id="drawer-summary" class="card-stone" style="margin-bottom:16px; font-size:0.86rem;"></div>
+
+      <button class="btn-flame" style="width:100%;" onclick="downloadUpdatedHtml()">Baixar HTML pronto</button>
+    </div>
+  </div>
+
+  <script>
+    const compareItems = [
+      {
+        num: "01",
+        dim: "Google",
+        before: "Presença na busca (multcon.com.br) ainda sem páginas de conversão dedicadas e captação sistemática de avaliações reais.",
+        after: "Busca qualificada e páginas direcionadas para captar demandas empresariais e de atendimento."
+      },
+      {
+        num: "02",
+        dim: "Marca",
+        before: "Base de marca em multcon.com.br e @multconbr sem jornada visual e narrativa unificada por perfil de decisão.",
+        after: "Posicionamento claro destacando confiança, clareza técnica e proximidade com o decisor."
+      },
+      {
+        num: "03",
+        dim: "Conteúdo",
+        before: "Publicações em @multconbr sem cadência contínua de roteiros e vídeos curtos voltados à conversão.",
+        after: "Roteiros, Reels e páginas que traduzem rotinas e soluções em oportunidades reais."
+      },
+      {
+        num: "04",
+        dim: "Atendimento",
+        before: "Contatos chegando sem triagem prévia de necessidade, urgência ou porte da empresa.",
+        after: "Fluxo direto no WhatsApp com orientação ágil para qualificar e avançar na conversa."
+      },
+      {
+        num: "05",
+        dim: "Resultado",
+        before: "Canais e contatos sem medição contínua de origem (Pixel/GTM) e leitura de retorno por frente.",
+        after: "Acompanhamento mensurável de leads, conversas e retorno com otimização recorrente."
+      }
+    ];
+
+    const channelsData = [
+      { name: "Site", weight: 20, score: 5, group: "b2b-busca", note: "Domínio multcon.com.br existente; estruturar páginas de conversão e rastreamento (Pixel/GTM)." },
+      { name: "LinkedIn", weight: 20, score: 4, group: "b2b-busca", note: "Canal relevante para relacionamento B2B e autoridade institucional; a validar na reunião." },
+      { name: "Instagram", weight: 15, score: 5, group: "video-social", note: "Perfil @multconbr ativo; ampliar roteiros educativos e CTA direto para WhatsApp." },
+      { name: "Diretórios", weight: 15, score: 5, group: "prioridade", note: "Diretórios e bases empresariais com ganho rápido de consistência cadastral." },
+      { name: "Google", weight: 10, score: 5, group: "b2b-busca", note: "Busca e presença local importantes para intenção ativa; reforçar páginas de destino e avaliações reais." },
+      { name: "WhatsApp", weight: 10, score: 5, group: "prioridade", note: "Canal central para triagem e fechamento; exige agilidade e roteiro de atendimento." },
+      { name: "Vídeo", weight: 10, score: 4, group: "video-social", note: "Vídeos curtos explicativos ajudam a reduzir dúvidas técnicas antes do contato." }
+    ];
+
+    let activeCompare = "antes";
+    let customLogoDataUrl = "";
+    let customLogoUrl = "";
+
+    function setCompareMode(mode) {
+      activeCompare = mode;
+      document.getElementById("btn-antes").classList.toggle("active", mode === "antes");
+      document.getElementById("btn-depois").classList.toggle("active", mode === "depois");
+      renderCompare();
+    }
+
+    function renderCompare() {
+      const wrap = document.getElementById("ba-stack");
+      const focusClass = activeCompare === "antes" ? "focus-before" : "focus-after";
+      wrap.innerHTML = compareItems.map(item => `
+        <div class="ba-row-card ${focusClass}">
+          <div class="ba-dim-box">
+            <span class="ba-dim-num">LINHA ${item.num}</span>
+            <strong style="font-size:1rem;">${item.dim}</strong>
+          </div>
+          <div class="ba-col-before">
+            <span class="mini-badge badge-before">Antes</span>
+            <div>${item.before}</div>
+          </div>
+          <div class="ba-arrow" aria-hidden="true">→</div>
+          <div class="ba-col-after">
+            <span class="mini-badge badge-after">Depois</span>
+            <div>${item.after}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function filterChannels(filter, btnEl) {
+      document.querySelectorAll("#channel-filters .chip-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      const tbody = document.getElementById("channels-tbody");
+      const list = channelsData.filter(ch => {
+        if (filter === "all") return true;
+        if (filter === "prioridade") return ch.group === "prioridade" || ch.name === "Google";
+        return ch.group === filter;
+      });
+      tbody.innerHTML = list.map(ch => {
+        const pts = (ch.score / 10) * ch.weight;
+        return `
+          <tr>
+            <td><strong>${ch.name}</strong></td>
+            <td class="mono">${ch.weight}</td>
+            <td class="mono">${ch.score} / 10</td>
+            <td class="mono">${pts.toFixed(1)}</td>
+            <td>${ch.note}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function formatBRL(v) {
+      return Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+    }
+
+    function updateSim() {
+      const verba = Number(document.getElementById("rng-verba").value);
+      const ticket = Number(document.getElementById("rng-ticket").value);
+      const closePct = Number(document.getElementById("rng-close").value);
+      const months = Number(document.getElementById("rng-months").value);
+
+      document.getElementById("lbl-verba").textContent = formatBRL(verba);
+      document.getElementById("lbl-ticket").textContent = formatBRL(ticket);
+      document.getElementById("lbl-close").textContent = closePct + "%";
+      document.getElementById("lbl-months").textContent = months + (months === 1 ? " mês" : " meses");
+
+      const gBudget = verba * 0.40;
+      const mBudget = verba * 0.35;
+      const wBudget = verba * 0.25;
+
+      const consLeads = Math.floor(gBudget / 45) + Math.floor(mBudget / 32) + Math.floor(wBudget / 25);
+      const probLeads = Math.floor(gBudget / 30) + Math.floor(mBudget / 22) + Math.floor(wBudget / 18);
+
+      const consClients = Number((consLeads * (closePct / 100)).toFixed(1));
+      const probClients = Number((probLeads * (closePct / 100)).toFixed(1));
+
+      const annualVerba = verba * 12;
+      const consMult = annualVerba > 0 ? (consClients * ticket * months) / annualVerba : 0;
+      const probMult = annualVerba > 0 ? (probClients * ticket * months) / annualVerba : 0;
+      const avgReturn = ((consMult + probMult) / 2).toFixed(2).replace(".", ",");
+
+      document.getElementById("cons-leads").textContent = consLeads;
+      document.getElementById("cons-clients").textContent = consClients.toFixed(1);
+      document.getElementById("cons-mult").textContent = consMult.toFixed(2).replace(".", ",") + "x";
+
+      document.getElementById("prob-leads").textContent = probLeads;
+      document.getElementById("prob-clients").textContent = probClients.toFixed(1);
+      document.getElementById("prob-mult").textContent = probMult.toFixed(2).replace(".", ",") + "x";
+
+      document.getElementById("roi-headline").textContent = `Cada R$ 1 vira R$ ${avgReturn} em 12 meses`;
+
+      document.getElementById("drawer-summary").innerHTML = `
+        <div><strong>Resumo ao vivo:</strong></div>
+        <div>Conservador: <span class="mono">${consClients.toFixed(1)}</span> clientes/mês (${consMult.toFixed(2).replace(".", ",")}x em 12m)</div>
+        <div>Provável: <span class="mono">${probClients.toFixed(1)}</span> clientes/mês (${probMult.toFixed(2).replace(".", ",")}x em 12m)</div>
+      `;
+    }
+
+    function syncSimFromDrawer() {
+      const verba = Number(document.getElementById("inp-verba-drawer").value) || 2500;
+      const ticket = Number(document.getElementById("inp-honorario").value) || 1200;
+      const cCons = Number(document.getElementById("inp-close-cons").value) || 12;
+      const cProb = Number(document.getElementById("inp-close-prob").value) || 24;
+      const midClose = Math.max(1, Math.min(100, Math.round((cCons + cProb) / 2)));
+
+      document.getElementById("rng-verba").value = verba;
+      document.getElementById("rng-ticket").value = ticket;
+      document.getElementById("rng-close").value = midClose;
+      updateSim();
+    }
+
+    function getInitials(name) {
+      const parts = (name || "MC").trim().split(/\s+/).filter(Boolean);
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    function applyClientEdits() {
+      const name = (document.getElementById("inp-client-name").value || "Multcon").trim();
+      document.querySelectorAll("[data-client-name]").forEach(el => { el.textContent = name; });
+      document.getElementById("page-title").textContent = `Proposta Estratégica — Passo 1 de 2 | Chama Cine × ${name}`;
+
+      const msg = encodeURIComponent(`Oi Danny, sou da ${name}. Recebi minha proposta e gostaria de seguir com uma reunião final. Podemos marcar?`);
+      const waHref = `https://wa.me/5584974005115?text=${msg}`;
+      document.getElementById("header-wa-btn").href = waHref;
+      document.getElementById("closing-wa-btn").href = waHref;
+
+      if (!customLogoDataUrl && !customLogoUrl) {
+        const slot = document.getElementById("client-logo-slot");
+        slot.className = "monogram";
+        slot.innerHTML = getInitials(name);
+      }
+    }
+
+    function renderLogoImage(src, altName) {
+      const slot = document.getElementById("client-logo-slot");
+      slot.className = "";
+      slot.innerHTML = `<img src="${src}" alt="Logo ${altName}" style="max-height:48px; max-width:140px; object-fit:contain; border-radius:8px;">`;
+    }
+
+    function applyLogoUrl() {
+      const url = document.getElementById("inp-logo-url").value.trim();
+      customLogoUrl = url;
+      const name = document.getElementById("inp-client-name").value || "Multcon";
+      if (url) {
+        customLogoDataUrl = "";
+        renderLogoImage(url, name);
+      } else {
+        removeLogo();
+      }
+    }
+
+    function applyLogoFile(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        customLogoDataUrl = reader.result;
+        customLogoUrl = "";
+        const name = document.getElementById("inp-client-name").value || "Multcon";
+        renderLogoImage(customLogoDataUrl, name);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeLogo() {
+      customLogoDataUrl = "";
+      customLogoUrl = "";
+      document.getElementById("inp-logo-url").value = "";
+      document.getElementById("inp-logo-file").value = "";
+      const name = document.getElementById("inp-client-name").value || "Multcon";
+      const slot = document.getElementById("client-logo-slot");
+      slot.className = "monogram";
+      slot.textContent = getInitials(name);
+    }
+
+    function toggleDrawer(open) {
+      document.getElementById("drawer-backdrop").classList.toggle("open", open);
+    }
+
+    function downloadUpdatedHtml() {
+      const name = (document.getElementById("inp-client-name").value || "cliente")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `proposta-chamacine-${name || "cliente"}.html`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function applyQueryParams() {
+      const params = new URLSearchParams(window.location.search);
+      const qCliente = params.get("cliente");
+      const qLogo = params.get("logo");
+      const qHonorario = params.get("honorario");
+
+      if (qCliente) {
+        document.getElementById("inp-client-name").value = qCliente;
+        applyClientEdits();
+      }
+      if (qLogo) {
+        document.getElementById("inp-logo-url").value = qLogo;
+        applyLogoUrl();
+      }
+      if (qHonorario && !Number.isNaN(Number(qHonorario))) {
+        document.getElementById("inp-honorario").value = Number(qHonorario);
+        syncSimFromDrawer();
+      }
+    }
+
+    renderCompare();
+    filterChannels("all", document.querySelector("#channel-filters .chip-btn"));
+    updateSim();
+    applyQueryParams();
+  </script>
+</body>
+</html>
