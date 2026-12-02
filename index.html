@@ -419,7 +419,7 @@
           <form id="login-form" onsubmit="handleLogin(event)">
             <div class="field">
               <label for="inp-user">Login ou e-mail</label>
-              <input id="inp-user" type="text" autocomplete="username" placeholder="danny ou adm@chamacine.com.br" required>
+              <input id="inp-user" type="text" autocomplete="username" placeholder="comercial ou diretoria" required>
             </div>
 
             <div class="field">
@@ -517,11 +517,29 @@
 
   <script>
     const STORAGE_PROPOSALS_KEY = "chamacine_propostas_menu_v1";
-    const STORAGE_PASS_KEY = "chamacine_propostas_pass_v1";
+    const STORAGE_PASS_KEY = "chamacine_propostas_pass_v2";   // senha trocada neste navegador (guarda só o código)
     const STORAGE_ATTEMPTS_KEY = "chamacine_propostas_attempts_v1";
-    const ALLOWED_USERS = ["danny", "adm@chamacine.com.br", "danicomercial.chamacine@gmail.com"];
-    const DEFAULT_PASS = "@Chama.Chama";
     const BASE_URL = "https://propostas.chamacine.com.br";
+    // Logins liberados. A senha NÃO fica aqui: só o código SHA-256 de "chamacine|login|senha".
+    // Para incluir alguém, gere o código com a mesma fórmula e acrescente uma linha.
+    const USUARIOS = {
+      "comercial": "0d443b005e8091f06cef84ef4468f17934f53f31bcdc4aa5cccf6a987a04dab8",
+      "diretoria": "da771bbd5f5a2dca2b2c66eab032fa3fdb4e6b8a35f7f32c12b4055ab8ea5fab",
+      "danny": "7adcd82c4b1e805353e723e20dc3a1e57985b76f8b7adf134d461844d3f3ddf0",
+      "adm@chamacine.com.br": "b2a4c3374809a245cb66e3ee594ded4e99862d1607418a34e344c10c226f4d77",
+      "danicomercial.chamacine@gmail.com": "f715a15f151be5bc92f5ca8179fe466f1b98501ea805ec1256dccd26d63e9dce"
+    };
+    let usuarioLogado = null;
+
+    async function codigoSenha(login, senha) {
+      const dados = new TextEncoder().encode("chamacine|" + login + "|" + senha);
+      const hash = await crypto.subtle.digest("SHA-256", dados);
+      return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function senhasLocais() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_PASS_KEY) || "{}"); } catch (e) { return {}; }
+    }
 
     function loadProposals() {
       try {
@@ -538,13 +556,6 @@
       } catch (e) {}
     }
 
-    function getActivePassword() {
-      try {
-        return localStorage.getItem(STORAGE_PASS_KEY) || DEFAULT_PASS;
-      } catch (e) {
-        return DEFAULT_PASS;
-      }
-    }
 
     function formatDateBR(isoDate) {
       if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return isoDate || "—";
@@ -564,10 +575,11 @@
 
     function escapeHtml(str) {
       return String(str || "")
-        .replace(/&/g, "&")
-        .replace(/</g, "<")
-        .replace(/>/g, ">")
-        .replace(/"/g, """);
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
     }
 
     function renderProposals() {
@@ -611,7 +623,7 @@
       }).join("");
     }
 
-    function handleLogin(ev) {
+    async function handleLogin(ev) {
       ev.preventDefault();
       const errBox = document.getElementById("login-err");
       errBox.style.display = "none";
@@ -632,7 +644,15 @@
       const userVal = document.getElementById("inp-user").value.trim().toLowerCase();
       const passVal = document.getElementById("inp-pass").value;
 
-      if (ALLOWED_USERS.includes(userVal) && passVal === getActivePassword()) {
+      let valido = false;
+      if (Object.prototype.hasOwnProperty.call(USUARIOS, userVal)) {
+        const codigo = await codigoSenha(userVal, passVal);
+        const esperado = senhasLocais()[userVal] || USUARIOS[userVal];
+        valido = codigo === esperado;
+      }
+
+      if (valido) {
+        usuarioLogado = userVal;
         try { localStorage.removeItem(STORAGE_ATTEMPTS_KEY); } catch (e) {}
         document.getElementById("menu-logado").style.display = "block";
         document.getElementById("login-form").reset();
@@ -651,18 +671,22 @@
     }
 
     function logoutMenu() {
+      usuarioLogado = null;
       document.getElementById("menu-logado").style.display = "none";
     }
 
-    function changePasswordPrompt() {
-      const nextPass = prompt("Digite a nova senha de acesso ao menu:");
+    async function changePasswordPrompt() {
+      if (!usuarioLogado) return;
+      const nextPass = prompt("Nova senha para o login \"" + usuarioLogado + "\" (vale só neste navegador):");
       if (!nextPass) return;
       if (nextPass.trim().length < 6) {
         alert("Escolha uma senha com pelo menos 6 caracteres.");
         return;
       }
       try {
-        localStorage.setItem(STORAGE_PASS_KEY, nextPass.trim());
+        const locais = senhasLocais();
+        locais[usuarioLogado] = await codigoSenha(usuarioLogado, nextPass.trim());
+        localStorage.setItem(STORAGE_PASS_KEY, JSON.stringify(locais));
         alert("Senha atualizada neste navegador.");
       } catch (e) {
         alert("Não foi possível salvar a senha neste navegador.");
