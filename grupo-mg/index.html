@@ -25,6 +25,9 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;line-height:1.65;font-size:16px}
 .mono{font-family:"JetBrains Mono",monospace}
+.card[data-mx].mx-off{opacity:.42}
+.gear-mx{display:grid;gap:6px;font-size:14px}
+.gear-mx label{display:flex;gap:8px;align-items:flex-start;min-height:0}
 img{max-width:100%}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 section{padding:72px 0}
@@ -173,7 +176,7 @@ details.annex .body{padding:0 20px 20px;font-size:15px}
 details.annex ul,details.annex ol{padding-left:20px}
 details.annex li{margin-bottom:7px}
 .copybox{background:var(--stone);border-radius:10px;padding:16px 18px;font-size:15px}
-.gear-btn{position:fixed;right:16px;bottom:16px;z-index:60;width:52px;height:52px;border-radius:50%;background:var(--ink);color:#fff;border:2px solid var(--gold);font-size:22px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+.gear-btn{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:#22201c;color:#fff;border:2px solid var(--gold);font-size:22px;cursor:pointer;vertical-align:middle}
 .gear-panel{position:fixed;inset:0;z-index:70;background:rgba(10,10,12,.6);display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:24px 12px}
 .gear-panel.open{display:flex}
 .gear-card{background:var(--card);border-radius:16px;max-width:640px;width:100%;padding:26px}
@@ -196,6 +199,7 @@ details.annex li{margin-bottom:7px}
   table.stack td:last-child{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--muted)}
   .cmp-row{grid-template-columns:96px 1fr 1fr}
   .cmp-row .cell{padding:11px}
+  .cmp-row .lab{font-size:13px;padding:10px;overflow-wrap:break-word}
   .hero-fogo{width:180px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -255,13 +259,34 @@ details.annex li{margin-bottom:7px}
         <div><b>Sites</b>mgcredito.com.br · mggroup.com.br</div>
         <div><b>Instagram</b>@oficialgrupomgnatal — 1.597 seguidores · 1.415 posts · 420 seguindo</div>
         <div><b>Perfis irmãos</b>@oficialmgdigital (2.994 seguidores) · @oficialgrupomgagencianatal (~1 mil seguidores)</div>
-        <div><b>Produtos</b>Consignado INSS, servidores públicos, militares das Forças Armadas, portabilidade, saque CLT consignado, cartão Nio, empréstimo pessoal</div>
-        <div><b>Direção (face pública)</b>Marcos Fredson · Gestão operacional: Sérgio Costa</div>
+        <div><b>Produtos</b>Crédito consignado (servidores, INSS e CLT), cartões (ex.: cartão NIO Digital) e empréstimos</div>
+        <div><b>Direção (face pública)</b>Marcos Fredson — diretor que aparece nos vídeos da marca</div>
         <div><b>Decisor de marketing</b><span class="tag-valid">a validar na reunião</span></div>
       </div>
     </div>
   </div>
 </div>
+
+<!-- TRIAGEM -->
+<section style="padding:48px 0 8px">
+  <div class="wrap">
+    <div class="cena-head">
+      <span class="cena-num">TRIAGEM</span>
+      <div>
+        <h2>Nota do lead: <span class="accent">86/100 — Faixa A</span></h2>
+        <p class="lead">Faixa A significa diagnóstico completo, matriz de atuação, estratégia de mídia e esta proposta. Cada ponto abaixo tem a evidência pública que o sustenta (coleta em 07/12/2026).</p>
+      </div>
+    </div>
+    <div class="cards c3">
+      <div class="card"><span class="k">Encaixe · 23/25</span><p style="margin:0">Segmento de crédito consignado, cartões e empréstimos cabe nas frentes da Chama; operação em Natal/RN, com 20+ anos, 100+ convênios, equipe visível e prédio próprio.</p></div>
+      <div class="card"><span class="k">Dor visível · 22/25</span><p style="margin:0">Feed parado desde 15/10/2026; os 12 posts da amostra publicados entre 01h33 e 08h59, fora do pico; 6 de 12 Reels sem legenda; 0 perguntas de compra; Google com 4,0 estrelas e 33 avaliações, mas com categoria errada; site sem medição confirmada.</p></div>
+      <div class="card"><span class="k">Capacidade de investir · 16/20</span><p style="margin:0">20 anos de operação, 100+ convênios, prédio próprio, Simpósio Comercial 2025 com 9 bancos patrocinadores, parceria Virtus Financeira (out/2026) e 3 perfis no Instagram. Porte e CNPJ: <span class="tag-valid">a validar na reunião</span>.</p></div>
+      <div class="card"><span class="k">Acesso ao decisor · 12/15</span><p style="margin:0">O diretor Marcos Fredson é o rosto público da marca (vídeo de 20 anos e coautoria do Reel de melhor desempenho); WhatsApp direto na bio: (84) 98178-7135. Decisor de marketing: <span class="tag-valid">a validar na reunião</span>.</p></div>
+      <div class="card"><span class="k">Momento · 13/15</span><p style="margin:0">A margem consignável voltou a 45% (35% empréstimo + 5% cartão de crédito + 5% cartão benefício) desde 01/09/2026, após a caducidade da MP nº 1.355 em 31/08/2026, sem conversão em lei. Somam-se o gancho ativo de +10% de margem extra para servidores da Prefeitura de Natal (nov/2026) e o 13º salário — captar agora é urgente, com o risco de a redução voltar por projeto de lei em 2027.</p></div>
+      <div class="card"><span class="k">Soma</span><div class="note" style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:20px">86/100</div><p style="margin:0">23 + 22 + 16 + 12 + 13 = <strong>86</strong>. Anúncios ativos na Biblioteca de Anúncios da Meta não puderam ser verificados por leitura de página em 07/12/2026 (acesso negado) — checagem manual registrada com o termo “Grupo MG”, Brasil, anúncios ativos.</p></div>
+    </div>
+  </div>
+</section>
 
 <!-- CENA 01 -->
 <section id="cena1">
@@ -276,14 +301,14 @@ details.annex li{margin-bottom:7px}
 
     <h3 style="margin-bottom:12px">O que já joga a favor</h3>
     <div class="cards c3" style="margin-bottom:26px">
-      <div class="card"><span class="k">Força 1</span><h3>20 anos + 100 convênios</h3><p>A MG nasceu quando ainda não existia convênio de consignado do INSS, vendendo por correspondentes autorizados e associações — história contada pelo diretor Marcos Fredson no vídeo comemorativo de 10/04/2025. São 100+ convênios: servidores municipais, estaduais e SIAPE. Nenhum concorrente local compra essa autoridade.</p></div>
+      <div class="card"><span class="k">Força 1</span><h3>20 anos + 100 convênios</h3><p>Mais de 20 anos de mercado e 100+ convênios — servidores municipais, estaduais e SIAPE — declarados na bio do próprio perfil e reforçados no vídeo de 20 anos com o diretor Marcos Fredson. É uma autoridade que nenhum concorrente local da amostra iguala.</p></div>
       <div class="card"><span class="k">Força 2</span><h3>Presença real em Natal</h3><p>Endereço físico no Centro (Rua Princesa Isabel, 461), telefone fixo e WhatsApp publicados. Para um público 60+ que desconfia de golpe, isso é prova de existência — e está pronto para ser explorado no Google e no Instagram.</p></div>
       <div class="card"><span class="k">Força 3</span><h3>Rede de parceiros e bancos</h3><p>O Simpósio Comercial 2025 (5–9 de maio de 2025) reuniu a equipe — Marcos Fredson, Edson Felix, Bruna Stela, Samuel Barbosa, Jorge Michelli, Nidja Galvão, Larissa Barbosa e Márcio Freitas — com patrocínio de NIO digital, Banco PAN, Itaú, Facta, AKI Capital Promotora, banco BMG, EQUATORIAL Previdência, VCTex e icred. Em outubro de 2026, parceria com a Virtus Financeira (CredPar). É uma rede B2B que nenhum canal digital está captando hoje.</p></div>
     </div>
 
     <h3 style="margin-bottom:12px">Os 3 gargalos — e o impacto real de cada um</h3>
     <div class="cards c3" style="margin-bottom:26px">
-      <div class="card bad"><span class="k">Gargalo 1 · Google</span><h3>O Google não prova nada</h3><p>A nota e o número de avaliações do Grupo MG não foram confirmados nesta verificação — <strong>a confirmar no Perfil do Google</strong>. Não há um único depoimento publicado, enquanto concorrentes locais publicam avaliações 5 estrelas reais e vídeos de clientes. Quem pesquisa “consignado em Natal” compara provas — e a MG entra muda nessa comparação.</p></div>
+      <div class="card bad"><span class="k">Gargalo 1 · Google</span><h3>O Google prova menos do que deveria</h3><p>O Grupo MG tem <strong>4,0 estrelas e 33 avaliações</strong> no Google (print de 07/12/2026) — a prova existe, mas está subaproveitada: a categoria do perfil está errada (“Thrift &amp; Consignment Store”, loja de brechó/consignação) e a <strong>resposta às avaliações é a verificar</strong>. Enquanto isso, concorrentes locais publicam avaliações 5 estrelas reais e vídeos de clientes. Quem pesquisa “consignado em Natal” compara provas — e a MG pode aparecer com a categoria trocada nessa comparação.</p></div>
       <div class="card bad"><span class="k">Gargalo 2 · Instagram</span><h3>Prova autoridade, converte zero</h3><p>Nos últimos 11 posts do feed (19/08–15/10/2026): <strong>175 Likes e apenas 4 comentários</strong> — média de ~16 Likes e 0,4 comentário por post. O feed está silencioso desde 15/10 (quase 2 meses, só stories). Os posts saem entre 1h e 9h, fora do pico (12h–15h e 18h–21h). Vários Reels não têm legenda. E o conteúdo mistura dois públicos — o servidor que quer crédito e o parceiro que quer comissão — sem CTA único e sem funil. O melhor post do período foi o Reel de 19/08, “Resultado comercial não acontece por acaso” (61 Likes): promessa concreta funciona; o restante é motivacional genérico.</p></div>
       <div class="card bad"><span class="k">Gargalo 3 · Site</span><h3>O site fala com o parceiro e esquece o cliente</h3><p>O mgcredito.com.br é enxuto e abre falando só com parceiros. Para o aposentado e o servidor — quem de fato contrata — não há simulação, não há página por convênio, não há caminho curto até o WhatsApp. Pixel da Meta, GTM e Google Analytics <strong>não foram confirmados</strong> nesta checagem (<span class="tag-valid">a validar na reunião</span>): sem medição, todo tráfego que chega se perde sem deixar rastro.</p></div>
     </div>
@@ -300,11 +325,11 @@ details.annex li{margin-bottom:7px}
           <tr><td><strong>Nove Ponto Zero</strong></td><td>novepontozero.com.br</td><td>Depoimentos publicados no próprio site</td><td>a confirmar no Perfil do Google</td></tr>
           <tr><td><strong>Real Ep Empréstimo Consignado</strong></td><td>Av. Esdras César da Silva, 2893, Natal</td><td>Presença local de bairro</td><td>a confirmar no Perfil do Google</td></tr>
           <tr><td><strong>Prospere Já Cred / JD Cred VIP</strong></td><td>R. Maranata, 80, Natal</td><td>Presença local de bairro</td><td>a confirmar no Perfil do Google</td></tr>
-          <tr><td><strong>Grupo MG</strong></td><td>@oficialgrupomgnatal · 1.597 seguidores · 1.415 posts</td><td>20 anos e 100+ convênios — a maior autoridade, e a menor prova publicada</td><td>a confirmar no Perfil do Google</td></tr>
+          <tr><td><strong>Grupo MG</strong></td><td>@oficialgrupomgnatal · 1.597 seguidores · 1.415 posts</td><td>20 anos e 100+ convênios — a maior autoridade, com prova no Google subaproveitada e categoria errada</td><td>4,0★ · 33 avaliações</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="small">Leitura: a concorrência menor em anos de mercado está ganhando a disputa da prova. Quem decide pelo Google e pelo Instagram não vê os 20 anos da MG — vê depoimento de concorrente.</p>
+    <p class="small">Leitura: quem decide pelo Google e pelo Instagram compara provas — depoimentos, ritmo e resposta. A MG já tem nota e avaliações reais (4,0★, 33 avaliações), mas ainda não traduz os seus 20 anos nessa comparação; quem aparece na frente na busca local é <strong>a confirmar</strong>.</p>
 
     <h3 style="margin:26px 0 4px">Antes × Depois — o comparativo em 5 linhas</h3>
     <div class="cmp" id="cmpBox" data-mode="comparar">
@@ -313,7 +338,7 @@ details.annex li{margin-bottom:7px}
         <button type="button" data-cmp="depois">Depois</button>
         <button type="button" data-cmp="comparar" class="on">Comparar</button>
       </div>
-      <div class="cmp-row"><div class="lab">Google</div><div class="cell before">Perfil sem estratégia de avaliações; nota não confirmada; nenhum depoimento publicado. Quem busca “consignado Natal” não encontra prova.</div><div class="cell after">Perfil completo e ativo, com captação contínua de avaliações reais de clientes atendidos e respostas a cada avaliação.</div></div>
+      <div class="cmp-row"><div class="lab">Google</div><div class="cell before">Perfil com 4,0 estrelas e 33 avaliações, mas com categoria errada (“Thrift &amp; Consignment Store”) e sem rotina de captação — resposta às avaliações a verificar. Quem busca “consignado Natal” encontra menos prova do que a MG tem.</div><div class="cell after">Perfil completo e ativo, com captação contínua de avaliações reais de clientes atendidos e respostas a cada avaliação.</div></div>
       <div class="cmp-row"><div class="lab">Marca</div><div class="cell before">Dois sites (mgcredito.com.br e mggroup.com.br), dois endereços em diretórios (461 e 523) e três perfis sem hierarquia clara.</div><div class="cell after">Identidade harmonizada, endereço e canais únicos e consistentes em todos os diretórios — sem troca forçada de logo.</div></div>
       <div class="cmp-row"><div class="lab">Conteúdo</div><div class="cell before">1.415 posts históricos, mas feed parado desde 15/10, posts entre 1h e 9h, Reels sem legenda e dois públicos misturados.</div><div class="cell after">Séries separadas por público (servidor × parceiro), publicadas no pico (12h–15h e 18h–21h), com legenda, gancho concreto e CTA único.</div></div>
       <div class="cmp-row"><div class="lab">Atendimento</div><div class="cell before">WhatsApp em todo lugar, mas sem triagem, sem rastreio e com dois links idênticos na bio. Ninguém sabe de onde o cliente veio.</div><div class="cell after">Um único link, triagem por convênio em segundos, origem registrada (Google, Instagram ou anúncio) e simulação como primeiro passo.</div></div>
@@ -323,11 +348,68 @@ details.annex li{margin-bottom:7px}
   </div>
 </section>
 
-<!-- CENA 02 -->
-<section id="cena2" style="background:var(--stone)">
+<!-- CENA 02 · ESCUTA SOCIAL -->
+<section id="cena-escuta" style="background:var(--stone)">
   <div class="wrap">
     <div class="cena-head">
       <span class="cena-num">CENA 02</span>
+      <div>
+        <h2>O que estão dizendo: <span class="accent">a escuta social</span></h2>
+        <p class="lead">Amostra dos 12 posts mais recentes do feed de @oficialgrupomgnatal (18/08 a 15/10/2026), coletada em 07/12/2026. Dados públicos e agregados — nenhuma pessoa é identificada.</p>
+      </div>
+    </div>
+    <div class="cards c3" style="margin-bottom:26px">
+      <div class="card"><span class="k">Amostra</span><div class="note" style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:20px">12 posts · 188 Likes · 4 comentários</div><p style="margin:0">Média de 15,7 Likes por post (mediana 11). Melhor post: Reel de 19/08, “Resultado comercial não acontece por acaso” — 61 Likes e 1 comentário (3,8% dos seguidores), em coautoria com o diretor. Segundo: Reel de 25/09 com o pitch do cartão NIO Digital para servidores de Ceará-Mirim/RN — 34 Likes e 2 comentários.</p></div>
+      <div class="card"><span class="k">Sinais de compra</span><div class="note" style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:20px">0 perguntas de compra</div><p style="margin:0">Os 4 comentários da amostra são positivos ou neutros (elogio, torcida, aplauso, comentário pessoal) — sentimento 4/4 positivo ou neutro, 0 negativos. Não houve pergunta de compra, logo nenhuma ficou sem resposta; mas a marca <strong>não respondeu nenhum dos 4 comentários</strong>.</p></div>
+      <div class="card"><span class="k">Padrões que custam venda</span><div class="note" style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:20px">6 de 12 Reels sem legenda · 12 de 12 fora do pico</div><p style="margin:0">Todos os posts da amostra saíram entre 01h33 e 08h59 — o pico do público é 12h–15h e 18h–21h. Sem legenda, o Reel perde gancho, busca e CTA.</p></div>
+    </div>
+    <h3 style="margin-bottom:12px">Os 5 temas mais citados</h3>
+    <div class="cards c3" style="margin-bottom:26px">
+      <div class="card"><span class="k">Tema 1</span><h3>Resultado comercial e processo</h3><p style="margin:0">“4 pilares do comercial”, fundamentos, gestão — é o tema que mais engaja, mas hoje não leva a nenhuma oferta.</p></div>
+      <div class="card"><span class="k">Tema 2</span><h3>Margem extra +10% — Prefeitura de Natal</h3><p style="margin:0">O gancho comercial mais quente do momento: a margem consignável voltou a 45% (35% empréstimo + 5% cartão de crédito + 5% cartão benefício) desde 01/09/2026, após a caducidade da MP nº 1.355 em 31/08/2026, sem conversão em lei — captar agora, antes que a redução volte por projeto de lei em 2027.</p></div>
+      <div class="card"><span class="k">Tema 3</span><h3>BMG de volta + comissões para parceiros</h3><p style="margin:0">Conteúdo B2B que fala com o correspondente — hoje misturado ao feed do cliente final.</p></div>
+      <div class="card"><span class="k">Tema 4</span><h3>Cartão NIO Digital</h3><p style="margin:0">Sem anuidade e sem consulta ao SPC — argumento direto para o servidor, ainda sem funil de simulação atrás dele.</p></div>
+      <div class="card"><span class="k">Tema 5</span><h3>100 convênios e parcerias</h3><p style="margin:0">A prova de tamanho da MG aparece como afirmação, sem caso, número de contratos ou depoimento que a sustente.</p></div>
+      <div class="card"><span class="k">Prova social subutilizada</span><h3>O elogio existe — e não é usado</h3><p style="margin:0">Há elogio público espontâneo ao grupo (“grupo MG é potência!”), 0 reclamações no Reclame Aqui no período de 01/06 a 30/11/2026 e 20 anos de história — sem nenhum caso ou valor publicado. Prova que não aparece não converte.</p></div>
+    </div>
+    <p class="small">Nota de método: os posts institucionais e motivacionais (“Resultado comercial”, “4 pilares”, “Fundamentos”) são os que mais engajam, mas não são posts de compra. Por isso, nos públicos mornos da mídia paga, quem engajou com eles será excluído por post/vídeo — nunca se usa “engajou com o perfil” inteiro.</p>
+  </div>
+</section>
+
+<!-- CENA 03 · CONCORRÊNCIA -->
+<section id="cena-concorrencia">
+  <div class="wrap">
+    <div class="cena-head">
+      <span class="cena-num">CENA 03</span>
+      <div>
+        <h2>Concorrência: <span class="accent">quem disputa a mesma busca</span></h2>
+        <p class="lead">Três concorrentes da mesma praça (Natal/RN), verificados em 07/12/2026 com dados públicos. A Biblioteca de Anúncios da Meta não pôde ser verificada por leitura de página nessa data (acesso negado) — para os três e para o Grupo MG, o registro é “a verificar manualmente”, com o nome da marca entre aspas, Brasil, anúncios ativos. Não se afirma que não há anúncios.</p>
+      </div>
+    </div>
+    <div class="cards c3" style="margin-bottom:26px">
+      <div class="card"><span class="k">Concorrente 1</span><h3>CredNatal · @crednatal</h3><p>8,9 mil seguidores · Av. Deodoro da Fonseca, 700, Natal/RN. Google: 5,0★ com 3 avaliações. Posts recentes e frequentes (29/09/2026: 58 Likes, 6 comentários), com a série “Cred Responde” (FAQ em vídeo) e respostas aos comentários direcionando ao DM.</p><p style="margin:0"><strong>Oferta:</strong> “crédito não débito em conta”, liberação na mesma hora, público de 18 a 95 anos. <strong>Formato que engaja:</strong> vídeo com apresentadora em câmera.</p></div>
+      <div class="card"><span class="k">Concorrente 2</span><h3>Valor Promotora</h3><p>Av. Prudente de Morais, 507, Sl 1008, Natal/RN. LinkedIn com 275 seguidores, 11–50 funcionários, fundada em 2019: “referência no Nordeste”, 30+ bancos e atuação em 7 estados (RN, PB, PE, AL, SE, BA, CE). Vídeo institucional em 27/11/2026; site valorpromotora.com.br.</p><p style="margin:0"><strong>Modelo:</strong> B2B — intermediação para parceiros. <strong>Google:</strong> sem nota e sem avaliações retornadas em 07/12/2026.</p></div>
+      <div class="card"><span class="k">Concorrente 3</span><h3>CM Crédito · @cm.credito</h3><p>1,3 mil seguidores, com a fundadora em câmera. Posts recentes (02/12/2026: 20 Likes, 3 comentários; 29/10/2026: 40 Likes, 4 comentários) e CTA único: “comente SIMULAR”. Assina “Correspondente Febraban – Natal/RN” e publica as avaliações 5 estrelas do Google no Instagram.</p><p style="margin:0"><strong>Foco:</strong> CLT + servidores. <strong>Formato que engaja:</strong> vídeo curto com apresentadora + CTA de comentário.</p></div>
+    </div>
+    <div class="no-rec" style="background:var(--green-bg);border-color:var(--green)">
+      <h3 style="color:var(--green)">Lacunas que o Grupo MG pode ocupar</h3>
+      <ul style="margin:0">
+        <li>Nenhum concorrente separa servidor × parceiro com clareza — a MG tem os dois perfis e pode falar com cada um no seu canal.</li>
+        <li>Ninguém publica case com números reais: 20 anos e 100+ convênios com prova viram argumento que ninguém copia.</li>
+        <li>Ninguém tem funil comentário → DM → simulação com resposta em até 1h.</li>
+        <li>Ninguém ocupa “simulação em 1 minuto no WhatsApp” com prova.</li>
+        <li>No Google, a disputa está aberta: o Grupo MG já tem 4,0 estrelas e 33 avaliações, e a CredNatal, 5,0★ com 3 avaliações — quem aparece na frente no Maps é a confirmar. Quem sustentar captação contínua de avaliações reais e responder a cada uma pode dominar o Maps de Natal.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CENA 04 · PERSONAS -->
+<section id="cena2" style="background:var(--stone)">
+
+  <div class="wrap">
+    <div class="cena-head">
+      <span class="cena-num">CENA 04</span>
       <div>
         <h2>Personas: quem compra, <span class="accent">o que dispara a compra</span></h2>
         <p class="lead">Cinco públicos, cinco mensagens. O erro atual é falar com todos na mesma postagem — aqui, cada um ganha canal, objeção e mensagem próprios.</p>
@@ -371,14 +453,14 @@ details.annex li{margin-bottom:7px}
         <div class="ticket">Ticket estimado: comissão média por contrato — a validar na reunião</div>
       </div>
       <div class="card persona">
-        <span class="k">Persona 4 · B2C</span><h3>Militar das Forças Armadas</h3>
-        <p class="who">Militar ativo ou da reserva, com convênio próprio das Forças Armadas, rotina de mudanças de cidade e decisão rápida quando a oferta é clara.</p>
+        <span class="k">Persona 4 · B2C</span><h3>Trabalhador CLT</h3>
+        <p class="who">Trabalhador com carteira assinada que pode antecipar o saque-aniversário do FGTS ou contratar o consignado CLT — e geralmente não sabe se tem margem.</p>
         <dl>
-          <dt>Gatilho de compra</dt><dd>Transferência, despesa familiar ou oportunidade de portabilidade com taxa menor.</dd>
-          <dt>O que digita no Google</dt><dd>“consignado militar natal”, “empréstimo forças armadas rn”</dd>
-          <dt>Objeção principal</dt><dd>Atendimento genérico que não entende as regras do convênio militar.</dd>
-          <dt>Mensagem que converte</dt><dd>“Atendimento especializado no convênio das Forças Armadas, 100% pelo WhatsApp, onde você estiver.”</dd>
-          <dt>Canal ideal</dt><dd>Meta Ads + WhatsApp</dd>
+          <dt>Gatilho de compra</dt><dd>Saque-aniversário do FGTS e consignado CLT.</dd>
+          <dt>O que digita no Google</dt><dd>“saque FGTS Natal”, “consignado CLT”</dd>
+          <dt>Objeção principal</dt><dd>“Será que eu tenho margem?”</dd>
+          <dt>Mensagem que converte</dt><dd>“Descubra sua margem em 1 minuto, sem compromisso.”</dd>
+          <dt>Canal ideal</dt><dd>Meta Ads + Google Pesquisa · público frio</dd>
         </dl>
         <div class="ticket">Ticket estimado: comissão média por contrato — a validar na reunião</div>
       </div>
@@ -402,7 +484,7 @@ details.annex li{margin-bottom:7px}
 <section id="cena3">
   <div class="wrap">
     <div class="cena-head">
-      <span class="cena-num">CENA 03</span>
+      <span class="cena-num">CENA 05</span>
       <div>
         <h2>Varredura 360°: Índice de Maturidade Digital <span class="accent">36/100</span></h2>
         <p class="lead">Pesos B2C: Site 20 · Google 20 · Instagram 20 · WhatsApp 10 · Vídeo 10 · LinkedIn 5 · Diretórios 15. Cada canal foi avaliado por um critério escrito, com dados públicos de 07/12/2026.</p>
@@ -424,7 +506,7 @@ details.annex li{margin-bottom:7px}
     </div>
     <div class="cards c3" id="chanGrid">
       <div class="card chan" data-band="critico" data-aud="b2c"><span class="k">Site · peso 20</span><div class="note">3/10 <span class="pts">→ 6,0 pts</span></div><div class="bar"><i style="width:30%"></i></div><p>Site enxuto, mensagem só para parceiros, sem simulação e sem página para o cliente final. Pixel/GTM não confirmados (<span class="tag-valid">a validar na reunião</span>) — sem medição, não há otimização.</p></div>
-      <div class="card chan" data-band="atencao" data-aud="b2c"><span class="k">Google · peso 20</span><div class="note">4/10 <span class="pts">→ 8,0 pts</span></div><div class="bar"><i style="width:40%"></i></div><p>Presente no Maps com horário e telefone, mas nota não confirmada (<strong>a confirmar no Perfil do Google</strong>) e nenhuma estratégia de captação de avaliações — enquanto concorrentes publicam avaliações 5 estrelas.</p></div>
+      <div class="card chan" data-band="atencao" data-aud="b2c"><span class="k">Google · peso 20</span><div class="note">4/10 <span class="pts">→ 8,0 pts</span></div><div class="bar"><i style="width:40%"></i></div><p>Presente no Maps com horário e telefone: <strong>4,0 estrelas e 33 avaliações</strong>. Falta corrigir a categoria (“Thrift &amp; Consignment Store”), manter captação contínua de avaliações reais e responder às avaliações — resposta atual a verificar — enquanto concorrentes publicam avaliações 5 estrelas.</p></div>
       <div class="card chan" data-band="critico" data-aud="b2c b2b"><span class="k">Instagram · peso 20</span><div class="note">3/10 <span class="pts">→ 6,0 pts</span></div><div class="bar"><i style="width:30%"></i></div><p>1.597 seguidores e 1.415 posts, mas 4 comentários nos últimos 11 posts, publicação entre 1h e 9h (fora do pico), feed parado desde 15/10, dois links idênticos na bio, sem CTA único e sem funil.</p></div>
       <div class="card chan" data-band="atencao" data-aud="b2c"><span class="k">WhatsApp · peso 10</span><div class="note">5/10 <span class="pts">→ 5,0 pts</span></div><div class="bar"><i style="width:50%"></i></div><p>O número está em todo lugar — o canal existe. Falta triagem por convênio, rastreio de origem, link único e um fluxo de simulação como primeiro passo do atendimento.</p></div>
       <div class="card chan" data-band="atencao" data-aud="b2c b2b"><span class="k">Vídeo · peso 10</span><div class="note">4/10 <span class="pts">→ 4,0 pts</span></div><div class="bar"><i style="width:40%"></i></div><p>Reels existem e o melhor post do período é um Reel (61 Likes) — o formato funciona. Mas vários Reels não têm legenda, não há séries nem constância: é acerto isolado, não sistema.</p></div>
@@ -432,6 +514,20 @@ details.annex li{margin-bottom:7px}
       <div class="card chan" data-band="atencao" data-aud="b2c b2b"><span class="k">Diretórios · peso 15</span><div class="note">4/10 <span class="pts">→ 6,0 pts</span></div><div class="bar"><i style="width:40%"></i></div><p>Presente no Maps e em diretórios, mas inconsistente: dois endereços (Rua Princesa Isabel, 461 e 523) e dois sites (mgcredito.com.br e mggroup.com.br). Inconsistência derruba confiança e posição local.</p></div>
       <div class="card"><span class="k">Soma</span><div class="note" style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:20px">36/100</div><div class="bar"><i style="width:36%"></i></div><p>6,0 + 8,0 + 6,0 + 5,0 + 4,0 + 0,5 + 6,0 = <strong>35,5 → 36/100</strong>. Os três canais críticos (Site, Instagram e LinkedIn) concentram 45 dos 100 pontos possíveis — é neles que o plano ataca primeiro.</p></div>
     </div>
+
+    <h3 style="margin:34px 0 6px">Matriz de atuação — cada dor vira entrega</h3>
+    <p class="lead" style="margin-bottom:18px">Oito frentes ordenadas pelo impacto em venda. Na reunião final, cada linha pode ser marcada ou desmarcada na engrenagem ⚙ conforme o que for aceito.</p>
+    <div class="cards c2">
+      <div class="card" data-mx="1"><span class="k">1 · Imediato · 7 dias · Chama + cliente</span><h3>Feed não gera perguntas de compra</h3><p><strong>Evidência:</strong> Instagram, amostra de 12 posts, 07/12/2026 — 0 perguntas de compra e a marca não respondeu nenhum dos 4 comentários. <strong>Frente:</strong> Gestão de redes sociais + Copywriting. <strong>Entregável:</strong> roteiro de resposta em até 1h, CTA único “Simule no WhatsApp” e destaque “Simulação”. <strong>KPI:</strong> perguntas de compra/mês e tempo de resposta.</p></div>
+      <div class="card" data-mx="2"><span class="k">2 · Imediato · 7 dias · Chama</span><h3>Feed parado há ~2 meses e tudo fora do pico</h3><p><strong>Evidência:</strong> Instagram, 07/12/2026 — último post em 15/10/2026; 12 de 12 posts entre 01h33 e 08h59. <strong>Frente:</strong> Gestão de redes sociais + Conteúdo para profissionais. <strong>Entregável:</strong> calendário 3×/semana no pico (12h–15h e 18h–21h) e série “4 pilares” com prova. <strong>KPI:</strong> posts/semana.</p></div>
+      <div class="card" data-mx="3"><span class="k">3 · Imediato · 14 dias · Chama + cliente</span><h3>Google com categoria errada e prova subaproveitada</h3><p><strong>Evidência:</strong> Google, print de 07/12/2026 — 4,0 estrelas e 33 avaliações; categoria “Thrift &amp; Consignment Store” (errada); resposta às avaliações a verificar. <strong>Frente:</strong> Tráfego pago, páginas &amp; CRM. <strong>Entregável:</strong> correção da categoria, captação contínua de avaliações reais, respostas às avaliações, fotos e horário. <strong>KPI:</strong> avaliações/mês e posição no Maps.</p></div>
+      <div class="card" data-mx="4"><span class="k">4 · Imediato · 10 dias · Chama</span><h3>Site sem medição confirmada</h3><p><strong>Evidência:</strong> site mgcredito.com.br, 07/12/2026 — Pixel, GTM e Google Analytics não confirmados. <strong>Frente:</strong> Tráfego pago, páginas &amp; CRM. <strong>Entregável:</strong> Pixel + API de Conversões (evento Lead), GTM, GA4 e UTMs padrão. <strong>KPI:</strong> eventos configurados e medindo.</p></div>
+      <div class="card" data-mx="5"><span class="k">5 · Médio · 30 dias · Chama + cliente</span><h3>Duas audiências misturadas: servidor × parceiro</h3><p><strong>Evidência:</strong> Instagram, 07/12/2026 — o mesmo feed fala de margem para o servidor e de comissão para o parceiro. <strong>Frente:</strong> Copywriting &amp; roteiros + Identidade &amp; personagens. <strong>Entregável:</strong> separação editorial — servidor no @oficialgrupomgnatal, parceiro no @oficialmgdigital, com CTA único por perfil. <strong>KPI:</strong> % de posts por audiência.</p></div>
+      <div class="card" data-mx="6"><span class="k">6 · Médio · 30 dias · Chama</span><h3>Reels sem legenda (6 de 12) e sem CTA</h3><p><strong>Evidência:</strong> Instagram, amostra de 12 posts, 07/12/2026. <strong>Frente:</strong> Filmes publicitários &amp; Reels + Copywriting. <strong>Entregável:</strong> 3 Reels/mês com gancho nos 3 primeiros segundos e legenda com CTA “SIMULAR”. <strong>KPI:</strong> retenção em 3s e comentários “SIMULAR”.</p></div>
+      <div class="card" data-mx="7"><span class="k">7 · Médio · 45 dias · Chama + cliente</span><h3>Sem prova com números</h3><p><strong>Evidência:</strong> Instagram e site, 07/12/2026 — 20 anos e 100 convênios sem nenhum caso ou valor publicado. <strong>Frente:</strong> Conteúdo para profissionais. <strong>Entregável:</strong> 2 cases com números reais (<span class="tag-valid">a validar com o cliente</span>). <strong>KPI:</strong> salvamentos e compartilhamentos por case.</p></div>
+      <div class="card" data-mx="8"><span class="k">8 · Médio · 30 dias · Chama + cliente</span><h3>Sem funil: da bio ao WhatsApp genérico</h3><p><strong>Evidência:</strong> Instagram, 07/12/2026 — dois links iguais na bio, sem triagem nem roteiro visível. <strong>Frente:</strong> Tráfego pago, páginas &amp; CRM. <strong>Entregável:</strong> página de simulação, triagem por persona e SLA de resposta de 15 minutos. <strong>KPI:</strong> leads qualificados e custo por cliente.</p></div>
+    </div>
+    <p class="small" style="margin-top:14px">Trava de volume: automação de atendimento só entra com 30+ contatos por semana <em>e</em> oferta clara. Hoje o volume não está confirmado — por isso a ordem é roteiro manual + SLA primeiro.</p>
   </div>
 </section>
 
@@ -439,7 +535,7 @@ details.annex li{margin-bottom:7px}
 <section id="cena4" style="background:var(--stone)">
   <div class="wrap">
     <div class="cena-head">
-      <span class="cena-num">CENA 04</span>
+      <span class="cena-num">CENA 06</span>
       <div>
         <h2>Criação: como fica <span class="accent">na prática</span></h2>
         <p class="lead">Protótipos do que entra no ar nos primeiros 30 dias. Nada aqui é promessa de resultado — é o material de trabalho, pronto para aprovação.</p>
@@ -459,7 +555,7 @@ details.annex li{margin-bottom:7px}
         <span class="search-term">consignado servidor municipal natal</span>
         <span class="search-term">empréstimo consignado inss natal</span>
         <span class="search-term">portabilidade consignado rn</span>
-        <span class="search-term">consignado militar natal</span>
+        <span class="search-term">saque FGTS Natal</span>
       </div>
       <div class="mock">
         <span class="seal">Protótipo ilustrativo</span>
@@ -506,6 +602,22 @@ details.annex li{margin-bottom:7px}
     <div class="compliance">
       <strong>Conformidade — anúncios de crédito:</strong> nenhuma peça promete aprovação, taxa fixa ou valor garantido. Todas as peças levam a nota: <em>“crédito sujeito a análise e aprovação; margem conforme convênio”</em>. Depoimentos só entram com clientes reais e autorização. Meta Verified (solicitação incluída no plano; depende de assinatura e aprovação da Meta).
     </div>
+    <h3 style="margin:30px 0 12px">Mapa de públicos — frio, morno, quente e semelhante</h3>
+    <div class="cards c2" style="margin-bottom:16px">
+      <div class="card"><span class="k">Frio · descoberta</span><p style="margin:0">Natal/RN e região, interesses e comportamentos de servidor público e INSS, com Advantage+ alimentado pelas sugestões de cada persona. Crédito é <strong>categoria especial da Meta</strong>: sem segmentação por idade detalhada, gênero ou localização fina — a estratégia trabalha região, interesse e comportamento.</p></div>
+      <div class="card"><span class="k">Morno · consideração</span><p style="margin:0">Quem engajou no Instagram/Facebook em 30–90 dias, assistiu 50%+ dos vídeos ou visitou o site (Pixel). <strong>Exclusões:</strong> quem engajou com os posts institucionais/motivacionais (“Resultado comercial”, “4 pilares”, “Fundamentos”) — públicos por post ou por vídeo, nunca “engajou com o perfil” inteiro — além de clientes atuais e de quem já converteu.</p></div>
+      <div class="card"><span class="k">Quente · conversão</span><p style="margin:0">Visitou a página de simulação, abriu o formulário ou iniciou conversa e não fechou (janela de 7–30 dias). É o público de menor volume e maior taxa — recebe a oferta direta.</p></div>
+      <div class="card"><span class="k">Semelhante · escala</span><p style="margin:0">Lookalike de 1% a 3% a partir de <strong>clientes que fecharam contrato</strong> — nunca a partir de curtidas ou seguidores.</p></div>
+    </div>
+    <h3 style="margin:26px 0 12px">Estrutura de campanhas por etapa</h3>
+    <div class="cards c3" style="margin-bottom:16px">
+      <div class="card"><span class="k">Atração</span><p style="margin:0">Vídeo curto com gancho nos 3 primeiros segundos para o público frio (Meta: reconhecimento/engajamento em vídeo). <strong>KPI:</strong> custo por ThruPlay e retenção em 3s.</p></div>
+      <div class="card"><span class="k">Consideração</span><p style="margin:0">Prova, bastidor e quebra de objeção para o público morno. <strong>KPI:</strong> CTR e custo por visita qualificada.</p></div>
+      <div class="card"><span class="k">Conversão</span><p style="margin:0">Leads, Click-to-WhatsApp ou Vendas otimizando pelo evento do negócio; Google Pesquisa por intenção (frase e exata + lista de negativas) e Perfil no Google. <strong>KPI:</strong> CPL → custo por lead qualificado → <strong>custo por cliente</strong> — é ele que decide a verba, nunca só o CPL.</p></div>
+    </div>
+    <div class="compliance" style="margin-bottom:16px">
+      <strong>Plano de medição — antes da verba:</strong> Meta Pixel + API de Conversões (evento Lead), Google Tag Manager + GA4 com conversões importadas no Google Ads, UTMs padrão (utm_source / utm_medium / utm_campaign / utm_content / utm_term), origem gravada na Central e nomenclatura {objetivo}_{etapa}_{público}_{oferta}_{AAAAMM}. <strong>Divisão inicial da verba:</strong> 60% conversão · 25% consideração · 15% atração — sem público morno formado, 80/0/20 até formá-lo. <strong>Testes:</strong> 1 variável por vez, 3–5 criativos por conjunto, ~50 eventos de otimização por conjunto em 7 dias (com volume baixo, consolidar conjuntos ou otimizar por evento mais alto no funil), sem mexer no conjunto durante o aprendizado salvo erro; cadência diária (gasto, entrega, reprovações), semanal (pausa e escala), quinzenal (novos criativos) e mensal (públicos e oferta). <strong>Qualificação:</strong> SLA de resposta de até 15 min em horário comercial; fora dele, triagem com retorno agendado; perguntas de triagem por persona; lead quente vai ao comercial com a origem (UTM) registrada.
+    </div>
     <p style="margin-top:18px"><a class="btn wa-cta" href="https://wa.me/5584974005115" target="_blank" rel="noopener">Aprovar os protótipos na reunião final</a></p>
   </div>
 </section>
@@ -514,16 +626,16 @@ details.annex li{margin-bottom:7px}
 <section id="cena5">
   <div class="wrap">
     <div class="cena-head">
-      <span class="cena-num">CENA 05</span>
+      <span class="cena-num">CENA 07</span>
       <div>
         <h2>Plano por urgência: <span class="accent">o calendário decide</span></h2>
         <p class="lead">Consignado tem sazonalidade. Quem entra agora pega a janela mais forte do ano; quem espera, compra mídia mais cara disputando com todo o mercado.</p>
       </div>
     </div>
     <div class="cal">
-      <div class="card"><span class="k">Dez – Mar · Pico máximo</span><h3>13º + margem nova do INSS + virada do ano</h3><p style="margin:0">Aposentado com 13º salário, margem do INSS renovada e servidor reorganizando as finanças de janeiro. É a janela de maior intenção de busca do ano.</p></div>
-      <div class="card"><span class="k">Jun – Jul · Segundo pico</span><h3>Segunda parcela do 13º + férias</h3><p style="margin:0">Segunda parcela do 13º do INSS e despesas de meio de ano reativam a demanda de quem não contratou no primeiro pico.</p></div>
-      <div class="card"><span class="k">O ano todo</span><h3>Margem extra da Prefeitura de Natal</h3><p style="margin:0">O gancho de +10% para servidores municipais roda o ano inteiro enquanto a margem estiver vigente — é campanha permanente, não sazonal.</p></div>
+      <div class="card"><span class="k">Agora · Dez/2026</span><h3>Margem de volta a 45%, +10% extra e 13º salário</h3><p style="margin:0">A margem consignável voltou a 45% (35% empréstimo + 5% cartão de crédito + 5% cartão benefício) desde 01/09/2026. Somados a isso, servidores da Prefeitura de Natal estão com +10% de margem extra (gancho ativo desde nov/2026) e o 13º salário movimenta o fim de ano. É a janela de maior intenção de busca — captar agora.</p></div>
+      <div class="card"><span class="k">Risco · 2027</span><h3>A redução pode voltar por projeto de lei</h3><p style="margin:0">A MP nº 1.355 perdeu eficácia em 31/08/2026, sem conversão em lei — por isso a margem NÃO cai de 40% para 30% em 01/01/2027. O risco é a redução voltar por projeto de lei em 2027: quem constrói o funil e capta agora aproveita a margem de 45% enquanto ela está vigente.</p></div>
+      <div class="card"><span class="k">Janeiro/2027</span><h3>Renegociação de dívidas</h3><p style="margin:0">Janeiro é o mês da reorganização: portabilidade e renegociação viram a pauta de quem fechou o ano no aperto — segunda onda de demanda já mapeada no plano de conteúdo.</p></div>
     </div>
     <div class="cards c3">
       <div class="card urg">
@@ -557,8 +669,8 @@ details.annex li{margin-bottom:7px}
       </div>
     </div>
     <div class="no-rec">
-      <h3 style="color:var(--red-d)">Não recomendamos agora: Documentários &amp; autorais</h3>
-      <p style="margin:0">Produção longa, custo de tempo alto e conversão zero enquanto o funil vaza. A história de 20 anos do Grupo MG é um ativo valioso — mas ela rende muito mais depois que Google, Instagram e WhatsApp estiverem convertendo. Primeiro a máquina de vendas; depois, o filme que ela merece.</p>
+      <h3 style="color:var(--red-d)">Não recomendamos agora: automação de atendimento</h3>
+      <p style="margin:0">Respostas automáticas e IA no direct só fazem sentido com <strong>30+ contatos por semana e oferta clara</strong> — a trava de volume. Hoje o volume não está confirmado (<span class="tag-valid">a validar na reunião</span>), então a ordem é roteiro manual com SLA de 15 minutos primeiro: automatizar sem demanda gera ruído, não venda. O documentário dos 20 anos fica no plano de 4–6 meses, quando o funil já estiver convertendo.</p>
     </div>
   </div>
 </section>
@@ -567,7 +679,7 @@ details.annex li{margin-bottom:7px}
 <section id="cena6" style="background:var(--stone)">
   <div class="wrap">
     <div class="cena-head">
-      <span class="cena-num red">CENA 06</span>
+      <span class="cena-num red">CENA 07 · SIMULADOR</span>
       <div>
         <h2>Simulador de retorno: <span class="accent">hoje × com as mudanças</span></h2>
         <p class="lead">Projeção com premissas públicas e conferidas (tabela abaixo). Ajuste o orçamento, o ticket e as taxas e veja o efeito na hora.</p>
@@ -657,7 +769,7 @@ details.annex li{margin-bottom:7px}
       </details>
     </div>
 
-    <p class="small" style="margin-top:16px"><strong>Aviso:</strong> isto é uma projeção, não uma garantia. O orçamento simulado é apenas a mídia direta (Google/Meta), <strong>sem</strong> os honorários da Chama Cine — valores de serviço só existem no Passo 2. As premissas de CPL e fechamento do cenário “hoje” refletem um funil sem página de simulação, sem prova no Google e sem medição; as do cenário “com as mudanças”, o funil proposto nesta página.</p>
+    <p class="small" style="margin-top:16px"><strong>Aviso:</strong> isto é uma projeção, não uma garantia. O orçamento simulado é apenas a mídia direta (Google/Meta), <strong>sem</strong> os honorários da Chama Cine — valores de serviço só existem no Passo 2. As premissas de CPL e fechamento do cenário “hoje” refletem um funil sem página de simulação, com a prova do Google (4,0 estrelas, 33 avaliações) subutilizada e sem medição; as do cenário “com as mudanças”, o funil proposto nesta página.</p>
 
     <h3 style="margin:26px 0 12px">Conferência dos percentuais — premissa × benchmark</h3>
     <div class="table-scroll">
@@ -669,6 +781,8 @@ details.annex li{margin-bottom:7px}
           <tr><td>CPL WhatsApp “depois”: R$ 25–35</td><td>Click-to-WhatsApp: R$ 8–35 por conversa (Meta / agenciatrafegopago, 2026)</td><td>Dentro da faixa</td></tr>
           <tr><td>Fechamento “depois”: 8–12%</td><td>Ativação lead→cliente no financeiro: 15–45% (Hero Digital — lead amplo até cliente ativo)</td><td><strong>Conservador</strong>: consignado exige margem aprovada e análise do banco, por isso projetamos abaixo da faixa ampla</td></tr>
           <tr><td>Conversão visitante→lead implícita no CPL</td><td>Mediana de 3,07% (Leadster, 2026)</td><td>Premissa embutida no CPL adotado</td></tr>
+          <tr><td>CPL B2B (parceiros/correspondentes)</td><td>CPL mediano de lead B2B qualificado em serviços financeiros: R$ 285 (Zera Company, 230 contas)</td><td>Referência para a frente B2B — acima dos CPLs B2C projetados</td></tr>
+          <tr><td>CPC do nicho de crédito</td><td>Crédito está entre os nichos de CPC mais caros do Google Ads, acima de R$ 15 por clique</td><td>Justifica CPLs na faixa alta e a divisão 40/35/25 da verba</td></tr>
           <tr><td>CAC “depois” provável: R$ 352</td><td>CAC financeiro: R$ 80–600 (Hero Digital)</td><td>Provável dentro da faixa; o conservador (R$ 750) fica acima — ele ainda depende dos ganhos de eficiência do funil</td></tr>
         </tbody>
       </table>
@@ -682,7 +796,7 @@ details.annex li{margin-bottom:7px}
   <div class="closing-bg"></div><div class="closing-shade"></div>
   <div class="wrap closing-in">
     <div class="cena-head">
-      <span class="cena-num red">CENA 07</span>
+      <span class="cena-num red">CENA 08</span>
       <div>
         <h2 style="color:#fff">Passo 2: a reunião final</h2>
         <p class="lead" style="color:#e9e5dc">O Passo 1 termina aqui — diagnóstico, plano e projeção, sem valores. O Passo 2 é uma conversa: validar as premissas com os números reais do Grupo MG e só então apresentar escopo, investimento e condições.</p>
@@ -716,7 +830,7 @@ details.annex li{margin-bottom:7px}
       <summary>Anexo A — Os 3 principais achados</summary>
       <div class="body">
         <ol>
-          <li><strong>20 anos de autoridade e 100+ convênios — mas o Google não prova nada.</strong> Nota e volume de avaliações não confirmados, zero depoimentos publicados, enquanto concorrentes locais publicam avaliações reais de 5 estrelas e vídeos de clientes.</li>
+          <li><strong>20 anos de autoridade e 100+ convênios — e o Google prova menos do que poderia.</strong> São 4,0 estrelas e 33 avaliações, mas a categoria do perfil está errada (“Thrift &amp; Consignment Store”) e a resposta às avaliações é a verificar, enquanto concorrentes locais publicam avaliações reais de 5 estrelas e vídeos de clientes.</li>
           <li><strong>O Instagram tem volume e quase nenhuma conversão.</strong> 1.415 posts históricos; nos últimos 11 posts do feed, 175 Likes e 4 comentários; feed parado desde 15/10/2026; dois públicos misturados (cliente final × parceiro), sem CTA único e sem funil.</li>
           <li><strong>O site fala com o parceiro e esquece o cliente final.</strong> Mensagem partner-first, nenhuma simulação e medição (Pixel/GTM) não confirmada — o tráfego que chega hoje se perde.</li>
         </ol>
@@ -729,7 +843,7 @@ details.annex li{margin-bottom:7px}
         <ul>
           <li>Quem decide o marketing — Marcos Fredson é a face pública e diretor; confirmar se é ele quem decide <span class="note-valid">a validar na reunião</span></li>
           <li>Razão social e CNPJ <span class="note-valid">a validar na reunião</span></li>
-          <li>Nota e número exatos de avaliações no Google hoje <span class="note-valid">a validar na reunião</span></li>
+          <li>Resposta às avaliações no Google — se a empresa responde e em quanto tempo (nota confirmada: 4,0 estrelas, 33 avaliações) <span class="note-valid">a validar na reunião</span></li>
           <li>Presença oficial no LinkedIn e no YouTube <span class="note-valid">a validar na reunião</span></li>
           <li>Ticket real (comissão média por contrato fechado) e taxa real de fechamento <span class="note-valid">a validar na reunião</span></li>
           <li>Já investem em anúncios? Quanto por mês? <span class="note-valid">a validar na reunião</span></li>
@@ -752,15 +866,16 @@ details.annex li{margin-bottom:7px}
     <details class="annex">
       <summary>Anexo D — Briefing interno (Danny)</summary>
       <div class="body">
-        <p><strong>Dor e prova:</strong> a dor é invisibilidade com prova — 20 anos e 100+ convênios sem nenhum depoimento público, com concorrente menor capturando a busca local. A prova de abertura é o próprio diagnóstico: 4 comentários em 11 posts e feed parado desde 15/10.</p>
+        <p><strong>Dor e prova:</strong> a dor é invisibilidade com prova — 20 anos e 100+ convênios com a prova do Google subaproveitada (4,0 estrelas e 33 avaliações, categoria errada) e concorrente menor disputando a busca local; quem aparece na frente nela é a confirmar. A prova de abertura é o próprio diagnóstico: 4 comentários em 11 posts e feed parado desde 15/10.</p>
         <p><strong>Objeções prováveis:</strong></p>
         <ul>
-          <li>“Crédito é boca a boca.” → O boca a boca continua — mas quem recebe a indicação pesquisa no Google antes de ligar, e hoje encontra a prova do concorrente. CredNatal e CM Crédito já capturam essa busca.</li>
+          <li>“Crédito é boca a boca.” → O boca a boca continua — mas quem recebe a indicação pesquisa no Google antes de ligar, e hoje compara a prova da MG (4,0 estrelas, 33 avaliações) com a dos concorrentes. Se CredNatal e CM Crédito aparecem na frente nessa busca, é a confirmar — a disputa está aberta.</li>
           <li>“Já tentamos anúncio.” → Desta vez a medição entra no dia 1 (Pixel/GTM, origem por canal, CPL e CAC semanais). Sem medir, anúncio vira gasto; medindo, vira decisão.</li>
           <li><strong>Conformidade:</strong> nenhuma promessa de aprovação ou de taxa em peça alguma — “crédito sujeito a análise e aprovação; margem conforme convênio”.</li>
         </ul>
         <p><strong>Escopo por urgência:</strong> imediato (tráfego + páginas/CRM, identidade, copy, social) → médio (filmes/Reels, conteúdo para profissionais) → não urgente (app, documentário).</p>
-        <p><strong>Personas prioritárias:</strong> servidor municipal de Natal (gancho +10% de margem extra, com prazo) e aposentado/pensionista do INSS (volume e recorrência).</p>
+        <p><strong>Janela:</strong> captar agora — a margem consignável voltou a 45% (35% empréstimo + 5% cartão de crédito + 5% cartão benefício) desde 01/09/2026, após a caducidade da MP nº 1.355 em 31/08/2026, sem conversão em lei. Somam-se o 13º salário e a margem extra de +10% da Prefeitura de Natal. A margem NÃO cai para 30% em 01/01/2027; o risco é a redução voltar por projeto de lei em 2027.</p>
+        <p><strong>Personas prioritárias:</strong> servidor municipal de Natal (margem de volta a 45% e gancho +10% de margem extra) e aposentado/pensionista do INSS (volume e recorrência).</p>
         <p><strong>Orçamento suportado:</strong> <span class="note-valid">a validar na reunião</span> — o simulador abre em R$ 3.000/mês de mídia como referência. <strong>Decisão ideal: 22/12/2026.</strong></p>
         <p><strong>Perguntas da engrenagem ⚙:</strong> nome oficial da empresa, logo, ticket real, taxas de fechamento conservadora/provável, orçamento mensal e meses de recorrência.</p>
         <p style="margin:0"><strong>Frente de serviço disponível:</strong> tráfego pago, páginas &amp; apps · lançamento do zero · filmes publicitários &amp; Reels · conteúdo para profissionais · gestão de redes sociais · documentários &amp; autorais · identidade &amp; personagens · copywriting &amp; roteiros.</p>
@@ -798,10 +913,11 @@ details.annex li{margin-bottom:7px}
       LinkedIn: <a href="https://www.linkedin.com/company/chamacine" target="_blank" rel="noopener">linkedin.com/company/chamacine</a>
     </p>
     <p class="small" style="color:#a49d8f">Dados do prospect coletados de fontes públicas em 07/12/2026. Itens não confirmados estão marcados como “a validar na reunião”. Meta Verified (solicitação incluída no plano; depende de assinatura e aprovação da Meta).</p>
+    <p style="margin-top:16px"><button type="button" class="gear-btn" id="gearOpen" aria-label="Abrir painel interno de calibração">⚙</button> <span class="small" style="color:#a49d8f">Painel interno de calibração (uso da Chama Cine)</span></p>
   </div>
 </footer>
 
-<button type="button" class="gear-btn" id="gearOpen" aria-label="Abrir painel interno de calibração">⚙</button>
+
 
 <div class="gear-panel" id="gearPanel" role="dialog" aria-modal="true" aria-label="Painel interno de calibração">
   <div class="gear-card">
@@ -824,7 +940,8 @@ details.annex li{margin-bottom:7px}
     <input type="number" id="gBudget" value="3000" min="0">
     <label for="gMonths">Meses de recorrência (eventos em 12 meses)</label>
     <input type="number" id="gMonths" value="2" min="1" max="12">
-    <label for="gFee">Honorário (interno — nunca exibido na proposta)</label>
+    <div><span style="font-weight:700;display:block;margin-bottom:6px">Matriz de atuação — linhas aceitas na reunião</span><div class="gear-mx"><label><input type="checkbox" class="mx-toggle" data-mx="1" checked> 1 · Resposta em até 1h + CTA único</label><label><input type="checkbox" class="mx-toggle" data-mx="2" checked> 2 · Calendário no pico + série “4 pilares”</label><label><input type="checkbox" class="mx-toggle" data-mx="3" checked> 3 · Google: categoria + avaliações reais</label><label><input type="checkbox" class="mx-toggle" data-mx="4" checked> 4 · Medição: Pixel, API, GTM, GA4, UTMs</label><label><input type="checkbox" class="mx-toggle" data-mx="5" checked> 5 · Separação servidor × parceiro</label><label><input type="checkbox" class="mx-toggle" data-mx="6" checked> 6 · Reels com legenda e CTA “SIMULAR”</label><label><input type="checkbox" class="mx-toggle" data-mx="7" checked> 7 · 2 cases com números reais</label><label><input type="checkbox" class="mx-toggle" data-mx="8" checked> 8 · Página de simulação + SLA 15 min</label></div></div>
+          <label for="gFee">Honorário (interno — nunca exibido na proposta)</label>
     <input type="number" id="gFee" value="" min="0" placeholder="—">
     <p class="small" id="gearSummary" role="status" style="margin-top:14px"></p>
     <div class="gear-actions">
@@ -1003,6 +1120,12 @@ try{
 
 refreshCTAs();
 calc();
+/* ---------- Matriz toggles ---------- */
+  var mxs=document.querySelectorAll(".mx-toggle");
+  for(var mi=0;mi<mxs.length;mi++){ mxs[mi].addEventListener("change",function(){
+    var card=document.querySelector('.card[data-mx="'+this.getAttribute("data-mx")+'"]');
+    if(card){ card.classList.toggle("mx-off", !this.checked); }
+  }); }
 })();
 </script>
 </body>
