@@ -1,0 +1,1036 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <link rel="icon" href="data:," />
+    <title>Roteiro de perguntas — Marcos, Grupo MG</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #F4F1EA;
+        --card: #FCFBF8;
+        --stone: #EAE4D9;
+        --line: #DCD5C9;
+        --ink: #16150F;
+        --ink-2: #4A463C;
+        --ink-3: #7E7767;
+        --red: #E10600;
+        --red-ink: #B00500;
+        --red-soft: rgba(225, 6, 0, .07);
+        --green: #0E7A4F;
+        --green-soft: rgba(14, 122, 79, .10);
+        --amber: #8A5E00;
+        --amber-soft: rgba(216, 164, 32, .18);
+        --field: #FFFFFF;
+        --shadow: 0 1px 2px rgba(22, 21, 15, .05), 0 10px 28px -20px rgba(22, 21, 15, .35);
+        --radius: 12px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #171410;
+          --card: #211D16;
+          --stone: #2B2619;
+          --line: #3C3626;
+          --ink: #F3EFE2;
+          --ink-2: #CFC8B2;
+          --ink-3: #9C957E;
+          --red: #FF5147;
+          --red-ink: #FF7A70;
+          --red-soft: rgba(255, 81, 71, .12);
+          --green: #45D69A;
+          --green-soft: rgba(69, 214, 154, .12);
+          --amber: #E9BC55;
+          --amber-soft: rgba(233, 188, 85, .15);
+          --field: #171410;
+          --shadow: 0 1px 2px rgba(0, 0, 0, .45), 0 10px 28px -20px rgba(0, 0, 0, .7);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+        font-size: 16px;
+        line-height: 1.5;
+      }
+      .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+
+      /* ---------- Top bar ---------- */
+      .topbar {
+        position: sticky; top: 0; z-index: 40;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+      }
+      .topbar-in {
+        max-width: 880px; margin: 0 auto; padding: 10px 16px;
+        display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+      }
+      .progress-wrap { flex: 1 1 180px; min-width: 150px; }
+      .progress-label {
+        display: flex; justify-content: space-between; align-items: baseline;
+        font-size: 12px; color: var(--ink-2); margin-bottom: 5px;
+      }
+      .progress-label strong { color: var(--ink); font-size: 13px; }
+      .progress-track { height: 8px; border-radius: 99px; background: var(--stone); overflow: hidden; }
+      .progress-fill {
+        height: 100%; width: 0%; background: var(--red);
+        border-radius: 99px; transition: width .35s ease;
+      }
+      .timer { display: flex; align-items: center; gap: 8px; }
+      .timer-clock {
+        font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 20px;
+        min-width: 74px; text-align: center; letter-spacing: .02em;
+      }
+      .timer-clock.over { color: var(--red-ink); }
+
+      /* ---------- Buttons ---------- */
+      button { font-family: inherit; cursor: pointer; }
+      .btn {
+        min-height: 44px; padding: 10px 16px; border-radius: 10px;
+        border: 1px solid var(--line); background: var(--card); color: var(--ink);
+        font-size: 14px; font-weight: 700; display: inline-flex; align-items: center;
+        gap: 8px; justify-content: center; transition: background .15s ease, border-color .15s ease;
+      }
+      .btn:hover { border-color: var(--ink-3); }
+      .btn-primary { background: var(--red); border-color: var(--red); color: #FFF; }
+      .btn-primary:hover { background: var(--red-ink); border-color: var(--red-ink); }
+      .btn-danger-armed { background: var(--red); border-color: var(--red); color: #FFF; }
+      .icon-btn {
+        width: 40px; height: 40px; min-height: 40px; flex: 0 0 auto;
+        display: inline-flex; align-items: center; justify-content: center;
+        border-radius: 9px; border: 1px solid transparent; background: transparent;
+        color: var(--ink-2); padding: 0;
+      }
+      .icon-btn:hover { background: var(--stone); color: var(--ink); }
+      .icon-btn svg { width: 18px; height: 18px; }
+      .icon-btn.small { width: 36px; height: 36px; min-height: 36px; }
+      .icon-btn.small svg { width: 16px; height: 16px; }
+
+      main { max-width: 880px; margin: 0 auto; padding: 0 16px 64px; }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 28px 0 8px; position: relative; }
+      .hero::before {
+        content: ""; position: absolute; inset: 0 0 auto 0; height: 190px;
+        background-image: radial-gradient(var(--line) 1.1px, transparent 1.2px);
+        background-size: 15px 15px; opacity: .55; pointer-events: none;
+        -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent);
+        mask-image: linear-gradient(to bottom, #000 30%, transparent);
+      }
+      .hero > * { position: relative; }
+      .kicker {
+        font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 700;
+        letter-spacing: .14em; text-transform: uppercase; color: var(--red-ink);
+        display: flex; align-items: center; gap: 10px;
+      }
+      .kicker::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+      h1 {
+        font-size: clamp(28px, 5.4vw, 42px); line-height: 1.08; font-weight: 800;
+        margin: 12px 0 6px; letter-spacing: -.01em;
+      }
+      h1 .accent { color: var(--red); }
+      .hero-sub { color: var(--ink-2); font-size: 16px; max-width: 620px; margin: 0 0 16px; }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+      .chip {
+        font-size: 13px; font-weight: 600; color: var(--ink-2);
+        border: 1px solid var(--line); background: var(--card);
+        padding: 7px 12px; border-radius: 99px; display: inline-flex; gap: 7px; align-items: center;
+      }
+      .chip svg { width: 15px; height: 15px; color: var(--red-ink); }
+      .chip strong { color: var(--ink); }
+
+      .speech {
+        background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 18px 20px; box-shadow: var(--shadow); margin-bottom: 14px;
+      }
+      .speech-label {
+        font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700;
+        letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 8px;
+      }
+      .speech p { margin: 0; font-size: 17px; line-height: 1.55; }
+      .speech p + p { margin-top: 10px; }
+      .rule-strip {
+        display: flex; gap: 10px; align-items: flex-start;
+        background: var(--red-soft); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 13px 16px; font-size: 14.5px; color: var(--ink);
+      }
+      .rule-strip svg { width: 19px; height: 19px; flex: 0 0 auto; color: var(--red-ink); margin-top: 1px; }
+      .howto {
+        display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 16px 2px 4px;
+        font-size: 13.5px; color: var(--ink-2);
+      }
+      .howto span { display: inline-flex; align-items: center; gap: 7px; }
+      .howto svg { width: 15px; height: 15px; color: var(--red-ink); }
+
+      /* ---------- Blocks ---------- */
+      .block { margin-top: 34px; }
+      .block-head { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 6px; }
+      .block-num {
+        font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 15px;
+        color: #FFF; background: var(--ink); border-radius: 9px;
+        min-width: 42px; height: 42px; display: flex; align-items: center; justify-content: center;
+        flex: 0 0 auto;
+      }
+      @media (prefers-color-scheme: dark) { .block-num { background: var(--stone); color: var(--ink); } }
+      .block-title { flex: 1; min-width: 0; }
+      .block-title h2 { font-size: 21px; font-weight: 800; margin: 2px 0 2px; line-height: 1.2; }
+      .block-goal { color: var(--ink-2); font-size: 14.5px; margin: 0; }
+      .block-meta { text-align: right; flex: 0 0 auto; }
+      .time-chip {
+        font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 700;
+        background: var(--stone); border-radius: 99px; padding: 5px 10px; white-space: nowrap;
+      }
+      .block-count { font-size: 12.5px; color: var(--ink-3); margin-top: 6px; font-family: "JetBrains Mono", monospace; }
+
+      .qlist { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+      .qitem {
+        background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 14px 14px 12px; box-shadow: var(--shadow);
+      }
+      .qitem.done { background: var(--green-soft); border-color: transparent; box-shadow: none; }
+      .qitem.done .qtext { color: var(--ink-2); }
+      .qhead { display: flex; gap: 10px; align-items: flex-start; }
+      .check-btn {
+        width: 40px; height: 40px; min-height: 40px; flex: 0 0 auto; margin-top: -4px;
+        border-radius: 50%; border: 2px solid var(--line); background: var(--field);
+        display: inline-flex; align-items: center; justify-content: center; color: transparent; padding: 0;
+      }
+      .check-btn svg { width: 19px; height: 19px; }
+      .qitem.done .check-btn { background: var(--green); border-color: var(--green); color: #FFF; }
+      .qmain { flex: 1; min-width: 0; }
+      .qtext { font-size: 16.5px; font-weight: 600; line-height: 1.45; overflow-wrap: break-word; }
+      .qbadges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+      .badge {
+        font-family: "JetBrains Mono", monospace; font-size: 10.5px; font-weight: 700;
+        letter-spacing: .08em; text-transform: uppercase; padding: 4px 8px; border-radius: 6px;
+      }
+      .badge-key { background: var(--red); color: #FFF; }
+      .badge-num { background: var(--amber-soft); color: var(--amber); }
+      .qtip { font-size: 13.5px; color: var(--ink-3); margin-top: 7px; line-height: 1.45; }
+      .qtools { display: flex; flex-direction: column; gap: 2px; }
+      .note {
+        width: 100%; margin-top: 11px; resize: none; overflow: hidden;
+        border: 1px dashed var(--line); border-radius: 9px; background: var(--field);
+        color: var(--ink); font-family: inherit; font-size: 15px; line-height: 1.5;
+        padding: 10px 12px; min-height: 44px;
+      }
+      .note:focus { outline: none; border-style: solid; border-color: var(--red); }
+      .note::placeholder { color: var(--ink-3); }
+      .qitem.done .note { background: transparent; }
+      .qedit { display: none; margin-top: 2px; }
+      .qitem.editing .qedit { display: block; }
+      .qitem.editing .qview { display: none; }
+      .qedit textarea {
+        width: 100%; resize: vertical; min-height: 64px;
+        border: 1px solid var(--red); border-radius: 9px; background: var(--field);
+        color: var(--ink); font-family: inherit; font-size: 16px; font-weight: 600;
+        padding: 10px 12px; line-height: 1.45;
+      }
+      .qedit textarea:focus { outline: none; }
+      .qedit-row { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+      .qedit-row .btn { min-height: 40px; padding: 8px 14px; font-size: 13.5px; }
+      .add-q {
+        width: 100%; min-height: 46px; border: 1px dashed var(--line); border-radius: var(--radius);
+        background: transparent; color: var(--ink-2); font-size: 14px; font-weight: 700;
+        display: flex; align-items: center; justify-content: center; gap: 8px;
+      }
+      .add-q:hover { border-color: var(--red); color: var(--red-ink); }
+      .add-q svg { width: 16px; height: 16px; }
+
+      /* ---------- Panels ---------- */
+      .panel {
+        margin-top: 38px; background: var(--card); border: 1px solid var(--line);
+        border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px 20px;
+      }
+      .panel-head { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 6px; }
+      .panel-icon {
+        width: 42px; height: 42px; flex: 0 0 auto; border-radius: 10px;
+        background: var(--red-soft); color: var(--red-ink);
+        display: flex; align-items: center; justify-content: center;
+      }
+      .panel-icon svg { width: 21px; height: 21px; }
+      .panel h2 { font-size: 20px; font-weight: 800; margin: 3px 0 2px; line-height: 1.2; }
+      .panel .panel-sub { color: var(--ink-2); font-size: 14.5px; margin: 0; }
+
+      .num-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+      @media (max-width: 560px) { .num-grid { grid-template-columns: 1fr; } }
+      .field label {
+        display: block; font-size: 13px; font-weight: 700; color: var(--ink-2); margin-bottom: 6px;
+      }
+      .field label small { display: block; font-weight: 500; color: var(--ink-3); font-size: 12px; margin-top: 1px; }
+      .field .input-wrap { position: relative; }
+      .field .prefix {
+        position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+        font-family: "JetBrains Mono", monospace; font-size: 14px; color: var(--ink-3); pointer-events: none;
+      }
+      .field input {
+        width: 100%; min-height: 48px; border: 1px solid var(--line); border-radius: 9px;
+        background: var(--field); color: var(--ink); font-family: "JetBrains Mono", monospace;
+        font-size: 17px; font-weight: 600; padding: 10px 12px 10px 42px;
+      }
+      .field input.no-prefix { padding-left: 12px; }
+      .field input:focus { outline: none; border-color: var(--red); }
+      .sim-results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; }
+      @media (max-width: 560px) { .sim-results { grid-template-columns: 1fr; } }
+      .stat {
+        background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 13px 14px;
+      }
+      .stat .stat-label {
+        font-family: "JetBrains Mono", monospace; font-size: 10.5px; font-weight: 700;
+        letter-spacing: .09em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 5px;
+      }
+      .stat .stat-value { font-size: 19px; font-weight: 800; line-height: 1.25; }
+      .stat .stat-value .mono { font-size: 17px; }
+      .sim-highlight {
+        margin-top: 12px; background: var(--green-soft); border-radius: 10px;
+        padding: 14px 16px; font-size: 16.5px; font-weight: 700; text-align: center;
+      }
+      .sim-highlight .mono { color: var(--green); font-size: 19px; }
+      .sim-note { font-size: 12.5px; color: var(--ink-3); margin-top: 10px; line-height: 1.5; }
+
+      details.obj {
+        border: 1px solid var(--line); border-radius: 10px; background: var(--bg);
+        margin-top: 10px; overflow: hidden;
+      }
+      details.obj summary {
+        min-height: 48px; padding: 12px 16px; cursor: pointer; font-weight: 700; font-size: 15.5px;
+        display: flex; align-items: center; gap: 10px; list-style: none;
+      }
+      details.obj summary::-webkit-details-marker { display: none; }
+      details.obj summary .chev { margin-left: auto; color: var(--ink-3); transition: transform .2s ease; flex: 0 0 auto; }
+      details.obj summary .chev svg { width: 17px; height: 17px; display: block; }
+      details.obj[open ] summary .chev { transform: rotate(180deg); }
+      details.obj .obj-body { padding: 0 16px 15px; color: var(--ink-2); font-size: 15px; line-height: 1.6; }
+      details.obj .obj-body strong { color: var(--ink); }
+
+      .findings { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+      .finding {
+        display: flex; gap: 12px; align-items: flex-start;
+        background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 13px 15px;
+      }
+      .finding .f-num {
+        font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 13px;
+        background: var(--red); color: #FFF; border-radius: 7px; min-width: 26px; height: 26px;
+        display: flex; align-items: center; justify-content: center; flex: 0 0 auto; margin-top: 1px;
+      }
+      .finding p { margin: 0; font-size: 15px; line-height: 1.5; }
+      .finding p strong { display: block; font-size: 15.5px; }
+      .close-list { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+      .close-item {
+        display: flex; gap: 12px; align-items: flex-start; width: 100%; text-align: left;
+        background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
+        padding: 13px 15px; font-size: 15px; font-weight: 600; color: var(--ink); min-height: 48px;
+      }
+      .close-item .box {
+        width: 24px; height: 24px; flex: 0 0 auto; border-radius: 7px; margin-top: 1px;
+        border: 2px solid var(--line); background: var(--field);
+        display: inline-flex; align-items: center; justify-content: center; color: transparent;
+      }
+      .close-item .box svg { width: 14px; height: 14px; }
+      .close-item.done { color: var(--ink-3); }
+      .close-item.done .box { background: var(--green); border-color: var(--green); color: #FFF; }
+      .close-item small { display: block; font-weight: 500; color: var(--ink-3); font-size: 13px; margin-top: 2px; }
+
+      .finish { margin-top: 38px; }
+      .finish-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+      .finish-actions .btn { flex: 1 1 200px; }
+      .finish-note { font-size: 13.5px; color: var(--ink-2); margin-top: 12px; line-height: 1.55; }
+
+      footer.site {
+        margin-top: 44px; border-top: 1px solid var(--line); padding-top: 16px;
+        display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+        font-size: 12.5px; color: var(--ink-3);
+      }
+
+      .toast {
+        position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 80px);
+        background: var(--ink); color: var(--bg); font-size: 14.5px; font-weight: 700;
+        padding: 12px 20px; border-radius: 99px; z-index: 60; opacity: 0;
+        transition: transform .3s ease, opacity .3s ease; pointer-events: none;
+        box-shadow: 0 12px 30px -10px rgba(0, 0, 0, .4); max-width: calc(100vw - 32px); text-align: center;
+      }
+      .toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+      @media print {
+        .topbar, .qtools, .add-q, .finish-actions, .timer, .toast { display: none !important; }
+        body { background: #FFF; }
+        .qitem, .panel { box-shadow: none; break-inside: avoid; }
+        details.obj .obj-body { display: block; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="topbar-in">
+        <div class="progress-wrap">
+          <div class="progress-label">
+            <span>Perguntas feitas</span>
+            <strong><span id="doneCount">0</span> de <span id="totalCount">32</span></strong>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        </div>
+        <div class="timer">
+          <span class="timer-clock" id="timerClock">00:00</span>
+          <button class="btn" id="timerToggle" type="button" aria-label="Iniciar ou pausar o cronômetro">
+            <svg id="timerIconPlay" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg id="timerIconPause" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:none"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+            <span id="timerToggleLabel">Iniciar</span>
+          </button>
+          <button class="icon-btn" id="timerReset" type="button" aria-label="Zerar o cronômetro" title="Zerar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.3"/><path d="M3 4v5h5"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <section class="hero">
+        <div class="kicker">Reunião comercial · Chama Cine → Grupo MG</div>
+        <h1>Roteiro de perguntas<br />Marcos, <span class="accent">Grupo MG</span></h1>
+        <p class="hero-sub">32 perguntas em 6 blocos para 1 hora de conversa. Marque cada pergunta ao fazer, anote a resposta do Marcos na hora e edite o que precisar — o roteiro se molda à reunião.</p>
+        <div class="chips">
+          <span class="chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+            Com <strong>Marcos</strong>, diretor
+          </span>
+          <span class="chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            Hoje, <strong>10h</strong> · ± 1 hora
+          </span>
+          <span class="chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            Objetivo: <strong>sair com os números e a reunião final marcada</strong>
+          </span>
+        </div>
+
+        <div class="speech">
+          <div class="speech-label">Fala de abertura — primeiros 30 segundos</div>
+          <p>“Marcos, obrigada pelo tempo. Antes de vir, eu estudei o Grupo MG — o perfil, o Google, o mercado de consignado aqui em Natal. Vi uma empresa de 20 anos com uma autoridade que quase ninguém tem nesse segmento.”</p>
+          <p>“Hoje eu não vim apresentar pacote. Vim ouvir como o negócio funciona por dentro, para o que eu montar depois reflita a realidade de vocês — não um modelo pronto. Posso te fazer umas perguntas?”</p>
+        </div>
+
+        <div class="rule-strip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><circle cx="12" cy="16.5" r=".5" fill="currentColor"/></svg>
+          <span><strong>Regra desta reunião: nenhum preço.</strong> Valor da Chama Cine só aparece na proposta, depois que o diagnóstico estiver completo. Se ele perguntar quanto custa, a resposta está nas objeções, no fim da página.</span>
+        </div>
+
+        <div class="rule-strip" style="background: var(--green-soft); margin-top: 10px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--green);"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+          <span><strong>Atualização de mercado — MP 1.355 sem eficácia:</strong> a medida não virou lei e perdeu a vigência em 31/08/2026. Não há corte em 01/01: a margem segue em <strong>45%</strong> (35% empréstimo + 5% cartão consignado + 5% cartão benefício). O argumento de urgência mudou — não é mais o prazo, é a <strong>demanda represada</strong> de maio a agosto, que voltou a poder contratar, portar e refinanciar. Quem capturar primeiro, leva. As perguntas do Bloco 5 e o fechamento já estão atualizados.</span>
+        </div>
+
+        <div class="howto">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Toque no círculo para marcar a pergunta como feita</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> Lápis edita o texto da pergunta</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Dá para adicionar e apagar perguntas em qualquer bloco</span>
+        </div>
+      </section>
+
+      <div id="blocks"></div>
+
+      <section class="panel" id="numbersPanel">
+        <div class="panel-head">
+          <div class="panel-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.64 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.01A1.7 1.7 0 0 0 10 3.09V3a2 2 0 1 1 4 0v.09c0 .68.4 1.3 1 1.55.61.26 1.31.13 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.01c.26.6.87 1 1.55 1H21a2 2 0 1 1 0 4h-.09c-.68 0-1.3.4-1.51 1Z"/></svg>
+          </div>
+          <div>
+            <h2>Os números da reunião</h2>
+            <p class="panel-sub">Anote aqui o que o Marcos responder no Bloco 3. São esses números que alimentam o simulador da proposta — a projeção abaixo recalcula na hora, só como rascunho da conversa.</p>
+          </div>
+        </div>
+
+        <div class="num-grid">
+          <div class="field">
+            <label for="inTicket">Comissão média por contrato <small>O que o Grupo MG ganha, em média, por contrato fechado</small></label>
+            <div class="input-wrap"><span class="prefix">R$</span><input id="inTicket" type="number" inputmode="decimal" min="0" step="any" value="500" /></div>
+          </div>
+          <div class="field">
+            <label for="inBudget">Verba mensal de mídia <small>O valor que ele disser que cabe no caixa para testar</small></label>
+            <div class="input-wrap"><span class="prefix">R$</span><input id="inBudget" type="number" inputmode="decimal" min="0" step="any" value="3000" /></div>
+          </div>
+          <div class="field">
+            <label for="inCloseCons">Fechamento conservador <small>De cada 10 que chamam no WhatsApp, quantos fecham — cenário piso</small></label>
+            <div class="input-wrap"><span class="prefix">%</span><input id="inCloseCons" type="number" inputmode="decimal" min="0" max="100" step="any" value="10" /></div>
+          </div>
+          <div class="field">
+            <label for="inCloseProv">Fechamento provável <small>O mesmo número, no cenário que ele considera alcançável</small></label>
+            <div class="input-wrap"><span class="prefix">%</span><input id="inCloseProv" type="number" inputmode="decimal" min="0" max="100" step="any" value="15" /></div>
+          </div>
+          <div class="field">
+            <label for="inCplCons">Custo por lead — conservador <small>Referência da Chama Cine para o segmento, a validar</small></label>
+            <div class="input-wrap"><span class="prefix">R$</span><input id="inCplCons" type="number" inputmode="decimal" min="0" step="any" value="100" /></div>
+          </div>
+          <div class="field">
+            <label for="inCplProv">Custo por lead — provável <small>Referência da Chama Cine para o segmento, a validar</small></label>
+            <div class="input-wrap"><span class="prefix">R$</span><input id="inCplProv" type="number" inputmode="decimal" min="0" step="any" value="73" /></div>
+          </div>
+          <div class="field">
+            <label for="inRecur">Recorrência do cliente <small>Em quantos meses o cliente volta (novo contrato, refinanciamento)</small></label>
+            <div class="input-wrap"><span class="prefix">×</span><input id="inRecur" type="number" inputmode="decimal" min="0" step="any" value="1" /></div>
+          </div>
+        </div>
+
+        <div class="sim-results">
+          <div class="stat">
+            <div class="stat-label">Leads por mês</div>
+            <div class="stat-value"><span class="mono" id="statLeads">30 – 41</span></div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Clientes por mês</div>
+            <div class="stat-value"><span class="mono" id="statClients">3 – 6</span></div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Receita estimada / mês</div>
+            <div class="stat-value"><span class="mono" id="statRevenue">R$ 1.500 – R$ 3.000</span></div>
+          </div>
+        </div>
+        <div class="sim-highlight">Cada R$ 1 em mídia vira <span class="mono" id="statReturn">R$ 0,75</span> em 12 meses</div>
+        <p class="sim-note">Rascunho de reunião, calculado com a fórmula da proposta: leads = verba ÷ custo por lead; clientes = leads × taxa de fechamento; retorno por R$ 1 = (clientes × comissão × recorrência) ÷ verba, na média dos dois cenários. Os CPLs são referências da Chama Cine para o segmento — os números oficiais, validados, vão na proposta.</p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div class="panel-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg>
+          </div>
+          <div>
+            <h2>Se ele disser…</h2>
+            <p class="panel-sub">As objeções mais prováveis do Marcos, com a resposta pronta. Toque para abrir.</p>
+          </div>
+        </div>
+
+        <details class="obj">
+          <summary>“Quanto custa?” / “Está caro, não tenho verba agora”<span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+          <div class="obj-body">“Justo perguntar, Marcos. Eu não trago preço hoje porque ele depende do que a gente desenhar junto — e eu me recuso a te vender pacote pronto. <strong>Na proposta você vai ver o simulador com os seus números</strong>: quanto entra de lead, quanto fecha e quanto volta por real investido. Se a conta não fechar no papel, você não fecha comigo. Simples assim.” Se ele insistir numa faixa, segure: o próximo passo é a reunião final, com o escopo na tela.</div>
+        </details>
+
+        <details class="obj">
+          <summary>“Já tenho quem cuide do meu marketing”<span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+          <div class="obj-body">“Ótimo — então você já sabe o valor de ter alguém olhando para isso. Me diz uma coisa: <strong>hoje vocês conseguem saber quantos contratos vieram do digital no mês passado?</strong> Porque o nosso trabalho não é postar: é ligar anúncio, atendimento e venda, com medição em cada etapa. Se o seu time atual já faz isso, a proposta vai te mostrar; se não faz, fica claro onde está o furo.”</div>
+        </details>
+
+        <details class="obj">
+          <summary>“Consignado se vende por indicação, não por anúncio”<span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+          <div class="obj-body">“E indicação é o canal mais forte de vocês — ninguém aqui quer mexer nisso. O ponto é outro: <strong>quando o servidor pesquisa ‘consignado em Natal’ no Google, quem aparece não é o Grupo MG</strong>. A indicação continua trazendo quem já conhece vocês; o digital captura quem ainda não conhece — e hoje esse cliente está fechando com o concorrente.”</div>
+        </details>
+
+        <details class="obj">
+          <summary>“Já tentei anúncio antes e não funcionou”<span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+          <div class="obj-body">“Isso é mais comum do que você imagina — e quase nunca o problema é o anúncio. Sem Pixel, sem evento de conversão e sem saber qual campanha gerou qual contrato, <strong>é impossível saber o que funcionou</strong>. Por isso a nossa primeira entrega é a medição: antes de escalar verba, a gente prova de onde vem cada lead. Se não medir, não escala.”</div>
+        </details>
+
+        <details class="obj">
+          <summary>“Preciso pensar / falar com outra pessoa”<span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+          <div class="obj-body">“Perfeito, decisão boa é decisão com todo mundo na mesa. <strong>Quem mais precisa participar?</strong> Então vamos fazer o seguinte: eu te mando a proposta hoje, e a gente já deixa marcada a reunião final com essa pessoa junto — eu apresento, tiro as dúvidas e ninguém precisa te ouvir repetir a conversa. E tem um motivo para não deixar para depois: a MP 1.355 caiu, a margem voltou a 45% e liberou uma fila de clientes que estava travada desde maio. Essa demanda vai fechar com alguém nas próximas semanas — a pergunta é se vai ser com o Grupo MG aparecendo, ou com o concorrente.”</div>
+        </details>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div class="panel-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4"/><path d="M4 4h13l-2.5 4L17 12H4"/></svg>
+          </div>
+          <div>
+            <h2>Fechamento — últimos 5 minutos</h2>
+            <p class="panel-sub">Recapitule os três achados com as palavras dele, confirme o envio e não saia sem a data da reunião final.</p>
+          </div>
+        </div>
+
+        <div class="findings">
+          <div class="finding"><span class="f-num">1</span><p><strong>20 anos de autoridade, zero conversão no digital</strong>Feed parado desde 15/10, posts fora do horário de pico e nenhum comentário virando conversa de venda.</p></div>
+          <div class="finding"><span class="f-num">2</span><p><strong>O Google tem 33 avaliações com nota 4,0 — mas a categoria está errada</strong>Não há captação ativa e o perfil está classificado como brechó/consignação, enquanto a CredNatal, com 3 avaliações 5,0★, aparece na frente.</p></div>
+          <div class="finding"><span class="f-num">3</span><p><strong>Duas audiências num perfil só</strong>Servidor e parceiro misturados, sem CTA único e sem funil — e o post sobre processo comercial (61 curtidas) prova que o público responde a prova e método.</p></div>
+        </div>
+
+        <div class="close-list">
+          <button class="close-item" type="button" data-close-item>
+            <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <span>Recapitulei os 3 achados e conectei cada um com uma resposta dele<small>Use as anotações dos blocos — a dor com as palavras do Marcos pesa mais.</small></span>
+          </button>
+          <button class="close-item" type="button" data-close-item>
+            <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <span>Confirmei o envio da proposta ainda hoje<small>Diagnóstico completo + simulador com os números que ele passou.</small></span>
+          </button>
+          <button class="close-item" type="button" data-close-item>
+            <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <span>Reunião final marcada — decisão até 22/12<small>Com todos os decisores presentes. Com a margem de volta a 45% após a queda da MP 1.355, cada semana sem captação rodando é cliente liberado fechando com o concorrente.</small></span>
+          </button>
+          <button class="close-item" type="button" data-close-item>
+            <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <span>Anotei os números no painel acima<small>Comissão, fechamentos, verba e recorrência — sem eles, o simulador da proposta não fecha.</small></span>
+          </button>
+        </div>
+      </section>
+
+      <section class="finish">
+        <h2 style="font-size:20px;font-weight:800;margin:0">Depois da reunião</h2>
+        <div class="finish-actions">
+          <button class="btn btn-primary" id="copySummary" type="button">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copiar resumo das respostas
+          </button>
+          <button class="btn" id="downloadSummary" type="button">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+            Baixar em .txt
+          </button>
+          <button class="btn" id="clearAll" type="button">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg>
+            <span id="clearAllLabel">Limpar tudo</span>
+          </button>
+        </div>
+        <p class="finish-note">O resumo junta as respostas anotadas e os números do painel — cole onde quiser (WhatsApp, e-mail, suas notas) para atualizar a proposta e o registro da Central. <strong>Atenção:</strong> as anotações vivem só nesta sessão, enquanto a página estiver aberta. Copie ou baixe o resumo antes de fechar.</p>
+      </section>
+
+      <footer class="site">
+        <span>Chama Cine — Núcleo de Comunicação e Tecnologia em Vendas</span>
+        <span class="mono">Roteiro interno · Reunião Grupo MG · 07/12/2026</span>
+      </footer>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      "use strict";
+
+      /* ================= Data ================= */
+      var BLOCKS = [
+        {
+          title: "Abertura — o negócio por dentro",
+          time: "5 min",
+          goal: "Quebrar o gelo e entender como o Grupo MG funciona antes de falar de marketing.",
+          questions: [
+            { t: "Me conta como o Grupo MG funciona hoje: quais são as frentes — servidor, INSS, parceiros?", tip: "Ouça a ordem em que ele cita as frentes: geralmente é a ordem de importância na cabeça dele." },
+            { t: "São 20 anos de mercado. O que fez o Grupo MG durar tanto num segmento tão disputado?", tip: "A resposta vira a frase de autoridade da proposta. Anote as palavras exatas dele." },
+            { t: "Quantas pessoas trabalham hoje na operação? E no atendimento e no comercial?", tip: "Tamanho da equipe indica porte — e quem sofreria com mais leads chegando." },
+            { t: "Quem é o cliente que mais procura vocês hoje: servidor municipal, estadual, aposentado do INSS?", tip: "Define a persona prioritária. Hoje o gancho é o servidor municipal de Natal, com a margem extra de +10% ativa." },
+            { t: "Esse cliente chega como: indicação, porta da loja, WhatsApp?", tip: "Se for quase tudo indicação, o digital é território livre — nenhum concorrente está capturando essa busca." }
+          ]
+        },
+        {
+          title: "Quem decide e o que vende",
+          time: "10 min",
+          goal: "Mapear o decisor e a frente que paga a conta. Três das seis perguntas obrigatórias estão aqui.",
+          questions: [
+            { t: "Quem decide o marketing aqui — você sozinho ou tem mais alguém nessa conversa?", key: true, tip: "Sem decisor mapeado, não há fechamento. Se houver sócio, ele precisa estar na reunião final." },
+            { t: "Das frentes, qual dá mais receita hoje: servidor, INSS ou parceiro?", key: true, tip: "A proposta ataca primeiro a frente que paga a conta. As outras entram como expansão." },
+            { t: "Se você pudesse crescer uma única frente nos próximos 6 meses, qual seria?", tip: "A resposta é a ambição dele — conecte o plano a ela no fechamento." },
+            { t: "Além de você, quem mais precisa aprovar um investimento novo antes de começar?", tip: "Antecipa a objeção “preciso falar com…” e já monta a lista da reunião final." },
+            { t: "Para eu completar a ficha de vocês: qual a razão social e o CNPJ do grupo? E LinkedIn e YouTube, vocês têm?", key: true, tip: "Hoje constam como “a validar”. CNPJ confirma porte e regime; LinkedIn importa se a frente parceiro for B2B." }
+          ]
+        },
+        {
+          title: "Os números do negócio",
+          time: "15 min",
+          goal: "Sair daqui com os números que alimentam o simulador. Anote cada resposta no painel “Os números da reunião”, logo abaixo dos blocos.",
+          questions: [
+            { t: "Qual a comissão média por contrato fechado? E, de cada 10 pessoas que chamam no WhatsApp, quantas fecham?", key: true, num: true, tip: "São dois números: comissão média e taxa de fechamento. Anote os dois no painel — sem eles, o simulador da proposta não fecha." },
+            { t: "Quantos atendimentos chegam por semana, mais ou menos?", tip: "Volume é a trava da automação: abaixo de ~30 conversas por semana, o certo é roteiro manual e SLA de resposta — não robô." },
+            { t: "O cliente de consignado volta? De quanto em quanto tempo ele pode fazer um novo contrato ou um refinanciamento?", tip: "Isso é a recorrência do simulador. Consignado tem recompra natural — margem nova, refi, portabilidade." },
+            { t: "Qual seria uma verba mensal confortável para testar mídia, sem apertar o caixa?", tip: "Não sugira valor antes dele. O simulador da proposta abre em R$ 3.000/mês — ajuste para o número que ele disser." },
+            { t: "Hoje, quanto do faturamento vem de indicação e quanto vem de procura ativa do cliente?", tip: "Se a procura ativa for perto de zero, todo crescimento digital é receita nova — não canibaliza nada." },
+            { t: "Existe sazonalidade? Quais são os meses fortes do consignado para vocês?", tip: "Calendário de decisão do segmento: a verba e as campanhas se concentram nos picos, não se espalham no ano." }
+          ]
+        },
+        {
+          title: "Marketing e atendimento hoje",
+          time: "15 min",
+          goal: "Confirmar no relato dele os gargalos que o diagnóstico já encontrou de fora.",
+          questions: [
+            { t: "Vocês já investem em anúncios? Quanto por mês, e em quais canais?", key: true, tip: "A Biblioteca de Anúncios não mostrou campanha ativa do Grupo MG. Se ele disser que investe, peça onde — pode estar em conta de terceiro." },
+            { t: "O lead cai todo no WhatsApp, sem triagem? Quem responde, e em quanto tempo? Vocês usam algum CRM ou planilha para acompanhar quem chamou e quem fechou?", key: true, tip: "Pergunta de compra sem resposta é venda perdida em público: no Instagram, a marca não respondeu nenhum dos 4 comentários da amostra." },
+            { t: "Quem cuida do Instagram hoje? Com que frequência vocês conseguem postar?", tip: "O feed está parado desde 15/10. Entenda se é falta de tempo, de pessoa ou de pauta — cada causa pede uma frente diferente." },
+            { t: "Vocês acompanham as avaliações do perfil no Google — são 33, com nota 4,0 — e sabiam que a categoria está errada?", tip: "Achado do diagnóstico: são 33 avaliações com nota 4,0, mas a categoria está errada (“Thrift & Consignment Store”) e não há captação ativa. Não corrija ainda — deixe ele perceber o tamanho do furo." },
+            { t: "Faz sentido separar os públicos: servidor num perfil, e parceiro/correspondente em outro?", tip: "Hoje o @oficialgrupomgnatal mistura as duas audiências e não converte nenhuma. A separação com o @oficialmgdigital já foi desenhada na proposta." },
+            { t: "Vocês topam gravar 2 cases com números — um cliente que resolveu a vida com a margem extra, por exemplo?", tip: "Prova social é o conteúdo que mais converte nesse segmento. Depoimento real vale mais que qualquer arte bonita." }
+          ]
+        },
+        {
+          title: "Dores, concorrência e momento",
+          time: "10 min",
+          goal: "Fazer ele verbalizar a dor e a urgência. Quem diz a dor em voz alta não discute preço depois.",
+          questions: [
+            { t: "O que mais te incomoda hoje na captação de clientes?", tip: "Pergunta aberta e silêncio depois. A primeira resposta costuma ser a dor de verdade — anote literalmente." },
+            { t: "Quem você considera concorrente direto aqui em Natal?", tip: "O diagnóstico mapeou CredNatal, Valor Promotora e CM Crédito. Se ele citar outros, anote: a inteligência competitiva se atualiza com a lista dele." },
+            { t: "Quando vocês perdem um cliente, perdem para quem — e por quê?", tip: "Preço, velocidade de resposta ou presença digital? A resposta aponta qual gargalo atacar primeiro." },
+            { t: "A MP 1.355 perdeu a eficácia e a margem voltou a 45%. Vocês já estão capturando a demanda que ficou represada enquanto ela estava em 40%?", tip: "Atualizado: a MP 1.355/2026 não virou lei — a vigência encerrou em 31/08/2026, sem eficácia (Congresso Nacional). O corte para 40% e a queda gradual até 30% não valem mais: desde 01/09 a margem é 45% de novo — 35% empréstimo + 5% cartão consignado + 5% cartão benefício. Quem estava travado ou com margem negativa voltou a poder contratar, portar e refinanciar. É demanda pronta — e fecha com quem aparecer primeiro." },
+            { t: "Quantos clientes da base de vocês ficaram sem margem entre maio e agosto? Já fizeram alguma reativação dessa base agora que a margem voltou?", tip: "Essa base é o dinheiro mais rápido do plano: cliente conhecido, margem liberada de novo, custo de aquisição quase zero. Se ninguém reativou ainda, essa vira a primeira campanha — e o argumento mais concreto para começar já, não em janeiro." },
+            { t: "Se o digital funcionasse do jeito certo, o que mudaria no Grupo MG em 12 meses?", tip: "Feche o bloco com a visão dele, não com a sua. É essa frase que abre a reunião final." }
+          ]
+        },
+        {
+          title: "Fechamento e próximos passos",
+          time: "5 min",
+          goal: "Amarrar a proposta de hoje e a data da reunião final — sem falar de preço.",
+          questions: [
+            { t: "Faz sentido eu montar a proposta com o diagnóstico completo e o simulador usando os números que você me passou?", tip: "Ele está autorizando a proposta com os números dele. Depois disso, questionar o simulador é questionar os próprios números." },
+            { t: "Quem mais precisa ver essa proposta antes da decisão final?", tip: "Confirme a lista do Bloco 2. Todo decisor fora da reunião final é um atraso de uma semana." },
+            { t: "Podemos deixar a reunião final marcada ainda esta semana? A ideia é decidir antes de 22/12, para o plano já rodar em janeiro capturando a margem de 45%.", tip: "Não saia sem data e hora. “Te ligo amanhã” sem agenda marcada é o começo do esquecimento — e, com a margem restaurada, a demanda liberada pela queda da MP não vai esperar." },
+            { t: "Qual o melhor canal para te mandar a proposta hoje: este WhatsApp mesmo?", tip: "A mensagem de envio já está pronta na proposta. Envie no mesmo dia, enquanto a conversa está quente." }
+          ]
+        }
+      ];
+
+      var uid = 0;
+      var state = BLOCKS.map(function (b) {
+        return {
+          title: b.title, time: b.time, goal: b.goal,
+          questions: b.questions.map(function (q) {
+            uid += 1;
+            return { id: uid, text: q.t, key: !!q.key, num: !!q.num, tip: q.tip || "", done: false, note: "" };
+          })
+        };
+      });
+
+      /* ================= Icons ================= */
+      var ICON = {
+        check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
+        pencil: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+        trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg>',
+        up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>',
+        down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
+        plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'
+      };
+
+      function esc(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      /* ================= Render ================= */
+      var blocksEl = document.getElementById("blocks");
+
+      function questionHTML(q) {
+        var badges = "";
+        if (q.key) badges += '<span class="badge badge-key">Obrigatória · primeiros 5 min</span>';
+        if (q.num) badges += '<span class="badge badge-num">Alimenta o simulador</span>';
+        return '' +
+        '<article class="qitem' + (q.done ? " done" : "") + '" data-qid="' + q.id + '">' +
+          '<div class="qview">' +
+            '<div class="qhead">' +
+              '<button class="check-btn" type="button" data-act="toggle" aria-label="Marcar pergunta como feita" aria-pressed="' + q.done + '">' + ICON.check + '</button>' +
+              '<div class="qmain">' +
+                '<div class="qtext">' + esc(q.text) + '</div>' +
+                (badges ? '<div class="qbadges">' + badges + '</div>' : "") +
+                (q.tip ? '<div class="qtip">' + esc(q.tip) + '</div>' : "") +
+              '</div>' +
+              '<div class="qtools">' +
+                '<button class="icon-btn small" type="button" data-act="up" aria-label="Mover pergunta para cima" title="Mover para cima">' + ICON.up + '</button>' +
+                '<button class="icon-btn small" type="button" data-act="down" aria-label="Mover pergunta para baixo" title="Mover para baixo">' + ICON.down + '</button>' +
+                '<button class="icon-btn small" type="button" data-act="edit" aria-label="Editar texto da pergunta" title="Editar">' + ICON.pencil + '</button>' +
+                '<button class="icon-btn small" type="button" data-act="del" aria-label="Apagar pergunta" title="Apagar">' + ICON.trash + '</button>' +
+              '</div>' +
+            '</div>' +
+            '<textarea class="note" rows="1" placeholder="Resposta do Marcos…" aria-label="Anotar a resposta do Marcos">' + esc(q.note) + '</textarea>' +
+          '</div>' +
+          '<div class="qedit">' +
+            '<textarea class="edit-text" aria-label="Editar o texto da pergunta">' + esc(q.text) + '</textarea>' +
+            '<div class="qedit-row">' +
+              '<button class="btn btn-primary" type="button" data-act="save">Salvar</button>' +
+              '<button class="btn" type="button" data-act="cancel">Cancelar</button>' +
+            '</div>' +
+          '</div>' +
+        '</article>';
+      }
+
+      function blockHTML(b, bi) {
+        return '' +
+        '<section class="block" data-block="' + bi + '">' +
+          '<div class="block-head">' +
+            '<div class="block-num">' + String(bi + 1).padStart(2, "0") + '</div>' +
+            '<div class="block-title"><h2>' + esc(b.title) + '</h2><p class="block-goal">' + esc(b.goal) + '</p></div>' +
+            '<div class="block-meta"><span class="time-chip">' + esc(b.time) + '</span><div class="block-count" data-count></div></div>' +
+          '</div>' +
+          '<div class="qlist">' + b.questions.map(questionHTML).join("") + '</div>' +
+          '<div style="margin-top:10px"><button class="add-q" type="button" data-act="add">' + ICON.plus + ' Adicionar pergunta neste bloco</button></div>' +
+        '</section>';
+      }
+
+      function renderBlocks(focusEditId) {
+        blocksEl.innerHTML = state.map(blockHTML).join("");
+        blocksEl.querySelectorAll("textarea.note").forEach(autoGrow);
+        updateProgress();
+        if (focusEditId) {
+          var item = blocksEl.querySelector('[data-qid="' + focusEditId + '"]');
+          if (item) {
+            item.classList.add("editing");
+            var ta = item.querySelector(".edit-text");
+            ta.focus();
+            ta.setSelectionRange(ta.value.length, ta.value.length);
+          }
+        }
+      }
+
+      function findQ(qid) {
+        for (var bi = 0; bi < state.length; bi++) {
+          for (var qi = 0; qi < state[bi].questions.length; qi++) {
+            if (state[bi].questions[qi].id === qid) return { b: bi, i: qi, q: state[bi].questions[qi] };
+          }
+        }
+        return null;
+      }
+
+      function updateProgress() {
+        var total = 0, done = 0;
+        state.forEach(function (b) {
+          b.questions.forEach(function (q) { total += 1; if (q.done) done += 1; });
+        });
+        document.getElementById("doneCount").textContent = done;
+        document.getElementById("totalCount").textContent = total;
+        document.getElementById("progressFill").style.width = (total ? Math.round(done / total * 100) : 0) + "%";
+        state.forEach(function (b, bi) {
+          var el = blocksEl.querySelector('[data-block="' + bi + '"] [data-count]');
+          if (!el) return;
+          var d = b.questions.filter(function (q) { return q.done; }).length;
+          el.textContent = d + "/" + b.questions.length + " feitas";
+        });
+      }
+
+      function autoGrow(ta) {
+        ta.style.height = "auto";
+        ta.style.height = Math.max(44, ta.scrollHeight) + "px";
+      }
+
+      /* ================= Question events ================= */
+      blocksEl.addEventListener("input", function (e) {
+        var item = e.target.closest(".qitem");
+        if (!item) return;
+        var found = findQ(Number(item.dataset.qid));
+        if (!found) return;
+        if (e.target.classList.contains("note")) {
+          found.q.note = e.target.value;
+          autoGrow(e.target);
+        }
+      });
+
+      blocksEl.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-act]");
+        if (!btn) return;
+        var act = btn.dataset.act;
+
+        if (act === "add") {
+          var section = btn.closest(".block");
+          var bi = Number(section.dataset.block);
+          uid += 1;
+          var nq = { id: uid, text: "", key: false, num: false, tip: "", done: false, note: "" };
+          state[bi].questions.push(nq);
+          renderBlocks(nq.id);
+          return;
+        }
+
+        var item = btn.closest(".qitem");
+        if (!item) return;
+        var found = findQ(Number(item.dataset.qid));
+        if (!found) return;
+        var q = found.q;
+
+        if (act === "toggle") {
+          q.done = !q.done;
+          item.classList.toggle("done", q.done);
+          btn.setAttribute("aria-pressed", q.done);
+          updateProgress();
+        } else if (act === "edit") {
+          item.classList.add("editing");
+          var ta = item.querySelector(".edit-text");
+          ta.value = q.text;
+          ta.focus();
+        } else if (act === "cancel") {
+          item.classList.remove("editing");
+        } else if (act === "save") {
+          var val = item.querySelector(".edit-text").value.trim();
+          if (val) { q.text = val; }
+          renderBlocks();
+        } else if (act === "del") {
+          state[found.b].questions.splice(found.i, 1);
+          renderBlocks();
+          showToast("Pergunta apagada");
+        } else if (act === "up" || act === "down") {
+          var arr = state[found.b].questions;
+          var j = act === "up" ? found.i - 1 : found.i + 1;
+          if (j < 0 || j >= arr.length) return;
+          var tmp = arr[found.i]; arr[found.i] = arr[j]; arr[j] = tmp;
+          renderBlocks();
+        }
+      });
+
+      /* ================= Closing checklist ================= */
+      document.querySelectorAll("[data-close-item]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          btn.classList.toggle("done");
+        });
+      });
+
+      /* ================= Timer ================= */
+      var timerSec = 0, timerOn = false, timerInt = null;
+      var clockEl = document.getElementById("timerClock");
+      var toggleBtn = document.getElementById("timerToggle");
+      var toggleLabel = document.getElementById("timerToggleLabel");
+      var iconPlay = document.getElementById("timerIconPlay");
+      var iconPause = document.getElementById("timerIconPause");
+
+      function fmtTime(s) {
+        var m = Math.floor(s / 60), ss = s % 60;
+        return String(m).padStart(2, "0") + ":" + String(ss).padStart(2, "0");
+      }
+      function paintTimer() {
+        clockEl.textContent = fmtTime(timerSec);
+        clockEl.classList.toggle("over", timerSec >= 3600);
+      }
+      toggleBtn.addEventListener("click", function () {
+        timerOn = !timerOn;
+        toggleLabel.textContent = timerOn ? "Pausar" : (timerSec > 0 ? "Retomar" : "Iniciar");
+        iconPlay.style.display = timerOn ? "none" : "";
+        iconPause.style.display = timerOn ? "" : "none";
+        if (timerOn) {
+          timerInt = setInterval(function () { timerSec += 1; paintTimer(); }, 1000);
+        } else {
+          clearInterval(timerInt);
+        }
+      });
+      document.getElementById("timerReset").addEventListener("click", function () {
+        timerOn = false; clearInterval(timerInt); timerSec = 0; paintTimer();
+        toggleLabel.textContent = "Iniciar";
+        iconPlay.style.display = ""; iconPause.style.display = "none";
+      });
+      paintTimer();
+
+      /* ================= Numbers panel / simulator ================= */
+      var money = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+      var money2 = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      function numVal(id) {
+        var v = parseFloat(document.getElementById(id).value.replace(",", "."));
+        return isNaN(v) || v < 0 ? 0 : v;
+      }
+      function calcSim() {
+        var ticket = numVal("inTicket"), budget = numVal("inBudget");
+        var closeC = numVal("inCloseCons") / 100, closeP = numVal("inCloseProv") / 100;
+        var cplC = numVal("inCplCons"), cplP = numVal("inCplProv"), recur = numVal("inRecur");
+        var leadsC = cplC > 0 ? Math.floor(budget / cplC) : 0;
+        var leadsP = cplP > 0 ? Math.floor(budget / cplP) : 0;
+        var clientsC = leadsC * closeC, clientsP = leadsP * closeP;
+        var retC = budget > 0 ? (clientsC * ticket * recur) / budget : 0;
+        var retP = budget > 0 ? (clientsP * ticket * recur) / budget : 0;
+        var retAvg = (retC + retP) / 2;
+        function range(a, b, f) {
+          var lo = Math.min(a, b), hi = Math.max(a, b);
+          return f(lo) + " – " + f(hi);
+        }
+        document.getElementById("statLeads").textContent = range(leadsC, leadsP, function (v) { return String(Math.round(v)); });
+        document.getElementById("statClients").textContent = range(clientsC, clientsP, function (v) { return String(Math.round(v * 10) / 10).replace(".", ","); });
+        document.getElementById("statRevenue").textContent = range(clientsC * ticket, clientsP * ticket, function (v) { return money.format(v); });
+        document.getElementById("statReturn").textContent = money2.format(retAvg);
+      }
+      ["inTicket", "inBudget", "inCloseCons", "inCloseProv", "inCplCons", "inCplProv", "inRecur"].forEach(function (id) {
+        document.getElementById(id).addEventListener("input", calcSim);
+      });
+      calcSim();
+
+      /* ================= Summary export ================= */
+      function buildSummary() {
+        var lines = [];
+        lines.push("ROTEIRO DE PERGUNTAS — REUNIÃO COM MARCOS, GRUPO MG");
+        lines.push("Chama Cine · 07/12/2026 · Tempo de reunião: " + fmtTime(timerSec));
+        lines.push("");
+        state.forEach(function (b, bi) {
+          lines.push("BLOCO " + (bi + 1) + " — " + b.title.toUpperCase());
+          b.questions.forEach(function (q) {
+            lines.push((q.done ? "[x] " : "[ ] ") + q.text);
+            if (q.note && q.note.trim()) lines.push("    Resposta: " + q.note.trim());
+          });
+          lines.push("");
+        });
+        lines.push("NÚMEROS DA REUNIÃO");
+        lines.push("Comissão média por contrato: " + money.format(numVal("inTicket")));
+        lines.push("Verba mensal de mídia: " + money.format(numVal("inBudget")));
+        lines.push("Fechamento: " + String(numVal("inCloseCons")).replace(".", ",") + "% (conservador) · " + String(numVal("inCloseProv")).replace(".", ",") + "% (provável)");
+        lines.push("Custo por lead (referência Chama Cine): " + money.format(numVal("inCplCons")) + " (conservador) · " + money.format(numVal("inCplProv")) + " (provável)");
+        lines.push("Recorrência: " + String(numVal("inRecur")).replace(".", ",") + " meses");
+        lines.push("Projeção (rascunho): " + document.getElementById("statLeads").textContent + " leads/mês · " +
+          document.getElementById("statClients").textContent + " clientes/mês · cada R$ 1 vira " +
+          document.getElementById("statReturn").textContent + " em 12 meses");
+        lines.push("");
+        lines.push("FECHAMENTO");
+        document.querySelectorAll("[data-close-item]").forEach(function (btn) {
+          var txt = btn.querySelector("span:last-child").childNodes[0].textContent.trim();
+          lines.push((btn.classList.contains("done") ? "[x] " : "[ ] ") + txt);
+        });
+        return lines.join("\n");
+      }
+
+      var toastEl = document.getElementById("toast"), toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2600);
+      }
+
+      document.getElementById("copySummary").addEventListener("click", function () {
+        var text = buildSummary();
+        function fallback() {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); showToast("Resumo copiado — cole onde quiser"); }
+          catch (err) { showToast("Não deu para copiar; use o botão Baixar"); }
+          document.body.removeChild(ta);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast("Resumo copiado — cole onde quiser");
+          }, fallback);
+        } else { fallback(); }
+      });
+
+      document.getElementById("downloadSummary").addEventListener("click", function () {
+        var blob = new Blob([buildSummary()], { type: "text/plain;charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "roteiro-marcos-grupo-mg-respostas.txt";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+        showToast("Arquivo baixado");
+      });
+
+      /* ================= Clear all ================= */
+      var clearBtn = document.getElementById("clearAll");
+      var clearLabel = document.getElementById("clearAllLabel");
+      var clearArmed = false, clearTimer = null;
+      clearBtn.addEventListener("click", function () {
+        if (!clearArmed) {
+          clearArmed = true;
+          clearBtn.classList.add("btn-danger-armed");
+          clearLabel.textContent = "Toque de novo para apagar tudo";
+          clearTimer = setTimeout(function () {
+            clearArmed = false;
+            clearBtn.classList.remove("btn-danger-armed");
+            clearLabel.textContent = "Limpar tudo";
+          }, 3500);
+          return;
+        }
+        clearTimeout(clearTimer);
+        clearArmed = false;
+        clearBtn.classList.remove("btn-danger-armed");
+        clearLabel.textContent = "Limpar tudo";
+        state.forEach(function (b) {
+          b.questions.forEach(function (q) { q.done = false; q.note = ""; });
+        });
+        document.querySelectorAll("[data-close-item]").forEach(function (btn) { btn.classList.remove("done"); });
+        renderBlocks();
+        showToast("Roteiro limpo — marcações e respostas apagadas");
+      });
+
+      renderBlocks();
+    </script>
+  </body>
+</html>
