@@ -36,8 +36,21 @@ main{max-width:760px;margin:0 auto;padding:14px 12px 40px}
 .hint{font-size:12px;color:var(--muted);margin-top:2px}
 .actions{position:sticky;bottom:0;background:var(--paper);border-top:1px solid var(--line);padding:12px;display:flex;gap:10px}
 .actions button{flex:1;border:0;border-radius:10px;padding:14px;font-size:15px;font-weight:700;cursor:pointer}
-#copyBtn{background:var(--red);color:#fff}
+#copyBtn{background:var(--ink);color:#fff}
+#pdfBtn{background:var(--red);color:#fff}
 #dlBtn{background:var(--ink);color:#fff}
+#printArea{display:none}
+@media print{
+  header,.progress,main{display:none!important}
+  #printArea{display:block;color:#111;font-size:13px;padding:8px}
+  .print-brand{font-weight:800;letter-spacing:.06em;color:#E10600;font-size:15px}
+  .print-head h1{font-size:19px;margin:4px 0}
+  .print-head p{color:#555;margin-bottom:14px}
+  .print-row{margin-bottom:9px;page-break-inside:avoid}
+  .print-lab{font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:#555}
+  .print-val{font-size:14px}
+  .print-foot{margin-top:16px;font-size:11px;color:#777;border-top:1px solid #ccc;padding-top:8px}
+}
 #msg{text-align:center;font-size:13px;color:var(--muted);padding:8px 0 0}
 .note{font-size:13px;background:#FFF7E6;border:1px solid #E8C97A;border-radius:10px;padding:12px;margin-bottom:12px}
 </style>
@@ -49,7 +62,7 @@ main{max-width:760px;margin:0 auto;padding:14px 12px 40px}
 </header>
 <div class="progress"><div class="bar"><i id="barFill"></i></div><b id="count">0 de 0</b></div>
 <main>
-  <div class="note">As respostas ficam salvas só enquanto esta página estiver aberta. Antes de fechar, toque em <b>Copiar resumo</b> e cole no CRM ou no WhatsApp. O briefing formal (DOCX) ainda precisa de assinatura e vistos depois.</div>
+  <div class="note">As respostas ficam salvas só enquanto esta página estiver aberta. Ao final, toque em <b>Baixar PDF</b> e salve o documento — ou em <b>Copiar resumo</b> para colar no CRM ou no WhatsApp. O briefing formal (DOCX) ainda precisa de assinatura e vistos depois.</div>
 
   <div class="card">
     <h2><span class="n">0</span>Cliente</h2>
@@ -328,10 +341,12 @@ main{max-width:760px;margin:0 auto;padding:14px 12px 40px}
 
   <div class="actions">
     <button id="copyBtn" type="button">Copiar resumo</button>
-    <button id="dlBtn" type="button">Baixar resumo (.txt)</button>
+    <button id="pdfBtn" type="button">Baixar PDF</button>
+    <button id="dlBtn" type="button">Baixar .txt</button>
   </div>
   <p id="msg">Preencha marcando e digitando. O resumo sai só com o que foi preenchido.</p>
 </main>
+<div id="printArea"></div>
 <script>
 function fields(){return Array.from(document.querySelectorAll('[data-label]'))}
 function filled(el){
@@ -348,22 +363,30 @@ function update(){
 }
 document.addEventListener('input',update);
 document.addEventListener('change',update);
-function buildSummary(){
-  var lines=['BRIEFING CHAMA CINE — RESUMO DA CONVERSA','Data: 10/12/2026 · Comercial: Danny Araújo',''];
-  var seen={};
+function collect(){
+  var order=[],map={};
   fields().forEach(function(el){
     if(!filled(el))return;
     var lab=el.getAttribute('data-label');
     var val=el.type==='checkbox'?el.value:(el.value||'').trim();
-    if(el.type==='checkbox'){
-      if(!seen[lab]){seen[lab]=[]}
-      seen[lab].push(val);
-    }else{
-      lines.push(lab+': '+val);
-    }
+    if(!map[lab]){map[lab]=[];order.push(lab)}
+    map[lab].push(val);
   });
-  Object.keys(seen).forEach(function(k){lines.push(k+': '+seen[k].join('; '))});
+  return order.map(function(lab){return {lab:lab,val:map[lab].join('; ')}});
+}
+function buildSummary(){
+  var lines=['BRIEFING CHAMA CINE — RESUMO DA CONVERSA','Data: 10/12/2026 · Comercial: Danny Araújo',''];
+  collect().forEach(function(r){lines.push(r.lab+': '+r.val)});
   return lines.join('\n');
+}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function buildSummaryHTML(){
+  var h='<div class="print-head"><div class="print-brand">CHAMA CINE</div><h1>Briefing de Atendimento ao Cliente</h1><p>Resumo da conversa · 10/12/2026 · Comercial: Danny Araújo</p></div>';
+  collect().forEach(function(r){
+    h+='<div class="print-row"><div class="print-lab">'+esc(r.lab)+'</div><div class="print-val">'+esc(r.val).replace(/\n/g,'<br>')+'</div></div>';
+  });
+  h+='<p class="print-foot">Resumo gerado a partir do checklist interativo. O briefing formal (DOCX) ainda requer conferência, assinatura do cliente e vistos em todas as páginas.</p>';
+  return h;
 }
 document.getElementById('copyBtn').addEventListener('click',function(){
   var txt=buildSummary();
@@ -374,6 +397,14 @@ document.getElementById('copyBtn').addEventListener('click',function(){
     try{document.execCommand('copy');done()}catch(e){document.getElementById('msg').textContent='Não consegui copiar automaticamente — selecione o texto do resumo.'}
     document.body.removeChild(ta);
   }
+});
+document.getElementById('pdfBtn').addEventListener('click',function(){
+  document.getElementById('printArea').innerHTML=buildSummaryHTML();
+  document.getElementById('msg').textContent='Na janela de impressão, escolha "Salvar como PDF".';
+  window.print();
+});
+window.addEventListener('afterprint',function(){
+  document.getElementById('msg').textContent='PDF gerado. Se a janela de impressão não abriu, toque novamente em Baixar PDF.';
 });
 document.getElementById('dlBtn').addEventListener('click',function(){
   var txt=buildSummary();
