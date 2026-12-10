@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Briefing Chama Cine — Checklist da conversa</title>
+<style>
+:root{--ink:#141210;--red:#E10600;--stone:#EAE4D9;--paper:#FBF7F0;--line:#D8CFC0;--muted:#6B6259}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--stone);color:var(--ink);line-height:1.45}
+header{background:var(--ink);color:#FBF3EA;padding:18px 16px 14px}
+header h1{font-size:22px;letter-spacing:.02em}
+header h1 b{color:#fff;background:var(--red);border-radius:6px;padding:1px 8px;margin-right:6px}
+header p{font-size:13px;opacity:.85;margin-top:4px}
+.progress{position:sticky;top:0;z-index:10;background:#fff;border-bottom:2px solid var(--red);padding:10px 16px;display:flex;align-items:center;gap:10px}
+.progress .bar{flex:1;height:10px;background:#EFE9DD;border-radius:99px;overflow:hidden}
+.progress .bar i{display:block;height:100%;background:var(--red);width:0%}
+.progress b{font-size:13px;white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:14px 12px 40px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.card h2{font-size:16px;margin-bottom:10px}
+.card h2 .n{display:inline-block;background:var(--ink);color:#fff;border-radius:6px;padding:1px 8px;font-size:13px;margin-right:6px}
+.card h3{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:12px 0 6px}
+.field{margin-bottom:9px}
+.field label{display:block;font-size:13px;font-weight:600;margin-bottom:3px}
+.field label .req{color:var(--red);font-size:11px;font-weight:700}
+.field input[type=text],.field input[type=tel],.field input[type=email],.field input[type=number],.field textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:15px;font-family:inherit;background:#fff;color:var(--ink)}
+.field textarea{min-height:64px;resize:vertical}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{display:flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:9px 13px;font-size:14px;cursor:pointer}
+.checks input{width:19px;height:19px;accent-color:var(--red)}
+.checks label.on{border-color:var(--red);background:#FFF0EE}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+@media(max-width:520px){.row,.row3{grid-template-columns:1fr 1fr}}
+.hint{font-size:12px;color:var(--muted);margin-top:2px}
+.actions{position:sticky;bottom:0;background:var(--paper);border-top:1px solid var(--line);padding:12px;display:flex;gap:10px}
+.actions button{flex:1;border:0;border-radius:10px;padding:14px;font-size:15px;font-weight:700;cursor:pointer}
+#copyBtn{background:var(--red);color:#fff}
+#dlBtn{background:var(--ink);color:#fff}
+#msg{text-align:center;font-size:13px;color:var(--muted);padding:8px 0 0}
+.note{font-size:13px;background:#FFF7E6;border:1px solid #E8C97A;border-radius:10px;padding:12px;margin-bottom:12px}
+</style>
+</head>
+<body>
+<header>
+  <h1><b>CHAMA</b> Briefing — Checklist da conversa</h1>
+  <p>Preencher junto com o cliente · 10/12/2026 · Comercial: Danny Araújo</p>
+</header>
+<div class="progress"><div class="bar"><i id="barFill"></i></div><b id="count">0 de 0</b></div>
+<main>
+  <div class="note">As respostas ficam salvas só enquanto esta página estiver aberta. Antes de fechar, toque em <b>Copiar resumo</b> e cole no CRM ou no WhatsApp. O briefing formal (DOCX) ainda precisa de assinatura e vistos depois.</div>
+
+  <div class="card">
+    <h2><span class="n">0</span>Cliente</h2>
+    <div class="field"><label data-label="Cliente">Cliente / empresa</label><input type="text" data-label="Cliente" placeholder="Nome da empresa ou da pessoa"></div>
+    <div class="row">
+      <div class="field"><label data-label="Nº do briefing">Nº do briefing</label><input type="text" data-label="Nº do briefing"></div>
+      <div class="field"><label data-label="Data">Data</label><input type="text" data-label="Data" value="10/12/2026"></div>
+    </div>
+    <div class="field"><label>Como o cliente chegou até nós</label>
+      <div class="checks">
+        <label><input type="checkbox" data-label="Como chegou" value="Prospecção ativa">Prospecção ativa</label>
+        <label><input type="checkbox" data-label="Como chegou" value="Indicação de cliente">Indicação</label>
+        <label><input type="checkbox" data-label="Como chegou" value="Instagram / redes">Instagram / redes</label>
+        <label><input type="checkbox" data-label="Como chegou" value="Site / Google">Site / Google</label>
+        <label><input type="checkbox" data-label="Como chegou" value="Evento / feira">Evento / feira</label>
+        <label><input type="checkbox" data-label="Como chegou" value="Licitação / edital">Licitação / edital</label>
+        <label><input type="checkbox" data-label="Como chegou" value="Cliente antigo">Cliente antigo</label>
+      </div>
+    </div>
+    <div class="field"><label data-label="Como chegou (outro)">Outro canal</label><input type="text" data-label="Como chegou (outro)"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">1</span>Qualificação do cliente</h2>
+    <div class="field"><label>Tipo</label>
+      <div class="checks">
+        <label><input type="checkbox" data-label="Tipo" value="Pessoa jurídica">Pessoa jurídica</label>
+        <label><input type="checkbox" data-label="Tipo" value="Pessoa física">Pessoa física</label>
+        <label><input type="checkbox" data-label="Tipo" value="Órgão público">Órgão público</label>
+        <label><input type="checkbox" data-label="Tipo" value="Campanha eleitoral (jurídico)">Campanha eleitoral</label>
+      </div>
+    </div>
+    <h3>Dados da empresa / contratante</h3>
+    <div class="field"><label data-label="Razão social">Razão social / nome completo <span class="req">OBRIGATÓRIO</span></label><input type="text" data-label="Razão social"></div>
+    <div class="row">
+      <div class="field"><label data-label="CNPJ / CPF">CNPJ / CPF <span class="req">OBRIGATÓRIO</span></label><input type="text" data-label="CNPJ / CPF"></div>
+      <div class="field"><label data-label="Nome fantasia">Nome fantasia</label><input type="text" data-label="Nome fantasia"></div>
+    </div>
+    <div class="row">
+      <div class="field"><label data-label="Inscrição estadual">Inscrição estadual</label><input type="text" data-label="Inscrição estadual"></div>
+      <div class="field"><label data-label="Inscrição municipal">Inscrição municipal</label><input type="text" data-label="Inscrição municipal"></div>
+    </div>
+    <div class="row">
+      <div class="field"><label data-label="Segmento">Segmento de atuação</label><input type="text" data-label="Segmento"></div>
+      <div class="field"><label data-label="Site">Site</label><input type="text" data-label="Site"></div>
+    </div>
+    <div class="field"><label data-label="Instagram / redes">Instagram / redes</label><input type="text" data-label="Instagram / redes"></div>
+    <h3>Endereço (sede / faturamento)</h3>
+    <div class="row">
+      <div class="field"><label data-label="Logradouro">Logradouro</label><input type="text" data-label="Logradouro"></div>
+      <div class="field"><label data-label="Número">Número</label><input type="text" data-label="Número"></div>
+    </div>
+    <div class="row3">
+      <div class="field"><label data-label="Bairro">Bairro</label><input type="text" data-label="Bairro"></div>
+      <div class="field"><label data-label="Cidade">Cidade</label><input type="text" data-label="Cidade"></div>
+      <div class="field"><label data-label="UF">UF</label><input type="text" data-label="UF"></div>
+    </div>
+    <div class="field"><label data-label="CEP">CEP</label><input type="text" data-label="CEP"></div>
+    <h3>Representante legal (quem assina o contrato)</h3>
+    <div class="row">
+      <div class="field"><label data-label="Representante legal">Nome completo</label><input type="text" data-label="Representante legal"></div>
+      <div class="field"><label data-label="Cargo do representante">Cargo</label><input type="text" data-label="Cargo do representante"></div>
+    </div>
+    <div class="row3">
+      <div class="field"><label data-label="CPF do representante">CPF</label><input type="text" data-label="CPF do representante"></div>
+      <div class="field"><label data-label="RG do representante">RG / órgão emissor</label><input type="text" data-label="RG do representante"></div>
+      <div class="field"><label data-label="Estado civil">Estado civil</label><input type="text" data-label="Estado civil"></div>
+    </div>
+    <h3>Contatos</h3>
+    <div class="field"><label data-label="Aprovador do conteúdo">Aprovação do conteúdo — nome e WhatsApp <span class="req">OBRIGATÓRIO</span></label><input type="text" data-label="Aprovador do conteúdo" placeholder="Nome — (84) 9... — e-mail"></div>
+    <div class="field"><label data-label="Financeiro / NF">Financeiro / nota fiscal — nome e contato</label><input type="text" data-label="Financeiro / NF" placeholder="Nome — telefone — e-mail"></div>
+    <div class="field"><label data-label="Operacional">Operacional (agenda, locações) — nome e contato</label><input type="text" data-label="Operacional" placeholder="Nome — telefone — e-mail"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">2</span>Sobre o negócio e a comunicação</h2>
+    <div class="field"><label data-label="Produtos / serviços">Principais produtos ou serviços</label><textarea data-label="Produtos / serviços"></textarea></div>
+    <div class="field"><label data-label="Público-alvo">Público-alvo — quem precisa ser alcançado <span class="req">OBRIGATÓRIO</span></label><textarea data-label="Público-alvo"></textarea></div>
+    <div class="field"><label data-label="Concorrentes">Principais concorrentes</label><textarea data-label="Concorrentes"></textarea></div>
+    <div class="field"><label data-label="Comunicação atual">Comunicação atual — quem faz, canais, frequência, o que funciona e o que não funciona</label><textarea data-label="Comunicação atual"></textarea></div>
+    <div class="field"><label>Materiais de marca disponíveis</label>
+      <div class="checks">
+        <label><input type="checkbox" data-label="Materiais de marca" value="Logotipo em alta resolução">Logo em alta resolução</label>
+        <label><input type="checkbox" data-label="Materiais de marca" value="Manual de identidade visual">Manual de identidade</label>
+        <label><input type="checkbox" data-label="Materiais de marca" value="Fotos / vídeos de acervo">Fotos / vídeos</label>
+        <label><input type="checkbox" data-label="Materiais de marca" value="Paleta e fontes">Paleta e fontes</label>
+        <label><input type="checkbox" data-label="Materiais de marca" value="Tom de voz definido">Tom de voz definido</label>
+        <label><input type="checkbox" data-label="Materiais de marca" value="Nenhum">Nenhum</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">3</span>Objetivo do projeto</h2>
+    <div class="field"><label>Objetivo — pode marcar mais de um</label>
+      <div class="checks">
+        <label><input type="checkbox" data-label="Objetivo" value="Aumentar vendas">Aumentar vendas</label>
+        <label><input type="checkbox" data-label="Objetivo" value="Lançar produto ou serviço">Lançar produto/serviço</label>
+        <label><input type="checkbox" data-label="Objetivo" value="Fortalecer a imagem institucional">Imagem institucional</label>
+        <label><input type="checkbox" data-label="Objetivo" value="Engajamento nas redes">Engajamento</label>
+        <label><input type="checkbox" data-label="Objetivo" value="Captar alunos / pacientes / clientes">Captar clientes</label>
+        <label><input type="checkbox" data-label="Objetivo" value="Cobrir evento">Cobrir evento</label>
+        <label><input type="checkbox" data-label="Objetivo" value="Treinamento / educação">Treinamento</label>
+        <label><input type="checkbox" data-label="Objetivo" value="Recrutamento / endomarketing">Recrutamento</label>
+        <label><input type="checkbox" data-label="Objetivo" value="Prestação de contas / mandato">Prestação de contas</label>
+        <label><input type="checkbox" data-label="Objetivo" value="Campanha eleitoral">Campanha eleitoral</label>
+      </div>
+    </div>
+    <div class="field"><label data-label="Objetivo (outro)">Outro objetivo</label><input type="text" data-label="Objetivo (outro)"></div>
+    <div class="field"><label data-label="Objetivo do projeto">Objetivo do projeto — o que ele quer alcançar <span class="req">OBRIGATÓRIO</span></label><textarea data-label="Objetivo do projeto"></textarea></div>
+    <div class="field"><label data-label="Mensagem principal">Mensagem principal — o que o público precisa entender ou sentir <span class="req">OBRIGATÓRIO</span></label><textarea data-label="Mensagem principal"></textarea></div>
+    <div class="field"><label data-label="CTA">Chamada para ação (CTA) — o que o público deve fazer <span class="req">OBRIGATÓRIO</span></label><input type="text" data-label="CTA" placeholder="Ex.: chamar no WhatsApp, agendar visita, comprar no site"></div>
+    <div class="field"><label data-label="Tom desejado">Tom desejado (institucional, emocional, divertido, técnico…)</label><input type="text" data-label="Tom desejado"></div>
+    <div class="field"><label data-label="Referências">Referências que o cliente gosta (links) — mínimo 2 <span class="req">OBRIGATÓRIO</span></label><textarea data-label="Referências" placeholder="Link 1&#10;Link 2"></textarea></div>
+    <div class="field"><label data-label="O que NÃO quer">O que o cliente NÃO quer</label><textarea data-label="O que NÃO quer"></textarea></div>
+    <div class="field"><label data-label="Itens obrigatórios / proibidos">Itens obrigatórios / proibidos nas peças <span class="req">OBRIGATÓRIO</span></label><textarea data-label="Itens obrigatórios / proibidos" placeholder="Deve ter: … / Não pode ter: …"></textarea></div>
+    <div class="field"><label data-label="Como medir o resultado">Como o resultado será medido (alcance, leads, vendas, matrículas, visualizações)</label><input type="text" data-label="Como medir o resultado"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">4</span>Serviços contratados</h2>
+    <div class="field"><label>Serviços — marque e descreva o escopo de cada um</label>
+      <div class="checks">
+        <label><input type="checkbox" data-label="Serviços" value="Gestão de redes e conteúdo mensal">Gestão de redes mensal</label>
+        <label><input type="checkbox" data-label="Serviços" value="Vídeo institucional">Vídeo institucional</label>
+        <label><input type="checkbox" data-label="Serviços" value="Filme publicitário / VT">Filme publicitário / VT</label>
+        <label><input type="checkbox" data-label="Serviços" value="Pacote de conteúdo (reels, cortes)">Pacote de conteúdo (reels, cortes)</label>
+        <label><input type="checkbox" data-label="Serviços" value="Cobertura de evento (foto e vídeo)">Cobertura de evento</label>
+        <label><input type="checkbox" data-label="Serviços" value="Fotografia">Fotografia</label>
+        <label><input type="checkbox" data-label="Serviços" value="Conteúdo educacional / EAD">Conteúdo educacional / EAD</label>
+        <label><input type="checkbox" data-label="Serviços" value="Animação / motion graphics">Animação / motion</label>
+        <label><input type="checkbox" data-label="Serviços" value="Gestão de tráfego pago">Gestão de tráfego pago</label>
+        <label><input type="checkbox" data-label="Serviços" value="Locação de estúdio">Locação de estúdio</label>
+        <label><input type="checkbox" data-label="Serviços" value="Roteiro / criação de campanha">Roteiro / criação de campanha</label>
+      </div>
+    </div>
+    <div class="field"><label data-label="Escopo dos serviços">Escopo / descrição dos serviços marcados</label><textarea data-label="Escopo dos serviços"></textarea></div>
+    <div class="field"><label data-label="Outro serviço">Outro serviço</label><input type="text" data-label="Outro serviço"></div>
+    <div class="row">
+      <div class="field"><label data-label="Verba de mídia">Verba de mídia mensal (se tráfego) — à parte</label><input type="text" data-label="Verba de mídia" placeholder="R$"></div>
+      <div class="field"><label data-label="Subtotal">Subtotal (R$)</label><input type="text" data-label="Subtotal" placeholder="R$"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">5</span>Especificações de produção e entrega</h2>
+    <div class="field"><label>Formatos</label>
+      <div class="checks">
+        <label><input type="checkbox" data-label="Formatos" value="Horizontal 16:9">Horizontal 16:9</label>
+        <label><input type="checkbox" data-label="Formatos" value="Vertical 9:16">Vertical 9:16</label>
+        <label><input type="checkbox" data-label="Formatos" value="Quadrado 1:1">Quadrado 1:1</label>
+      </div>
+    </div>
+    <div class="field"><label data-label="Duração das peças">Duração das peças</label><input type="text" data-label="Duração das peças" placeholder="Ex.: reels 30–45 s, institucional 90 s"></div>
+    <div class="field"><label>Canais de veiculação — onde vai rodar <span class="req">OBRIGATÓRIO</span></label>
+      <div class="checks">
+        <label><input type="checkbox" data-label="Canais de veiculação" value="Instagram">Instagram</label>
+        <label><input type="checkbox" data-label="Canais de veiculação" value="TikTok">TikTok</label>
+        <label><input type="checkbox" data-label="Canais de veiculação" value="YouTube">YouTube</label>
+        <label><input type="checkbox" data-label="Canais de veiculação" value="TV">TV</label>
+        <label><input type="checkbox" data-label="Canais de veiculação" value="Site">Site</label>
+        <label><input type="checkbox" data-label="Canais de veiculação" value="Evento / telão">Evento / telão</label>
+      </div>
+    </div>
+    <div class="field"><label data-label="Locações e datas de gravação">Locações e datas de gravação</label><textarea data-label="Locações e datas de gravação"></textarea></div>
+    <div class="field"><label>Elenco, locução e trilha</label>
+      <div class="checks">
+        <label><input type="checkbox" data-label="Elenco / locução / trilha" value="Fornecido pelo cliente">Fornecido pelo cliente</label>
+        <label><input type="checkbox" data-label="Elenco / locução / trilha" value="Contratado pela Chama (à parte)">Contratado pela Chama (à parte)</label>
+        <label><input type="checkbox" data-label="Elenco / locução / trilha" value="Não se aplica">Não se aplica</label>
+      </div>
+    </div>
+    <div class="field"><label>Acessibilidade</label>
+      <div class="checks">
+        <label><input type="checkbox" data-label="Acessibilidade" value="Legendas">Legendas</label>
+        <label><input type="checkbox" data-label="Acessibilidade" value="Libras">Libras</label>
+        <label><input type="checkbox" data-label="Acessibilidade" value="Audiodescrição">Audiodescrição</label>
+        <label><input type="checkbox" data-label="Acessibilidade" value="Não se aplica">Não se aplica</label>
+      </div>
+    </div>
+    <div class="field"><label data-label="Revisões incluídas">Revisões incluídas por peça (padrão: 2)</label><input type="text" data-label="Revisões incluídas" value="2"></div>
+    <div class="field"><label data-label="Direitos de uso">Direitos de uso — prazo, território, uso de imagem</label><input type="text" data-label="Direitos de uso" placeholder="Prazo: … · Território: … · Termos assinados por: …"></div>
+    <div class="field"><label>Arquivos entregues</label>
+      <div class="checks">
+        <label><input type="checkbox" data-label="Arquivos entregues" value="Arquivo final em alta resolução">Final em alta resolução</label>
+        <label><input type="checkbox" data-label="Arquivos entregues" value="Versões para redes">Versões para redes</label>
+        <label><input type="checkbox" data-label="Arquivos entregues" value="Arquivos brutos (se contratado)">Arquivos brutos</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">6</span>Cronograma <span class="req" style="font-size:11px">PRAZOS — OBRIGATÓRIO</span></h2>
+    <div class="row">
+      <div class="field"><label data-label="Aprovação do briefing">Aprovação do briefing</label><input type="text" data-label="Aprovação do briefing" placeholder="Data"></div>
+      <div class="field"><label data-label="Início da produção">Início da produção / 1ª gravação</label><input type="text" data-label="Início da produção" placeholder="Data"></div>
+    </div>
+    <div class="row">
+      <div class="field"><label data-label="Entrega da 1ª versão">Entrega da 1ª versão</label><input type="text" data-label="Entrega da 1ª versão" placeholder="Data"></div>
+      <div class="field"><label data-label="Entrega final">Entrega final</label><input type="text" data-label="Entrega final" placeholder="Data"></div>
+    </div>
+    <div class="row3">
+      <div class="field"><label data-label="Início da vigência">Contratos mensais — início</label><input type="text" data-label="Início da vigência" placeholder="Data"></div>
+      <div class="field"><label data-label="Prazo mínimo">Prazo mínimo (meses)</label><input type="text" data-label="Prazo mínimo"></div>
+      <div class="field"><label data-label="Renovação / reajuste">Renovação / reajuste</label><input type="text" data-label="Renovação / reajuste" placeholder="Data"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">7</span>Investimento e forma de pagamento</h2>
+    <div class="row">
+      <div class="field"><label data-label="Valor total">Valor total dos serviços (R$)</label><input type="text" data-label="Valor total" placeholder="R$"></div>
+      <div class="field"><label data-label="Desconto">Desconto (R$ ou %) — aprovado por</label><input type="text" data-label="Desconto" placeholder="R$ / % — aprovado por:"></div>
+    </div>
+    <div class="field"><label data-label="Valor final">Valor final (R$)</label><input type="text" data-label="Valor final" placeholder="R$"></div>
+    <div class="field"><label data-label="Valor por extenso">Valor por extenso</label><input type="text" data-label="Valor por extenso"></div>
+    <div class="field"><label>Forma de pagamento</label>
+      <div class="checks">
+        <label><input type="checkbox" data-label="Forma de pagamento" value="Pix">Pix</label>
+        <label><input type="checkbox" data-label="Forma de pagamento" value="Boleto bancário">Boleto</label>
+        <label><input type="checkbox" data-label="Forma de pagamento" value="Transferência (TED)">Transferência (TED)</label>
+        <label><input type="checkbox" data-label="Forma de pagamento" value="Cartão de crédito">Cartão de crédito</label>
+      </div>
+    </div>
+    <div class="field"><label>Condição</label>
+      <div class="checks">
+        <label><input type="checkbox" data-label="Condição" value="À vista">À vista</label>
+        <label><input type="checkbox" data-label="Condição" value="50% na assinatura + 50% na entrega">50% + 50%</label>
+        <label><input type="checkbox" data-label="Condição" value="Parcelado">Parcelado</label>
+        <label><input type="checkbox" data-label="Condição" value="Mensal">Mensal</label>
+        <label><input type="checkbox" data-label="Condição" value="Empenho / ordem de pagamento">Empenho</label>
+      </div>
+    </div>
+    <div class="row">
+      <div class="field"><label data-label="Condição (detalhe)">Condição — detalhe</label><input type="text" data-label="Condição (detalhe)" placeholder="Ex.: 3x, vencimento dia 10"></div>
+      <div class="field"><label data-label="E-mail NF / cobrança">E-mail para NF e cobrança</label><input type="email" data-label="E-mail NF / cobrança"></div>
+    </div>
+    <div class="field"><label data-label="Retenções">Retenções na fonte? (ISS, IR, INSS)</label><input type="text" data-label="Retenções"></div>
+    <div class="field"><label data-label="Custos não incluídos">Custos não incluídos e pagos à parte (verba de mídia, deslocamento, hospedagem, cachês, trilhas)</label><textarea data-label="Custos não incluídos"></textarea></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">8</span>Observações e detalhes adicionais</h2>
+    <div class="field"><label data-label="Observações">Observações</label><textarea data-label="Observações" style="min-height:90px"></textarea></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">9</span>Documentos para o contrato — checklist do comercial</h2>
+    <div class="field"><label>Documentos já recebidos / a pedir</label>
+      <div class="checks">
+        <label><input type="checkbox" data-label="Documentos" value="Cartão CNPJ">Cartão CNPJ</label>
+        <label><input type="checkbox" data-label="Documentos" value="Contrato social / última alteração">Contrato social</label>
+        <label><input type="checkbox" data-label="Documentos" value="Documento do representante legal">Doc. do representante</label>
+        <label><input type="checkbox" data-label="Documentos" value="Comprovante de endereço">Comprovante de endereço</label>
+        <label><input type="checkbox" data-label="Documentos" value="Procuração">Procuração</label>
+        <label><input type="checkbox" data-label="Documentos" value="Termos de uso de imagem">Termos de uso de imagem</label>
+        <label><input type="checkbox" data-label="Documentos" value="Edital / termo de referência">Edital / termo de referência</label>
+        <label><input type="checkbox" data-label="Documentos" value="Parecer do jurídico">Parecer do jurídico</label>
+        <label><input type="checkbox" data-label="Documentos" value="Proposta comercial assinada">Proposta assinada</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">10</span>Fechamento</h2>
+    <div class="field"><label>Antes de encerrar a conversa</label>
+      <div class="checks">
+        <label><input type="checkbox" data-label="Fechamento" value="Briefing conferido com o cliente">Briefing conferido com o cliente</label>
+        <label><input type="checkbox" data-label="Fechamento" value="Próximo passo combinado (proposta / contrato)">Próximo passo combinado</label>
+        <label><input type="checkbox" data-label="Fechamento" value="Prazo da proposta combinado">Prazo da proposta combinado</label>
+        <label><input type="checkbox" data-label="Fechamento" value="Assinatura e vistos pendentes (formalizar no DOCX)">Assinatura pendente no DOCX</label>
+      </div>
+    </div>
+    <div class="field"><label data-label="Próximo passo">Próximo passo combinado</label><input type="text" data-label="Próximo passo" placeholder="Ex.: proposta em 3 dias úteis"></div>
+  </div>
+
+  <div class="actions">
+    <button id="copyBtn" type="button">Copiar resumo</button>
+    <button id="dlBtn" type="button">Baixar resumo (.txt)</button>
+  </div>
+  <p id="msg">Preencha marcando e digitando. O resumo sai só com o que foi preenchido.</p>
+</main>
+<script>
+function fields(){return Array.from(document.querySelectorAll('[data-label]'))}
+function filled(el){
+  if(el.type==='checkbox')return el.checked;
+  return (el.value||'').trim().length>0;
+}
+function update(){
+  var all=fields(), done=all.filter(filled).length;
+  document.getElementById('count').textContent=done+' de '+all.length+' preenchidos';
+  document.getElementById('barFill').style.width=(all.length?Math.round(done/all.length*100):0)+'%';
+  document.querySelectorAll('.checks label').forEach(function(l){
+    var c=l.querySelector('input'); if(c) l.classList.toggle('on',c.checked);
+  });
+}
+document.addEventListener('input',update);
+document.addEventListener('change',update);
+function buildSummary(){
+  var lines=['BRIEFING CHAMA CINE — RESUMO DA CONVERSA','Data: 10/12/2026 · Comercial: Danny Araújo',''];
+  var seen={};
+  fields().forEach(function(el){
+    if(!filled(el))return;
+    var lab=el.getAttribute('data-label');
+    var val=el.type==='checkbox'?el.value:(el.value||'').trim();
+    if(el.type==='checkbox'){
+      if(!seen[lab]){seen[lab]=[]}
+      seen[lab].push(val);
+    }else{
+      lines.push(lab+': '+val);
+    }
+  });
+  Object.keys(seen).forEach(function(k){lines.push(k+': '+seen[k].join('; '))});
+  return lines.join('\n');
+}
+document.getElementById('copyBtn').addEventListener('click',function(){
+  var txt=buildSummary();
+  function done(){document.getElementById('msg').textContent='Resumo copiado! Cole no CRM ou no WhatsApp antes de fechar a página.'}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fallback()})}else{fallback()}
+  function fallback(){
+    var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');done()}catch(e){document.getElementById('msg').textContent='Não consegui copiar automaticamente — selecione o texto do resumo.'}
+    document.body.removeChild(ta);
+  }
+});
+document.getElementById('dlBtn').addEventListener('click',function(){
+  var txt=buildSummary();
+  var blob=new Blob([txt],{type:'text/plain;charset=utf-8'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='briefing-chama-cine-2026-12-10.txt';a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+  document.getElementById('msg').textContent='Resumo baixado. Guarde o arquivo junto ao briefing formal.';
+});
+update();
+</script>
+</body>
+</html>
