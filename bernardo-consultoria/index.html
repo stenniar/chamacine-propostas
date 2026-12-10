@@ -205,7 +205,7 @@
               <li class="p-4 rounded-2xl bg-warmBase/80 border border-warmBorder">
                 <strong class="text-inkMain block mb-1">Marca fragmentada e pouco vídeo</strong>
                 O site aponta para <span class="mono text-xs">@bernardo_consultoria</span>, enquanto o perfil ativo analisado é <span class="mono text-xs">@bernardoconsultoria_</span>. Os concorrentes mais fortes publicam vídeos curtos com mais constância.
-                <span class="block mt-2 text-inkMain"><strong>Impacto:</strong> o cliente indicado encontra dois perfis e a autoridade se divide. <span class="mono text-[11px] text-amber-800">(frequência de vídeos: a validar)</span></span>
+                <span class="block mt-2 text-inkMain"><strong>Impacto:</strong> o cliente indicado encontra dois perfis e a autoridade se divide. <span class="mono text-[11px] text-amber-800">(frequência medida em 08/12/2026: 0 Reels nos últimos 12 posts; 1 Reel em 4 meses)</span></span>
               </li>
             </ul>
           </div>
@@ -960,12 +960,12 @@
     /* ---------- Índice de maturidade (rubrica B2B) ---------- */
     var rubric = [
       { c: 'Site + rastreamento', w: 20, n: 5, g: 9, why: 'HTTPS e responsivo; sem Pixel/GTM/GA, CTA indireto, ~6,7 s.' },
-      { c: 'Perfil da Empresa no Google', w: 10, n: 0, g: 8, why: 'Perfil não localizado na busca local.' },
-      { c: 'Instagram comercial', w: 15, n: 4, g: 8, why: 'Ativo, mas dividido entre dois @; vídeo a validar.' },
-      { c: 'WhatsApp Business', w: 10, n: 6, g: 9, why: 'Link curto Business e horário; fluxo de triagem a validar.' },
-      { c: 'Vídeo / YouTube', w: 10, n: 3, g: 7, why: 'Canal existe e está no site; sem uso em anúncios.' },
-      { c: 'LinkedIn', w: 20, n: 0, g: 6, why: 'Página da empresa não mapeada (a validar).' },
-      { c: 'Diretórios do segmento', w: 15, n: 2, g: 6, why: 'Apenas página de links (Mídia Card) identificada.' }
+      { c: 'Perfil da Empresa no Google', w: 10, n: 1, g: 8, why: 'Sem perfil gerenciado; mapa ocupado por concorrentes. Possível ficha não reivindicada — a validar.' },
+      { c: 'Instagram comercial', w: 15, n: 2, g: 8, why: '312 seguidores; últimos 12 posts: 41 likes, 0 comentários; 0 Reels; marca dividida entre dois @.' },
+      { c: 'WhatsApp Business', w: 10, n: 4, g: 9, why: 'Link Business no site e telefone publicado; bio do Instagram vai para agregador (Mídia Card), sem funil nem CRM.' },
+      { c: 'Vídeo / YouTube', w: 10, n: 2, g: 7, why: '1 Reel em 4 meses (CONARH, 18/08); concorrentes publicam vídeo curto com constância.' },
+      { c: 'LinkedIn', w: 20, n: 1, g: 6, why: 'Sem página da empresa; LinkedIn pessoal da sócia existe — a validar.' },
+      { c: 'Diretórios do segmento', w: 15, n: 4, g: 6, why: 'Listada em TeleListas e bases B2B (CNPJ, endereço, telefone); sem gestão, avaliações ou fotos.' }
     ];
     var now = 0, goal = 0, rows = '';
     rubric.forEach(function (r) {
@@ -981,13 +981,13 @@
 
     /* ---------- Mapa de canais ---------- */
     var channels = [
-      { s: 'critico', t: 'Perfil da Empresa no Google', a: 'Não localizado no mapa de Natal.', d: 'Criar, verificar, fotografar e ativar rotina de avaliações reais.', k: 'Ligações e rotas pelo perfil' },
+      { s: 'critico', t: 'Perfil da Empresa no Google', a: 'Sem perfil gerenciado no mapa de Natal; possível ficha não reivindicada (a validar).', d: 'Criar, verificar, fotografar e ativar rotina de avaliações reais.', k: 'Ligações e rotas pelo perfil' },
       { s: 'critico', t: 'Site bernardoconsultoria.com.br', a: 'Sem Pixel/GTM, CTA vai para página de serviços.', d: 'Instalar rastreamento e criar páginas por perfil com CTA direto ao WhatsApp.', k: 'Taxa de conversão da página' },
-      { s: 'otimizar', t: 'Instagram', a: 'Dois perfis (@bernardo_consultoria e @bernardoconsultoria_).', d: 'Unificar num só @, nova bio, destaques e grade em 3 pilares.', k: 'Cliques no link e conversas' },
-      { s: 'otimizar', t: 'WhatsApp Business', a: 'Link curto ativo e horário publicado.', d: 'Roteiro de atendimento, respostas rápidas, etiquetas por perfil e CRM.', k: 'Tempo de primeira resposta' },
-      { s: 'oportunidade', t: 'YouTube e vídeo', a: 'Canal existente, linkado no site.', d: 'Diária de gravação com a Berenice; cortes para Reels e anúncios.', k: 'Retenção nos 3 primeiros segundos' },
-      { s: 'oportunidade', t: 'LinkedIn', a: 'Não mapeado nesta varredura.', d: 'Página da empresa e perfil da Berenice com conteúdo para decisores e licitantes.', k: 'Visitas de empresas da região' },
-      { s: 'oportunidade', t: 'Diretórios e Facebook', a: 'Mídia Card e página no Facebook.', d: 'Padronizar nome, endereço e telefone; usar o Facebook como base do Meta Ads.', k: 'Consistência dos dados locais' }
+      { s: 'otimizar', t: 'Instagram', a: '312 seguidores; últimos 12 posts: 41 likes, 0 comentários; 0 Reels; dois perfis ativos.', d: 'Unificar num só @, nova bio, destaques e grade em 3 pilares.', k: 'Cliques no link e conversas' },
+      { s: 'otimizar', t: 'WhatsApp Business', a: 'Link Business no site e horário publicado; bio do Instagram sem caminho direto ao WhatsApp.', d: 'Roteiro de atendimento, respostas rápidas, etiquetas por perfil e CRM.', k: 'Tempo de primeira resposta' },
+      { s: 'oportunidade', t: 'YouTube e vídeo', a: 'Canal existente, linkado no site; 1 Reel em 4 meses.', d: 'Diária de gravação com a Berenice; cortes para Reels e anúncios.', k: 'Retenção nos 3 primeiros segundos' },
+      { s: 'oportunidade', t: 'LinkedIn', a: 'Sem página da empresa; LinkedIn pessoal da sócia existe (a validar).', d: 'Página da empresa e perfil da Berenice com conteúdo para decisores e licitantes.', k: 'Visitas de empresas da região' },
+      { s: 'oportunidade', t: 'Diretórios e Facebook', a: 'Listada em TeleListas e bases B2B; Mídia Card e página no Facebook.', d: 'Padronizar nome, endereço e telefone; usar o Facebook como base do Meta Ads.', k: 'Consistência dos dados locais' }
     ];
     var badge = { critico: ['Crítico', 'bg-red-50 border-red-200 text-flameRed'], otimizar: ['Otimizar', 'bg-amber-50 border-amber-300 text-amber-800'], oportunidade: ['Oportunidade', 'bg-emerald-50 border-emerald-200 text-emerald-800'] };
     $('channelGrid').innerHTML = channels.map(function (c) {
